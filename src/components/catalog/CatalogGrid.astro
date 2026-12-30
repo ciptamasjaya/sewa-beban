@@ -2,12 +2,13 @@
 import type { CollectionEntry } from 'astro:content';
 interface Props {
  items: CollectionEntry<'catalog'>['data']['items'];
+ variant?: string;
 
 }
-const {items}=Astro.props;
+const {items,variant='default'}=Astro.props;
 ---
-<div class="catalog-grid bento-grid">
- {items.map((item,index) => <article id={item.slug} class:list={["glass-surface", {"bento-wide": index % 4 === 0}]}>
+<div class:list={["catalog-grid bento-grid", `layout-${variant}`]}>
+ {items.map((item,index) => <article id={item.slug} class:list={["glass-surface", {"bento-wide": variant === "default" && index % 4 === 0}]}>
   <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" />
   <div class="copy">
    <h2><a href={`/produk/${item.slug}/`}>{item.name}</a></h2>
@@ -20,4 +21,26 @@ const {items}=Astro.props;
 article{min-width:0;overflow:hidden;color:var(--color-primary)}
 img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--color-tertiary)}
 .copy{padding:1rem}.copy a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+/* Catalog-only glass: preserve global navigation treatment. */
+.catalog-grid:not(.layout-default){width:min(100% - 2rem,75rem);padding:clamp(.75rem,2vw,1.5rem);border-radius:var(--surface-radius);background:radial-gradient(ellipse at 12% 10%,color-mix(in srgb,var(--color-secondary) 40%,transparent),transparent 65%),radial-gradient(ellipse at 90% 80%,color-mix(in srgb,var(--color-accent) 30%,transparent),transparent 65%),var(--color-tertiary)}
+.catalog-grid:not(.layout-default) > article{background:var(--color-background);border:1px solid color-mix(in srgb,var(--color-background) 85%,var(--color-tertiary));box-shadow:0 12px 28px color-mix(in srgb,var(--color-primary) 20%,transparent),inset 0 1px 0 var(--color-background);display:flex;flex-direction:column}
+.catalog-grid:not(.layout-default) img{background:linear-gradient(135deg,color-mix(in srgb,var(--color-background) 45%,transparent),color-mix(in srgb,var(--color-secondary) 16%,transparent));flex:1;min-height:0;max-height:22rem}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+.catalog-grid:not(.layout-default) > article{background:color-mix(in srgb,var(--color-background) 68%,transparent);backdrop-filter:blur(24px) saturate(125%);-webkit-backdrop-filter:blur(24px) saturate(125%)}
+}
+@media(prefers-reduced-transparency:reduce){.catalog-grid:not(.layout-default) > article{background:var(--color-background);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(min-width:48rem){
+.catalog-grid:not(.layout-default){grid-template-columns:repeat(6,minmax(0,1fr))}
+.catalog-grid:not(.layout-default) > article{grid-column:span 2}
+.catalog-grid.layout-counterweight article:nth-child(1),.catalog-grid.layout-counterweight article:nth-child(5){grid-column:span 4}
+.catalog-grid.layout-water-bag article:first-child{grid-column:span 3;grid-row:span 3}
+.catalog-grid.layout-water-bag article:not(:first-child){grid-column:span 3;display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr)}
+.catalog-grid.layout-load-cell article{grid-column:span 3}
+.catalog-grid.layout-load-cell article:nth-child(1),.catalog-grid.layout-load-cell article:nth-child(4){grid-column:span 4}
+.catalog-grid.layout-load-cell article:nth-child(2),.catalog-grid.layout-load-cell article:nth-child(3){grid-column:span 2}
+.catalog-grid.layout-los-bak article:first-child{grid-column:span 6;display:grid;grid-template-columns: minmax(0,2fr) minmax(0,1fr)}
+.catalog-grid.layout-los-bak article:not(:first-child){grid-column:span 3}
+.catalog-grid.layout-mobile-crane article{grid-column:span 3}
+.catalog-grid.layout-mobile-crane article:last-child{grid-column:span 6;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+}
 </style>
