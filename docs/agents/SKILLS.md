@@ -24,3 +24,6 @@ External landing pages reviewed; CLI/MCP installations and full skill execution 
 
 ## Catalog acceptance
 Keep five full-width category banners, two Counterweight blocks, no category-nav, all SKU links, gap-free rows and logical DOM order. Use solid copy surfaces inside glass cards, visible focus, touch targets and restrained hover feedback. Verify actual composited contrast before release.
+
+## Owner priority
+Defer 21st.dev integration. Apply the supplied local glassmorphism guidance and existing native Bento patterns first; external skills are not considered executed unless their instructions are actually retrieved and followed. Catalog media uses layered surfaces, full-card link targets, contextual heading levels and reduced-motion feedback without new dependencies. Browser and build verification remain pending.
