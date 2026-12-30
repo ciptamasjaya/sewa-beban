@@ -131,6 +131,12 @@ export const siteSchema = z.strictObject({
     emailLabel: filled,
     areaServedLabel: filled,
     placeholderMessage: filled,
+    footer: z.strictObject({
+      navigationLabel: filled,
+      servicesLabel: filled,
+      contactLabel: filled,
+      backToTopLabel: filled,
+    }),
     carousel: z.strictObject({
       roleDescription: filled,
       slideRoleDescription: filled,

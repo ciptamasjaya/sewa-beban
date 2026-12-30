@@ -1,4 +1,10 @@
-/** Select published services from content data, without coupling selection to footer markup. */
+/** @typedef {import('astro:content').CollectionEntry<'services'>} ServiceEntry */
+
+/**
+ * Select published services from content data, without coupling selection to footer markup.
+ * @param {ServiceEntry[]} entries
+ * @param {{ currentServiceId?: number | null, relatedServiceIds?: number[], limit?: number }} options
+ */
 export function selectFooterServices(entries, { currentServiceId = null, relatedServiceIds = [], limit = 6 } = {}) {
   if (!Number.isInteger(limit) || limit < 1) return [];
 
@@ -30,10 +36,14 @@ export function selectFooterServices(entries, { currentServiceId = null, related
   return selected;
 }
 
+/**
+ * @param {{ site: import('astro:content').CollectionEntry<'site'>['data'], serviceEntries: ServiceEntry[], currentServiceId?: number | null, relatedServiceIds?: number[] }} options
+ */
 export function prepareFooterData({ site, serviceEntries, currentServiceId = null, relatedServiceIds = [] }) {
   return {
     companyName: site.legalName,
     address: site.address,
+    areaServed: site.areaServed,
     contact: site.contact,
     services: selectFooterServices(serviceEntries, { currentServiceId, relatedServiceIds })
       .map(({ data }) => ({ id: data.id, title: data.title, href: data.path })),

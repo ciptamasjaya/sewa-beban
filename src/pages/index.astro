@@ -9,6 +9,6 @@ if (!siteEntry || !pageEntry || pageEntry.data.draft) throw new Error('Data situ
 const site = siteEntry.data;
 const page = pageEntry.data;
 ---
-<BaseLayout site={site} title={page.seo?.title} description={page.seo?.description}>
+<BaseLayout site={site} title={page.seo?.title} description={page.seo?.description} relatedServiceIds={page.relatedServiceIds}>
   <BlockRenderer blocks={page.blocks} site={site} heroHeadingLevel="h1" />
 </BaseLayout>

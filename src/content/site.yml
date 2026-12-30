@@ -13,6 +13,11 @@ ui:
   emailLabel: "Email"
   areaServedLabel: "Area layanan"
   placeholderMessage: "Konten halaman ini sedang disiapkan."
+  footer:
+    navigationLabel: "Menu"
+    servicesLabel: "Layanan"
+    contactLabel: "Hubungi Kami"
+    backToTopLabel: "Kembali ke atas"
   carousel:
     roleDescription: "tayangan slide"
     slideRoleDescription: "slide"

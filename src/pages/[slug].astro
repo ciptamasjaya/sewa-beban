@@ -15,7 +15,7 @@ if (!siteEntry) throw new Error('Data situs tidak tersedia.');
 const site = siteEntry.data;
 const page = entry.data;
 ---
-<BaseLayout site={site} title={page.seo?.title} description={page.seo?.description}>
+<BaseLayout site={site} title={page.seo?.title} description={page.seo?.description} relatedServiceIds={page.relatedServiceIds}>
   <PageIntro title={page.seo?.title ?? site.legalName} />
   {page.placeholder
     ? <p class="page-placeholder">{site.ui.placeholderMessage}</p>

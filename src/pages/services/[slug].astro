@@ -15,7 +15,7 @@ if (!siteEntry) throw new Error('Data situs tidak tersedia.');
 const site = siteEntry.data;
 const service = entry.data;
 ---
-<BaseLayout site={site} title={service.seo.title} description={service.seo.description}>
+<BaseLayout site={site} title={service.seo.title} description={service.seo.description} currentServiceId={service.id} relatedServiceIds={service.relatedServiceIds}>
   <PageIntro title={service.title} />
   <BlockRenderer blocks={service.blocks} site={site} />
 </BaseLayout>
