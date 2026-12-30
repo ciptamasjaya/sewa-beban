@@ -7,4 +7,13 @@ placeholder: true
 seo:
   title: "Kontak"
   description: "Informasi kontak PT. Nariza Teknik Inspeksi."
+hero:
+  title: "Kontak"
+  description: "Informasi kontak PT. Nariza Teknik Inspeksi."
+  image:
+    src: /images/placeholders/landscape.webp
+    alt: ""
+    width: 1200
+    height: 900
+    placeholder: true
 blocks: []
