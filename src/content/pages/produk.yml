@@ -7,6 +7,15 @@ placeholder: false
 seo:
   title: "Produk"
   description: "Katalog peralatan uji beban dan pilihan armada mobilisasi serta demobilisasi."
+hero:
+  title: "Produk"
+  description: "Katalog peralatan uji beban dan pilihan armada mobilisasi serta demobilisasi."
+  image:
+    src: /images/placeholders/landscape.webp
+    alt: ""
+    width: 1200
+    height: 900
+    placeholder: true
 blocks:
   - type: text
     id: katalog
