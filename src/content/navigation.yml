@@ -10,7 +10,7 @@ items:
     mobileLabel: "Layanan"
     href: "/layanan/"
     icon: wrench
-  - label: "Aplikasi & Industri"
+  - label: "Aplikasi"
     mobileLabel: "Aplikasi"
     href: "/aplikasi/"
     icon: factory
