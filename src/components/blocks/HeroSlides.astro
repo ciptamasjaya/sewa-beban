@@ -22,8 +22,6 @@ const count = block.slides.length;
   data-hero-slides
   data-autoplay={block.autoplay ? 'true' : 'false'}
   data-interval={block.intervalMs}
-  data-slide-label={labels.slideLabel}
-  data-of-label={labels.ofLabel}
   data-pause-label={labels.pauseLabel}
   data-play-label={labels.playLabel}
 >
@@ -35,7 +33,6 @@ const count = block.slides.length;
         aria-roledescription={labels.slideRoleDescription}
         aria-label={`${labels.slideLabel} ${index + 1} ${labels.ofLabel} ${count}`}
         data-hero-slide
-        data-slide-title={slide.title}
       >
         {index === 0 && firstHeadingLevel === 'h1'
           ? <h1 class="hero-slides__title">{slide.title}</h1>
@@ -45,12 +42,16 @@ const count = block.slides.length;
     ))}
   </div>
   <div class="hero-slides__controls">
-    <button type="button" data-rotation>{labels.pauseLabel}</button>
-    <button type="button" data-previous>{labels.previousLabel}</button>
-    <output data-status aria-live="off" aria-atomic="true">
-      {labels.slideLabel} 1 {labels.ofLabel} {count}: {block.slides[0].title}
-    </output>
-    <button type="button" data-next>{labels.nextLabel}</button>
+    <button type="button" data-previous aria-label={labels.previousLabel}>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+    </button>
+    <button type="button" data-rotation aria-label={labels.pauseLabel}>
+      <svg class="hero-slides__pause-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5v14M15 5v14" /></svg>
+      <svg class="hero-slides__play-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z" /></svg>
+    </button>
+    <button type="button" data-next aria-label={labels.nextLabel}>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+    </button>
   </div>
 </section>
 
@@ -60,8 +61,8 @@ const count = block.slides.length;
     const rotation = root.querySelector<HTMLButtonElement>('[data-rotation]');
     const previous = root.querySelector<HTMLButtonElement>('[data-previous]');
     const next = root.querySelector<HTMLButtonElement>('[data-next]');
-    const status = root.querySelector<HTMLOutputElement>('[data-status]');
-    if (!slides.length || !rotation || !previous || !next || !status) continue;
+    const viewport = root.querySelector<HTMLElement>('.hero-slides__viewport');
+    if (!slides.length || !rotation || !previous || !next || !viewport) continue;
 
     let current = 0;
     let timer: ReturnType<typeof setInterval> | undefined;
@@ -77,9 +78,9 @@ const count = block.slides.length;
     };
     const update = () => {
       slides.forEach((slide, index) => { slide.hidden = index !== current; });
-      status.textContent = `${root.dataset.slideLabel} ${current + 1} ${root.dataset.ofLabel} ${slides.length}: ${slides[current].dataset.slideTitle}`;
-      status.setAttribute('aria-live', rotating ? 'off' : 'polite');
-      rotation.textContent = rotating ? root.dataset.pauseLabel ?? '' : root.dataset.playLabel ?? '';
+      viewport.setAttribute('aria-live', rotating ? 'off' : 'polite');
+      rotation.setAttribute('aria-label', rotating ? root.dataset.pauseLabel ?? '' : root.dataset.playLabel ?? '');
+      rotation.dataset.rotating = String(rotating);
     };
     const show = (index: number) => {
       current = (index + slides.length) % slides.length;
@@ -157,29 +158,35 @@ const count = block.slides.length;
     display: none;
     width: min(100% - 2rem, 68rem);
     margin-inline: auto;
-    padding-block: 0 2rem;
+    padding-block: 0 1.5rem;
     align-items: center;
-    flex-wrap: wrap;
-    gap: .75rem;
+    justify-content: center;
+    gap: .5rem;
   }
   .hero-slides[data-ready] .hero-slides__controls { display: flex; }
   .hero-slides button {
-    min-block-size: 2.75rem;
-    padding: .5rem .875rem;
+    display: grid;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    padding: 0;
     border: 1px solid currentColor;
-    border-radius: .375rem;
+    border-radius: 50%;
     background: transparent;
     color: inherit;
-    font: inherit;
     cursor: pointer;
   }
   .hero-slides button:hover { background: var(--color-secondary); }
   .hero-slides button:focus-visible { outline-color: var(--color-background); }
-  .hero-slides output { margin-inline: auto; font-variant-numeric: tabular-nums; }
-  @media (max-width: 40rem) {
-    .hero-slides__controls { display: none; }
-    .hero-slides[data-ready] .hero-slides__controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hero-slides button { min-inline-size: 0; }
-    .hero-slides output { grid-column: 1 / -1; grid-row: 1; margin-inline: 0; }
+  .hero-slides button svg {
+    inline-size: 1.125rem;
+    block-size: 1.125rem;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
+  .hero-slides__play-icon,
+  .hero-slides [data-rotating="false"] .hero-slides__pause-icon { display: none; }
+  .hero-slides [data-rotating="false"] .hero-slides__play-icon { display: block; }
 </style>
