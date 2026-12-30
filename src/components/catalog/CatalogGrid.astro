@@ -15,7 +15,7 @@ for(let remaining=items.length;remaining>0;){const count=remaining===4?2:Math.mi
  {items.map((item,index) => <article id={item.slug} class="glass-surface" style={`--card-span:${rowSpans[index]}`}>
   <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" />
   <div class="copy">
-   <h2><a href={`/produk/${item.slug}/`}>{item.name}</a></h2>
+   <h3><a href={`/produk/${item.slug}/`}>{item.name}</a></h3>
    <p>{item.sku}</p><p>{item.description}</p>
   </div>
  </article>)}
@@ -24,10 +24,19 @@ for(let remaining=items.length;remaining>0;){const count=remaining===4?2:Math.mi
 .catalog-grid{width:min(100% - 2rem,75rem);margin:1rem auto 3rem}
 article{min-width:0;overflow:hidden;color:var(--color-primary)}
 img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:var(--color-tertiary)}
-.copy{padding:1rem}.copy a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+.copy{padding:clamp(1rem,2vw,1.5rem);background:var(--color-background);min-width:0;overflow-wrap:anywhere}
+.copy h3{font-size:clamp(1.125rem,2vw,1.5rem);line-height:1.25;margin:0}
+.copy p{margin:.5rem 0 0}
+.copy p:first-of-type{font-family:ui-monospace,monospace;font-size:.875rem;font-variant-numeric:tabular-nums}
+.copy a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+article{position:relative;transition:box-shadow 180ms ease,transform 180ms ease}
+article:focus-within{outline:3px solid var(--color-primary);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){article:hover{transform:translateY(-2px);box-shadow:0 14px 30px color-mix(in srgb,var(--color-primary) 24%,transparent)}}
+@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
+
 /* Catalog-only glass: preserve global navigation treatment. */
 .catalog-grid:not(.layout-default){width:min(100% - 2rem,75rem);padding:clamp(.75rem,2vw,1.5rem);border-radius:var(--surface-radius);background:radial-gradient(ellipse at 12% 10%,color-mix(in srgb,var(--color-secondary) 40%,transparent),transparent 65%),radial-gradient(ellipse at 90% 80%,color-mix(in srgb,var(--color-accent) 30%,transparent),transparent 65%),var(--color-tertiary)}
-.catalog-grid:not(.layout-default) > article{background:var(--color-background);border:1px solid color-mix(in srgb,var(--color-background) 85%,var(--color-tertiary));box-shadow:0 12px 28px color-mix(in srgb,var(--color-primary) 20%,transparent),inset 0 1px 0 var(--color-background);display:flex;flex-direction:column}
+.catalog-grid:not(.layout-default) > article{background:var(--color-background);border:1px solid color-mix(in srgb,var(--color-background) 95%,var(--color-tertiary));box-shadow:0 12px 28px color-mix(in srgb,var(--color-primary) 20%,transparent),inset 0 1px 0 var(--color-background);display:flex;flex-direction:column}
 .catalog-grid:not(.layout-default) img{background:linear-gradient(135deg,color-mix(in srgb,var(--color-background) 45%,transparent),color-mix(in srgb,var(--color-secondary) 16%,transparent));flex:1;min-height:0;max-height:22rem}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
 .catalog-grid:not(.layout-default) > article{background:color-mix(in srgb,var(--color-background) 68%,transparent);backdrop-filter:blur(24px) saturate(125%);-webkit-backdrop-filter:blur(24px) saturate(125%)}
