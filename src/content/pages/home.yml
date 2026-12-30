@@ -3,6 +3,9 @@ id: 1
 slug: home
 path: /
 draft: false
+seo:
+  title: "Sewa dan Uji Beban"
+  description: "Kebutuhan sewa beban untuk pengujian dimulai dari spesifikasi objek, besaran beban, dan kondisi pekerjaan."
 blocks:
   - type: hero-slides
     id: hero
