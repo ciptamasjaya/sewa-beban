@@ -1,0 +1,10 @@
+schemaVersion: 1
+id: 4
+slug: industri
+path: /industri/
+draft: false
+placeholder: true
+seo:
+  title: "Industri"
+  description: "Informasi Industri."
+blocks: []

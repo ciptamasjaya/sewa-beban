@@ -17,5 +17,11 @@ const page = entry.data;
 ---
 <BaseLayout site={site} title={page.seo?.title} description={page.seo?.description}>
   <PageIntro title={page.seo?.title ?? site.legalName} />
-  <BlockRenderer blocks={page.blocks} site={site} />
+  {page.placeholder
+    ? <p class="page-placeholder">{site.ui.placeholderMessage}</p>
+    : <BlockRenderer blocks={page.blocks} site={site} />}
 </BaseLayout>
+
+<style>
+  .page-placeholder { width: min(100% - 2rem, 68rem); margin: 0 auto; padding-block: 1rem 4rem; }
+</style>

@@ -71,7 +71,7 @@ const heroSlidesBlock = z.strictObject({
 
 export const blockSchema = z.discriminatedUnion('type', [siteSummaryBlock, textBlock, heroSlidesBlock]);
 
-const blocksSchema = z.array(blockSchema).min(1).superRefine((blocks, ctx) => {
+const blocksSchema = z.array(blockSchema).superRefine((blocks, ctx) => {
   const seen = new Set();
   for (const [index, block] of blocks.entries()) {
     if (seen.has(block.id)) ctx.addIssue({ code: 'custom', path: [index, 'id'], message: 'ID block duplikat.' });
@@ -80,6 +80,23 @@ const blocksSchema = z.array(blockSchema).min(1).superRefine((blocks, ctx) => {
 });
 
 const seoSchema = z.strictObject({ title: filled, description: filled });
+
+export const navigationSchema = z.strictObject({
+  brandLabel: filled,
+  quoteLabel: filled,
+  ariaLabel: filled,
+  items: z.array(z.strictObject({
+    label: filled,
+    mobileLabel: filled,
+    href: rootPath,
+    icon: z.enum(['package', 'wrench', 'factory', 'book', 'info', 'phone']),
+  })).length(6),
+}).superRefine((navigation, ctx) => {
+  const hrefs = navigation.items.map((item) => item.href);
+  if (hrefs.includes('/') || new Set(hrefs).size !== hrefs.length) {
+    ctx.addIssue({ code: 'custom', path: ['items'], message: 'Path navigasi harus unik dan tidak memuat beranda.' });
+  }
+});
 
 export const siteSchema = z.strictObject({
   schemaVersion: z.literal(1),
@@ -97,6 +114,7 @@ export const siteSchema = z.strictObject({
     phoneLabel: filled,
     emailLabel: filled,
     areaServedLabel: filled,
+    placeholderMessage: filled,
     carousel: z.strictObject({
       roleDescription: filled,
       slideRoleDescription: filled,
@@ -116,10 +134,13 @@ export const pageSchema = z.strictObject({
   slug,
   path: rootPath,
   draft: z.boolean(),
+  placeholder: z.boolean().default(false),
   seo: seoSchema.optional(),
   relatedServiceIds: z.array(z.number().int().positive()).default([]),
   blocks: blocksSchema,
 }).superRefine((page, ctx) => {
+  if (page.placeholder && (page.path === '/' || page.blocks.length > 0)) ctx.addIssue({ code: 'custom', path: ['placeholder'], message: 'Placeholder hanya untuk halaman kosong selain beranda.' });
+  if (!page.placeholder && page.blocks.length === 0) ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Halaman terbit memerlukan block konten.' });
   if (page.path !== '/' && !page.seo) ctx.addIssue({ code: 'custom', path: ['seo'], message: 'SEO wajib untuk halaman selain beranda.' });
   if (page.path !== '/' && page.blocks.some((block) => block.type === 'site-summary')) {
     ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Site summary hanya untuk beranda.' });
@@ -146,6 +167,7 @@ export const serviceSchema = z.strictObject({
   footerOrder: z.number().int().positive().optional(),
   blocks: blocksSchema,
 }).superRefine((service, ctx) => {
+  if (service.blocks.length === 0) ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Layanan memerlukan block konten.' });
   if (service.blocks.some((block) => block.type === 'site-summary')) {
     ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Site summary hanya untuk beranda.' });
   }

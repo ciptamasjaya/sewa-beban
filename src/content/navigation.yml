@@ -1,0 +1,28 @@
+brandLabel: "Sewa Beban"
+quoteLabel: "Minta Penawaran"
+ariaLabel: "Navigasi utama"
+items:
+  - label: "Produk"
+    mobileLabel: "Produk"
+    href: "/produk/"
+    icon: package
+  - label: "Aplikasi"
+    mobileLabel: "Aplikasi"
+    href: "/aplikasi/"
+    icon: wrench
+  - label: "Industri"
+    mobileLabel: "Industri"
+    href: "/industri/"
+    icon: factory
+  - label: "Artikel"
+    mobileLabel: "Artikel"
+    href: "/artikel/"
+    icon: book
+  - label: "Tentang Kami"
+    mobileLabel: "Tentang"
+    href: "/tentang/"
+    icon: info
+  - label: "Kontak"
+    mobileLabel: "Kontak"
+    href: "/kontak/"
+    icon: phone

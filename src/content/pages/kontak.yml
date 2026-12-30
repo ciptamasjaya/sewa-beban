@@ -1,0 +1,10 @@
+schemaVersion: 1
+id: 7
+slug: kontak
+path: /kontak/
+draft: false
+placeholder: true
+seo:
+  title: "Kontak"
+  description: "Informasi kontak PT. Nariza Teknik Inspeksi."
+blocks: []

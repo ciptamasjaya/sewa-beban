@@ -1,6 +1,11 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
-import { pageSchema, serviceSchema, siteSchema } from './lib/schemas.mjs';
+import { navigationSchema, pageSchema, serviceSchema, siteSchema } from './lib/schemas.mjs';
+
+const navigation = defineCollection({
+  loader: glob({ pattern: 'navigation.yml', base: './src/content' }),
+  schema: navigationSchema,
+});
 
 const site = defineCollection({
   loader: glob({ pattern: 'site.yml', base: './src/content' }),
@@ -17,4 +22,4 @@ const services = defineCollection({
   schema: serviceSchema,
 });
 
-export const collections = { site, pages, services };
+export const collections = { navigation, site, pages, services };

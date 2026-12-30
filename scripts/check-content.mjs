@@ -3,7 +3,7 @@ import { basename, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { loadYaml } from '../src/lib/load-yaml.mjs';
-import { isSafeHref, pageSchema, serviceSchema, siteSchema, themeSchema } from '../src/lib/schemas.mjs';
+import { isSafeHref, navigationSchema, pageSchema, serviceSchema, siteSchema, themeSchema } from '../src/lib/schemas.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 
@@ -70,6 +70,7 @@ export async function validateContent(root = projectRoot) {
   yamlFiles(contentRoot);
   const theme = themeSchema.parse(loadYaml(join(root, 'src/data/theme.yml')));
   const site = siteSchema.parse(loadYaml(join(contentRoot, 'site.yml')));
+  const navigation = navigationSchema.parse(loadYaml(join(contentRoot, 'navigation.yml')));
   const pages = yamlFiles(join(contentRoot, 'pages')).map((file) => parseEntry(file, pageSchema));
   const services = yamlFiles(join(contentRoot, 'services')).map((file) => parseEntry(file, serviceSchema));
   const records = [...pages, ...services];
@@ -95,6 +96,9 @@ export async function validateContent(root = projectRoot) {
     anchorIds.set(data.path, new Set(data.blocks.map((block) => block.id)));
   }
   const publishedPaths = new Map([...paths].filter(([, record]) => record.data.draft === false));
+  for (const item of navigation.items) {
+    if (!publishedPaths.has(item.href)) throw new Error(`Navigasi menuju halaman yang tidak terbit: ${item.href}`);
+  }
   const serviceById = new Map(services.map((record) => [record.data.id, record]));
   for (const record of records) {
     for (const id of record.data.relatedServiceIds) {

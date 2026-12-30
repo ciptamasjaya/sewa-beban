@@ -1,0 +1,10 @@
+schemaVersion: 1
+id: 6
+slug: tentang
+path: /tentang/
+draft: false
+placeholder: true
+seo:
+  title: "Tentang Kami"
+  description: "Informasi tentang PT. Nariza Teknik Inspeksi."
+blocks: []

@@ -1,0 +1,10 @@
+schemaVersion: 1
+id: 3
+slug: aplikasi
+path: /aplikasi/
+draft: false
+placeholder: true
+seo:
+  title: "Aplikasi"
+  description: "Informasi Aplikasi."
+blocks: []

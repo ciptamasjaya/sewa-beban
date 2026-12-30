@@ -12,6 +12,7 @@ ui:
   phoneLabel: "Telepon"
   emailLabel: "Email"
   areaServedLabel: "Area layanan"
+  placeholderMessage: "Konten halaman ini sedang disiapkan."
   carousel:
     roleDescription: "tayangan slide"
     slideRoleDescription: "slide"

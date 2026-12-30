@@ -1,0 +1,10 @@
+schemaVersion: 1
+id: 2
+slug: produk
+path: /produk/
+draft: false
+placeholder: true
+seo:
+  title: "Produk"
+  description: "Informasi Produk."
+blocks: []

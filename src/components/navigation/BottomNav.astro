@@ -1,0 +1,69 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { navigation: CollectionEntry<'navigation'>['data'] }
+const { navigation } = Astro.props;
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const iconPaths = {
+  package: ['m12 3 9 5-9 5-9-5 9-5Z', 'M3 8v8l9 5 9-5V8', 'M12 13v8'],
+  wrench: ['M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18a2 2 0 0 0 3 3l5.3-5.3a5 5 0 0 0 6.4-6.4l-3.2 3.2-3-3 3.2-3.2Z'],
+  factory: ['M3 21V9l6 3V9l6 3V5h6v16H3Z', 'M7 17h1', 'M12 17h1', 'M17 17h1'],
+  book: ['M4 19.5A2.5 2.5 0 0 1 6.5 17H20', 'M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z'],
+  info: ['M12 11v6', 'M12 7h.01'],
+  phone: ['M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.4 10a16 16 0 0 0 6.6 6.6l1.6-1.6a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.7 2Z'],
+};
+---
+<nav class="bottom-nav" aria-label={navigation.ariaLabel}>
+  {navigation.items.map((item) => {
+    const active = pathname === item.href || pathname.startsWith(item.href);
+    return <a href={item.href} class:list={{ active }} aria-current={pathname === item.href ? 'page' : active ? 'location' : undefined} aria-label={item.label}>
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        {item.icon === 'info' && <circle cx="12" cy="12" r="10" />}
+        {iconPaths[item.icon].map((path) => <path d={path} />)}
+      </svg>
+      <span aria-hidden="true">{item.mobileLabel}</span>
+    </a>;
+  })}
+</nav>
+
+<style>
+  .bottom-nav {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 30;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding-block: .25rem calc(.25rem + env(safe-area-inset-bottom, 0px));
+    border-block-start: 1px solid var(--color-tertiary);
+    background: var(--color-background);
+    color: var(--color-primary);
+  }
+  .bottom-nav a {
+    display: flex;
+    min-block-size: 3.5rem;
+    min-inline-size: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .125rem;
+    border-radius: .375rem;
+    color: inherit;
+    font-size: clamp(.5625rem, 2.5vw, .6875rem);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+  }
+  .bottom-nav a.active { background: var(--color-tertiary); }
+  .bottom-nav a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -3px; }
+  .bottom-nav svg {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (min-width: 64rem) { .bottom-nav { display: none; } }
+</style>

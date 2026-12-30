@@ -1,6 +1,8 @@
 ---
-import type { CollectionEntry } from 'astro:content';
+import { getEntry, type CollectionEntry } from 'astro:content';
 import { theme } from '../lib/theme.mjs';
+import MobileHeader from '../components/navigation/MobileHeader.astro';
+import BottomNav from '../components/navigation/BottomNav.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -10,6 +12,9 @@ interface Props {
 }
 
 const { site, title = site.legalName, description } = Astro.props;
+const navigationEntry = await getEntry('navigation', 'navigation');
+if (!navigationEntry) throw new Error('Data navigasi tidak tersedia.');
+const navigation = navigationEntry.data;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const themeStyle = {
   '--color-primary': theme.colors.primary,
@@ -30,11 +35,16 @@ const themeStyle = {
   </head>
   <body>
     <a class="skip-link" href="#main">{site.ui.skipToContent}</a>
+    <MobileHeader navigation={navigation} site={site} />
     <main id="main"><slot /></main>
+    <BottomNav navigation={navigation} />
   </body>
 </html>
 
 <style>
-  .skip-link { position: absolute; inset-block-start: -5rem; inset-inline-start: 1rem; padding: .5rem 1rem; background: var(--color-background); z-index: 10; }
+  .skip-link { position: absolute; inset-block-start: -5rem; inset-inline-start: 1rem; padding: .5rem 1rem; background: var(--color-background); z-index: 40; }
   .skip-link:focus { inset-block-start: 1rem; }
+  @media (max-width: 63.999rem) {
+    body { padding-block-end: calc(4.1rem + env(safe-area-inset-bottom, 0px)); }
+  }
 </style>

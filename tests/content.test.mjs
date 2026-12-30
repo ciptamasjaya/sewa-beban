@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { cp, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -13,8 +13,11 @@ async function fixture(fn) {
   const root = await mkdtemp(join(tmpdir(), 'sewa-beban-content-'));
   try {
     for (const dir of ['src/content/pages', 'src/content/services', 'src/data', 'public/images']) await mkdir(join(root, dir), { recursive: true });
-    for (const file of ['src/content/site.yml', 'src/content/pages/home.yml', 'src/data/theme.yml']) {
+    for (const file of ['src/content/site.yml', 'src/content/navigation.yml', 'src/data/theme.yml']) {
       await cp(join(sourceRoot, file), join(root, file));
+    }
+    for (const file of await readdir(join(sourceRoot, 'src/content/pages'))) {
+      if (file.endsWith('.yml')) await cp(join(sourceRoot, 'src/content/pages', file), join(root, 'src/content/pages', file));
     }
     await fn(root);
   } finally {
@@ -24,7 +27,7 @@ async function fixture(fn) {
 
 test('data awal valid dan referensi layanan rusak ditolak', async () => fixture(async (root) => {
   const home = join(root, 'src/content/pages/home.yml');
-  assert.equal((await validateContent(root)).pages, 1);
+  assert.equal((await validateContent(root)).pages, 7);
   await writeFile(home, `${await readFile(home, 'utf8')}relatedServiceIds: [999]\n`);
   await assert.rejects(validateContent(root), /relatedServiceIds/);
 }));
@@ -48,7 +51,7 @@ test('ID ganda ditolak sebelum rendering', async () => fixture(async (root) => {
 }));
 
 test('slug ganda ditolak lintas koleksi', async () => fixture(async (root) => {
-  await writeFile(join(root, 'src/content/services/home.yml'), `schemaVersion: 1\nid: 2\nslug: home\npath: /services/home/\ndraft: false\ntitle: "Contoh"\nsummary: "Ringkasan"\nseo:\n  title: "Contoh"\n  description: "Deskripsi"\nblocks:\n  - type: text\n    id: deskripsi\n    heading: "Contoh"\n    paragraphs: ["Uraian"]\n`);
+  await writeFile(join(root, 'src/content/services/home.yml'), `schemaVersion: 1\nid: 999\nslug: home\npath: /services/home/\ndraft: false\ntitle: "Contoh"\nsummary: "Ringkasan"\nseo:\n  title: "Contoh"\n  description: "Deskripsi"\nblocks:\n  - type: text\n    id: deskripsi\n    heading: "Contoh"\n    paragraphs: ["Uraian"]\n`);
   await assert.rejects(validateContent(root), /slug duplikat/);
 }));
 
@@ -62,7 +65,7 @@ test('hero beranda menuntut lima slide dan tidak menghasilkan H1 kedua', async (
     slides: Array.from({ length: 5 }, (_, index) => ({ title: `Judul ${index + 1}`, description: `Deskripsi ${index + 1}` })),
   }];
   await writeFile(home, YAML.stringify(page));
-  assert.equal((await validateContent(root)).pages, 1);
+  assert.equal((await validateContent(root)).pages, 7);
   page.blocks[0].slides.pop();
   await writeFile(home, YAML.stringify(page));
   await assert.rejects(validateContent(root), /tepat lima slide/);
@@ -78,4 +81,12 @@ test('penekanan judul hero harus cocok dengan teks judul', async () => fixture(a
   page.blocks[0].slides[0].emphasis = 'Tidak Ada';
   await writeFile(home, YAML.stringify(page));
   await assert.rejects(validateContent(root), /Teks emphasis harus muncul tepat sekali/);
+}));
+
+test('navigasi bawah hanya menuju halaman yang terbit', async () => fixture(async (root) => {
+  const file = join(root, 'src/content/navigation.yml');
+  const navigation = YAML.parse(await readFile(file, 'utf8'));
+  navigation.items[0].href = '/tidak-ada/';
+  await writeFile(file, YAML.stringify(navigation));
+  await assert.rejects(validateContent(root), /Navigasi menuju halaman yang tidak terbit/);
 }));

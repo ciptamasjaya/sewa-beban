@@ -1,0 +1,10 @@
+schemaVersion: 1
+id: 5
+slug: artikel
+path: /artikel/
+draft: false
+placeholder: true
+seo:
+  title: "Artikel"
+  description: "Informasi Artikel."
+blocks: []
