@@ -7,3 +7,5 @@
 - MUST protect credentials and personal data; no secrets in public content.
 - MUST avoid unrelated changes, destructive actions and dependency additions without justification.
 - SHOULD use native Astro and CSS before client frameworks. Obtain owner approval for material architecture changes.
+
+- MUST source brand colors from `src/data/theme.yml`; do not hardcode brand HEX values in rendering components or duplicate them in stylesheets. Use semantic CSS custom properties derived from validated tokens. Palette changes require owner approval.
