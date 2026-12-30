@@ -1,0 +1,29 @@
+schemaVersion: 1
+id: 1005
+slug: mobile-crane
+path: /services/mobile-crane/
+draft: false
+title: "Mobilisasi dan Demobilisasi Mobile Crane"
+summary: "Mobilisasi dan demobilisasi peralatan uji beban menggunakan mobile crane."
+seo:
+  title: "Mobilisasi dan Demobilisasi Mobile Crane | Sewa Beban"
+  description: "Mobilisasi dan demobilisasi peralatan uji beban menggunakan mobile crane. Pemilihan peralatan disesuaikan dengan kebutuhan dan kondisi lokasi."
+relatedServiceIds: [1001, 1002, 1003, 1004]
+footerFeatured: true
+footerOrder: 5
+blocks:
+  - type: text
+    id: ringkasan
+    heading: "Informasi layanan"
+    paragraphs:
+      - "Mobilisasi dan demobilisasi peralatan uji beban menggunakan mobile crane."
+      - "Kelas armada bersifat nominal. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi."
+    image:
+      src: /images/placeholders/landscape.webp
+      alt: ""
+      width: 1200
+      height: 900
+      placeholder: true
+    action:
+      label: "Minta Penawaran"
+      href: /kontak/
