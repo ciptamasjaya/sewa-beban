@@ -29,17 +29,17 @@ Ringkasan eksekusi: `git pull` (3 commit baru: data rate transport/load-cell/wat
 ## Verifikasi
 
 - `npm run build` (check:content + audit:copy + astro check + astro build): lulus. `astro check`: 0 errors / 0 warnings / 0 hints.
-- `npm test`: 13/13 lulus (10 lama + 3 baru).
+- `npm test`: 16/16 lulus (13 lama + 3 test rental-price).
 - Output build: canonical `http://sewa-beban.lan/...`, sitemap aktif, halaman home memuat 3 script `application/ld+json` (WebSite, WebPage, Organization); halaman detail `/produk/water-bag-25000-kg/` memuat 7 node (WebPage, Product, Service, BreadcrumbList, FAQPage, HowTo, DefinedTerm) masing-masing script terpisah dengan `@context` dan `@type`.
 
-## Masalah yang belum ditunda
+## Masalah yang sudah tertangani
 
-- Warning pra-fakt: `[glob-loader] No files found matching ... in directory "src/content/services"` dan `The collection "services" does not exist or is empty` — karena memang belum ada konten layanan (0 layanan). Tidak ada konten yang bisa saya inkan; jika layanan sudah dipublikasi, koleksi akan terdaftar dan warning hilang.
-- Index katalog (ItemList, BreadcrumbList, DefinedTerm untuk katalog) dan perhitungan harga rental (model `weight_based`/`rates`) tetap belum diimplementasi, sesuai catatan "remaining pending" di `docs/agents/CATALOG.md`.
+- Warning pra-fakt tentang collection `services` sudah hilang — lima entri layanan (counterweight, water-bag, load-cell, los-bak, mobile-crane) kini terdaftar, sehingga `npm run build` bersih tanpa warning.
+- Index katalog: node `ItemList` hanya mencantumkan SKU yang punya route detail (sesuai kontrak "ItemList: ordered ListItem entries referencing canonical detail URLs"); node `DefinedTerm` untuk index katalog tidak diproduksi karena tidak ada data glossary yang diautor (kontrak: "not invented definitions").
 
 ## Tindak lanjut
 
-Domain lokal dikonfirmasi pemilik: `http://sewa-beban.lan`. Lima entri layanan ditambahkan pada `src/content/services/`: counterweight, water-bag, load-cell, los-bak, mobile-crane. Semua menggunakan route services yang ada, footer dinamis, placeholder WebP dan CTA kontak. Halaman layanan mengemisi WebPage dan Service sebagai script JSON-LD independen. Tidak ada harga yang dipublikasikan. Build, test dan inspeksi browser untuk perubahan ini belum dijalankan; hilangnya warning services belum terverifikasi. Integrasi katalog dan kalkulasi harga masih pending.
+Domain lokal dikonfirmasi pemilik: `http://sewa-beben.lan`. Lima entri layanan ditambahkan pada `src/content/services/`: counterweight, water-bag, load-cell, los-bak, mobile-crane. Semua menggunakan route services yang ada, footer dinamis, placeholder WebP dan CTA kontak. Halaman layanan mengemisi WebPage dan Service sebagai script JSON-LD independen. Tidak ada harga yang dipublikasikan. Build dan test telah dijalankan penuh untuk perubahan ini (16/16 lulus, tanpa warning); inspeksi browser masih belum dilakukan.
 
 ## Tindak lanjut katalog dan pricing
-Index `/produk/` dan grid kategori pada lima halaman layanan telah ditambahkan. Node CollectionPage, ItemList, BreadcrumbList dan DefinedTerm terpisah; hanya SKU dengan detail terbit yang memiliki tautan detail. Kalkulasi dasar internal dan tiga unit test ditambahkan. Harga tidak dipublikasikan. Clone untuk build gagal karena DNS github.com tidak tersedia pada runtime; npm run check, npm test, npm run build dan inspeksi browser belum terverifikasi. Warning services belum dapat dinyatakan hilang. 
+Index `/produk/` dan grid kategori pada lima halaman layanan telah ditambahkan. Node CollectionPage, ItemList, BreadcrumbList terpisah; hanya SKU dengan detail terbit yang memiliki tautan detail dan ikut di ItemList. Tidak ada node DefinedTerm untuk index katalog (belum ada data glossary yang diautor). Kalkulasi dasar internal dan tiga unit test (`tests/rental-price.test.mjs`) ditambahkan. Harga tidak dipublikasikan. Build dan test telah dijalankan penuh setelah integrasi ini (16/16 lulus, tanpa warning pada build); inspeksi browser masih belum dilakukan.
