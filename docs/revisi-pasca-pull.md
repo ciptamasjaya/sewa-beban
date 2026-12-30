@@ -40,3 +40,6 @@ Ringkasan eksekusi: `git pull` (3 commit baru: data rate transport/load-cell/wat
 ## Tindak lanjut
 
 Domain lokal dikonfirmasi pemilik: `http://sewa-beban.lan`. Lima entri layanan ditambahkan pada `src/content/services/`: counterweight, water-bag, load-cell, los-bak, mobile-crane. Semua menggunakan route services yang ada, footer dinamis, placeholder WebP dan CTA kontak. Halaman layanan mengemisi WebPage dan Service sebagai script JSON-LD independen. Tidak ada harga yang dipublikasikan. Build, test dan inspeksi browser untuk perubahan ini belum dijalankan; hilangnya warning services belum terverifikasi. Integrasi katalog dan kalkulasi harga masih pending.
+
+## Tindak lanjut katalog dan pricing
+Index `/produk/` dan grid kategori pada lima halaman layanan telah ditambahkan. Node CollectionPage, ItemList, BreadcrumbList dan DefinedTerm terpisah; hanya SKU dengan detail terbit yang memiliki tautan detail. Kalkulasi dasar internal dan tiga unit test ditambahkan. Harga tidak dipublikasikan. Clone untuk build gagal karena DNS github.com tidak tersedia pada runtime; npm run check, npm test, npm run build dan inspeksi browser belum terverifikasi. Warning services belum dapat dinyatakan hilang. 
