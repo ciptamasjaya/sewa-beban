@@ -7,4 +7,13 @@ placeholder: true
 seo:
   title: "Aplikasi"
   description: "Informasi Aplikasi."
+hero:
+  title: "Aplikasi"
+  description: "Informasi Aplikasi."
+  image:
+    src: /images/placeholders/landscape.webp
+    alt: ""
+    width: 1200
+    height: 900
+    placeholder: true
 blocks: []
