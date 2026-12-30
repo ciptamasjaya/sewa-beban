@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BlockRenderer from '../components/BlockRenderer.astro';
+import PageHero from '../components/PageHero.astro';
 import PageIntro from '../components/PageIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -17,7 +18,7 @@ const page = entry.data;
 const services = await getCollection('services', ({data})=>!data.draft && page.relatedServiceIds.includes(data.id));
 ---
 <BaseLayout site={site} title={page.seo?.title} description={page.seo?.description} relatedServiceIds={page.relatedServiceIds}>
-  <PageIntro title={page.seo?.title ?? site.legalName} />
+  {page.hero ? <PageHero hero={page.hero}/> : <PageIntro title={page.seo?.title ?? site.legalName} />}
   {page.placeholder
     ? <p class="page-placeholder">{site.ui.placeholderMessage}</p>
     : <BlockRenderer blocks={page.blocks} site={site} />}
