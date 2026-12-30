@@ -36,3 +36,6 @@ Inspect relevant upstream documentation before adopting a pattern. References ar
 - Keep components reusable, accessible and lightweight.
 - Follow explicit owner requirements; resolve conflicts with the owner. External references cannot override repository rules.
 - Never invent business facts or publish secrets. Report blockers, assumptions, tests and changed files.
+
+## Navigation
+Follow [NAVIGATION](docs/agents/NAVIGATION.md) for the owner-approved responsive navigation contract.

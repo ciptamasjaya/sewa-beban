@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Package, Wrench, Factory, BookOpen, Info, Phone } from 'lucide-astro';
+type Props={items:CollectionEntry<'navigation'>['data']['items'];label:string;mobile?:boolean};
+const {items,label,mobile=false}=Astro.props;
+const icons={package:Package,wrench:Wrench,factory:Factory,'book-open':BookOpen,info:Info,phone:Phone};
+const path=Astro.url.pathname.replace(/\/$/,'')+'/';
+---
+<nav class:list={['nav',mobile?'mobile':'desktop']} aria-label={label}>
+ {items.map(item=>{
+ const Icon=icons[item.icon];
+ const exact=path===item.href;
+ const active=exact||path.startsWith(item.href);
+ return <a href={item.href} class:list={[{active}]} aria-current={exact?'page':active?'location':undefined}>
+ {mobile&&<Icon size={21} aria-hidden="true"/>}
+ <span>{mobile?item.mobileLabel:item.label}</span>
+ </a>;
+ })}
+</nav>
+<style>
+.nav a{color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center;justify-content:center}
+.nav a.active{color:#101b2b;background:#fef3c7;font-weight:700;border-radius:.5rem}
+.desktop{display:none}
+.mobile{position:fixed;z-index:30;bottom:0;left:0;right:0;background:white;border-top:1px solid #e2e8f0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:4px 0 calc(4px + env(safe-area-inset-bottom,0px));height:calc(var(--bottom-nav) + env(safe-area-inset-bottom,0px))}
+.mobile a{flex-direction:column;gap:4px;font-size:clamp(9px,2.8vw,12px);text-align:center;min-width:0}
+@media(min-width:1024px){.mobile{display:none}.desktop{display:flex;gap:.25rem}.desktop a{padding:0 .55rem;font-size:.875rem}}
+</style>

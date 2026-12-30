@@ -1,0 +1,40 @@
+brand:
+  label: Sewa Beban
+  href: /
+cta:
+  label: Minta Penawaran
+  href: /kontak/penawaran/
+aria:
+  primary: Navigasi utama
+  mobile: Navigasi utama mobile
+items:
+  - id: products
+    label: Produk
+    mobileLabel: Produk
+    href: /produk/
+    icon: package
+  - id: applications
+    label: Aplikasi
+    mobileLabel: Aplikasi
+    href: /aplikasi/
+    icon: wrench
+  - id: industries
+    label: Industri
+    mobileLabel: Industri
+    href: /industri/
+    icon: factory
+  - id: articles
+    label: Artikel
+    mobileLabel: Artikel
+    href: /artikel/
+    icon: book-open
+  - id: about
+    label: Tentang Kami
+    mobileLabel: Tentang
+    href: /tentang/
+    icon: info
+  - id: contact
+    label: Kontak
+    mobileLabel: Kontak
+    href: /kontak/
+    icon: phone

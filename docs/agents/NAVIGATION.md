@@ -1,0 +1,5 @@
+# Navigation contract
+Owner decisions: exactly six primary links (Produk, Aplikasi, Industri, Artikel, Tentang Kami, Kontak); no Beranda link in either nav. Brand links to root. CTA is separate. Mobile header contains brand and CTA only; all six links move to fixed bottom navigation.
+Implementation defaults: breakpoint 1024px, sticky header, equal-width bottom links, Lucide icons, short mobile label Tentang, safe-area inset, reserved body space, URL-based active state including descendants, no hamburger and no client hydration. Colors are provisional. Brand is text until real logo is supplied.
+Canonical data: src/content/navigation.yml. Validate six unique IDs and paths, no root nav item, and route existence. Pages are YAML; temporary landing pages are not final content. CTA currently opens an email-based inquiry page.
+QA: run npm install, npm run check, npm run validate; inspect 320/375/768/1024/1440px, safe areas, focus, active states, footer/content clearance and links. Browser and build checks remain pending until executed. At 320px six equal slots cannot each be 44px wide if viewport is below 264px; verify label fit at supported sizes.

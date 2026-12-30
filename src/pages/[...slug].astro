@@ -1,0 +1,21 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+export async function getStaticPaths(){
+ const pages=await getCollection('pages');
+ const nav=await getEntry('navigation','navigation');
+ if(!nav) throw new Error('Missing navigation');
+ const slugs=new Set(pages.map(p=>p.data.slug));
+ if(slugs.size!==pages.length) throw new Error('Duplicate page slug');
+ for(const link of [nav.data.brand,nav.data.cta,...nav.data.items]) if(!slugs.has(link.href)) throw new Error('Missing route: '+link.href);
+ return pages.map(page=>({params:{slug:page.data.slug.slice(1,-1)||undefined},props:{page}}));
+}
+const {page}=Astro.props;
+const site=await getEntry('site','site');
+if(!site) throw new Error('Missing site');
+---
+<Base title={page.data.title}>
+ <h1>{page.data.heading}</h1>
+ <p>{page.data.body}</p>
+ {page.data.showContact&&<a href={'mailto:'+site.data.contact.email}>{site.data.contact.email}</a>}
+</Base>
