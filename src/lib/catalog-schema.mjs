@@ -10,7 +10,7 @@ export const catalogSchema = z.strictObject({
   name: filled, capacityKg: z.number().int().positive(),
   capacityMeaning: z.enum(['weight','rated_capacity','nominal_fleet_class']),
   description: filled, seo: z.strictObject({title: filled, description: filled}),
-  image: imageSchema, pricingRef: filled,
+  image: imageSchema, pricingRef: filled.nullable(),
   specifications: z.strictObject({heading: filled, note: filled, rows: z.array(z.strictObject({label: filled, value: filled})).min(1)}).optional()
  })).min(1)
 }).superRefine(({items},ctx)=>{

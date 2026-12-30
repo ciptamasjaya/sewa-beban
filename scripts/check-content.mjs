@@ -66,6 +66,7 @@ function validateCatalogCrossReferences({ items, details }, pricingEntries) {
   const itemSkus = new Set(items.map(({ item }) => item.sku));
   const detailSkus = new Set();
   for (const { file, item } of items) {
+    if (item.pricingRef === null && item.capacityMeaning === 'nominal_fleet_class') continue;
     if (!pricingById.has(item.pricingRef)) throw new Error(`${file}: pricingRef tidak ditemukan: ${item.pricingRef}`);
     const pricing = pricingById.get(item.pricingRef);
     if (pricing && pricing.model !== 'weight_based' && !pricingHasCapacity(pricing, item.category, item.capacityKg)) {

@@ -147,7 +147,41 @@ items:
         "height": 900,
         "placeholder": true
       },
-      "pricingRef": "counterweight"
+      "pricingRef": "counterweight",
+      "specifications": {
+        "heading": "Spesifikasi teknis",
+        "note": "Dimensi estimasi berdasarkan foto dan pendekatan volume besi cor, bukan pengukuran aktual. Material, berat aktual, konstruksi dan titik angkat perlu diverifikasi. Bukan acuan fabrikasi atau pengangkatan.",
+        "rows": [
+          {
+            "label": "Berat nominal",
+            "value": "5.000 kg (5 ton)"
+          },
+          {
+            "label": "Material (asumsi)",
+            "value": "Besi cor"
+          },
+          {
+            "label": "Panjang (estimasi)",
+            "value": "3.000 mm"
+          },
+          {
+            "label": "Lebar (estimasi)",
+            "value": "2.000 mm"
+          },
+          {
+            "label": "Tebal (estimasi)",
+            "value": "120 mm"
+          },
+          {
+            "label": "Bentuk",
+            "value": "Balok persegi panjang pipih"
+          },
+          {
+            "label": "Finishing",
+            "value": "Hijau industrial dengan marka kuning"
+          }
+        ]
+      }
     }
   - {
       "sku": "SB-CW-010000",
@@ -400,6 +434,69 @@ items:
         "placeholder": true
       },
       "pricingRef": "transport"
+    }
+  - {
+      "sku": "SB-LB-030000",
+      "slug": "los-bak-30000-kg",
+      "category": "los-bak",
+      "name": "Los Bak Tanpa Crane 30 ton",
+      "capacityKg": 30000,
+      "capacityMeaning": "nominal_fleet_class",
+      "description": "Pilihan armada Los Bak Tanpa Crane 30 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Los Bak Tanpa Crane 30 ton | Sewa Beban",
+        "description": "Pilihan armada Los Bak Tanpa Crane 30 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": null,
+      "specifications": {
+        "heading": "Spesifikasi teknis",
+        "note": "Kelas 30 ton berdasarkan informasi pemilik, bukan daya angkut legal terverifikasi. Dimensi bak merupakan estimasi; verifikasi dokumen kendaraan, ukuran bak dan batas muatan sebelum mobilisasi. Tarif belum ditetapkan.",
+        "rows": [
+          {
+            "label": "Kelas nominal",
+            "value": "30 ton"
+          },
+          {
+            "label": "Merek",
+            "value": "Mitsubishi Fuso"
+          },
+          {
+            "label": "Konfigurasi",
+            "value": "6×4, tiga sumbu"
+          },
+          {
+            "label": "Jenis bak",
+            "value": "Flatbed / los bak"
+          },
+          {
+            "label": "Panjang bak (estimasi)",
+            "value": "9.000 mm"
+          },
+          {
+            "label": "Lebar bak (estimasi)",
+            "value": "2.500 mm"
+          },
+          {
+            "label": "Warna kabin",
+            "value": "Oranye"
+          },
+          {
+            "label": "Warna bak",
+            "value": "Hitam"
+          },
+          {
+            "label": "Crane",
+            "value": "Tanpa crane"
+          }
+        ]
+      }
     }
   - {
       "sku": "SB-MC-005000",

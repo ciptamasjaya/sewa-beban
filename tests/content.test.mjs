@@ -40,7 +40,7 @@ test('data awal valid dan referensi layanan rusak ditolak', async () => fixture(
   const home = join(root, 'src/content/pages/home.yml');
   const result = await validateContent(root);
   assert.equal(result.pages, 8);
-  assert.equal(result.catalog, 22);
+  assert.equal(result.catalog, 23);
   assert.equal(result.pricing, 4);
   await writeFile(home, `${await readFile(home, 'utf8')}relatedServiceIds: [999]\n`);
   await assert.rejects(validateContent(root), /relatedServiceIds/);
