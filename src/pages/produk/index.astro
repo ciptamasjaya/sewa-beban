@@ -8,6 +8,15 @@ import IndependentJsonLd from '../../components/seo/IndependentJsonLd.astro';
 const [site, page, catalog, details, navigation] = await Promise.all([getEntry('site','site'),getEntry('pages','produk'),getEntry('catalog','items'),getCollection('catalogDetails'),getEntry('navigation','navigation')]);
 if (!site || !page || !catalog || !navigation) throw new Error('Missing catalog data');
 const items = catalog.data.items;
+const services = await getCollection('services', ({data})=>!data.draft);
+const categories = [...new Set(items.map(item=>item.category))];
+const groups = categories.map(category=>{
+ const service=services.find(({data})=>data.slug===category)?.data;
+ if(!service) throw new Error('Missing catalog category service: '+category);
+ const groupItems=items.filter(item=>item.category===category);
+ const banner=service.blocks.flatMap(block=> 'image' in block && block.image ? [block.image] : [])[0] ?? groupItems[0].image;
+ return {category,service,items:groupItems,banner};
+});
 const pilot = details[0]?.data;
 const nodes: Record<string,unknown>[] = [];
 if (Astro.site) {
@@ -23,5 +32,25 @@ if (Astro.site) {
  {pilot && <nav aria-label={pilot.breadcrumbLabel}><a href="/">{pilot.homeLabel}</a> / <span aria-current="page">{pilot.catalogLabel}</span></nav>}
  <PageIntro title={page.data.seo?.title ?? navigation.data.brandLabel}/>
  <BlockRenderer blocks={page.data.blocks} site={site.data}/>
- <CatalogGrid items={items}/>
+ <nav class="category-nav" aria-label={page.data.seo?.title}>{groups.map(({category,service})=><a class="glass-surface" href={`#${category}`}>{service.title}</a>)}</nav>
+ {groups.map(({category,service,items,banner})=><section id={category} class="category-section" aria-labelledby={`heading-${category}`}>
+  <header class="category-banner">
+   <img src={banner.src} alt={banner.alt} width={banner.width} height={banner.height} loading="lazy"/>
+   <div class="banner-copy glass-surface"><h2 id={`heading-${category}`}>{service.title}</h2><p>{service.summary}</p><a href={service.path}>{service.title}</a></div>
+  </header>
+  <CatalogGrid items={items} variant={category}/>
+ </section>)}
 </BaseLayout>
+
+<style>
+.category-nav{display:flex;flex-wrap:wrap;gap:.75rem;width:min(100% - 2rem,75rem);margin:1rem auto 3rem}
+.category-nav a{padding:.65rem 1rem;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+.category-section{margin-block:0 4rem;scroll-margin-top:7rem}
+.category-banner{position:relative;isolation:isolate;display:grid;align-items:end;min-height:clamp(16rem,32vw,28rem);overflow:hidden;background:linear-gradient(120deg,var(--color-primary),var(--color-secondary) 60%,var(--color-tertiary));padding:clamp(1rem,5vw,4rem)}
+.category-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.banner-copy{width:min(100%,38rem);padding:clamp(1rem,3vw,2rem);color:var(--color-primary)}
+.banner-copy h2{font-size:clamp(1.5rem,4vw,2.75rem);line-height:1.15;margin:0 0 .5rem}
+.banner-copy a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.banner-copy{background:color-mix(in srgb,var(--color-background) 78%,transparent);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}}
+@media(prefers-reduced-transparency:reduce){.banner-copy{background:var(--color-background);backdrop-filter:none;-webkit-backdrop-filter:none}}
+</style>
