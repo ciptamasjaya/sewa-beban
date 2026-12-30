@@ -6,7 +6,7 @@ import { theme } from './src/lib/theme.mjs';
 // Loading the validated palette here makes an invalid theme fail every build.
 void theme;
 
-const rawSite = (process.env.SITE_URL?.trim() || 'http://sewa-beben.lan');
+const rawSite = (process.env.SITE_URL?.trim() || 'http://sewa-beban.lan');
 let site;
 if (rawSite) {
   const url = new URL(rawSite);
