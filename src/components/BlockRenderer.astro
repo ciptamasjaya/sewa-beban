@@ -3,6 +3,8 @@ import type { CollectionEntry } from 'astro:content';
 import SiteSummary from './blocks/SiteSummary.astro';
 import TextBlock from './blocks/TextBlock.astro';
 import HeroSlides from './blocks/HeroSlides.astro';
+import ParallaxPanorama from './blocks/ParallaxPanorama.astro';
+import BentoGrid from './blocks/BentoGrid.astro';
 
 interface Props {
   blocks: CollectionEntry<'pages'>['data']['blocks'];
@@ -10,9 +12,14 @@ interface Props {
   heroHeadingLevel?: 'h1' | 'h2';
 }
 const { blocks, site, heroHeadingLevel = 'h2' } = Astro.props;
+const hero = blocks.find((block) => block.type === 'hero-slides');
 ---
 {blocks.map((block) => block.type === 'site-summary'
   ? <SiteSummary id={block.id} site={site} />
   : block.type === 'hero-slides'
     ? <HeroSlides block={block} labels={site.ui.carousel} firstHeadingLevel={heroHeadingLevel} />
-    : <TextBlock block={block} />)}
+    : block.type === 'panorama'
+      ? <ParallaxPanorama block={block} site={site} />
+      : block.type === 'bento-grid'
+        ? <BentoGrid block={block} slides={hero?.type === 'hero-slides' ? hero.slides : []} />
+        : <TextBlock block={block} />)}

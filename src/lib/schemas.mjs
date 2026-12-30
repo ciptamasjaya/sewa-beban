@@ -69,13 +69,29 @@ const heroSlidesBlock = z.strictObject({
   })).min(2).max(8),
 });
 
-export const blockSchema = z.discriminatedUnion('type', [siteSummaryBlock, textBlock, heroSlidesBlock]);
+const panoramaBlock = z.strictObject({
+  type: z.literal('panorama'),
+  id: anchor,
+  image: imageSchema,
+});
+
+const bentoGridBlock = z.strictObject({
+  type: z.literal('bento-grid'),
+  id: anchor,
+  heading: filled,
+  source: z.literal('hero-slides'),
+});
+
+export const blockSchema = z.discriminatedUnion('type', [siteSummaryBlock, textBlock, heroSlidesBlock, panoramaBlock, bentoGridBlock]);
 
 const blocksSchema = z.array(blockSchema).superRefine((blocks, ctx) => {
   const seen = new Set();
   for (const [index, block] of blocks.entries()) {
     if (seen.has(block.id)) ctx.addIssue({ code: 'custom', path: [index, 'id'], message: 'ID block duplikat.' });
     seen.add(block.id);
+    if (block.type === 'bento-grid' && !blocks.slice(0, index).some((item) => item.type === 'hero-slides')) {
+      ctx.addIssue({ code: 'custom', path: [index], message: 'Bento grid memerlukan hero slides sebelumnya.' });
+    }
   }
 });
 

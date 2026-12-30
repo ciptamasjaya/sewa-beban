@@ -12,13 +12,14 @@ const sourceRoot = fileURLToPath(new URL('../', import.meta.url));
 async function fixture(fn) {
   const root = await mkdtemp(join(tmpdir(), 'sewa-beban-content-'));
   try {
-    for (const dir of ['src/content/pages', 'src/content/services', 'src/data', 'public/images']) await mkdir(join(root, dir), { recursive: true });
+    for (const dir of ['src/content/pages', 'src/content/services', 'src/data', 'public/images/placeholders']) await mkdir(join(root, dir), { recursive: true });
     for (const file of ['src/content/site.yml', 'src/content/navigation.yml', 'src/data/theme.yml']) {
       await cp(join(sourceRoot, file), join(root, file));
     }
     for (const file of await readdir(join(sourceRoot, 'src/content/pages'))) {
       if (file.endsWith('.yml')) await cp(join(sourceRoot, 'src/content/pages', file), join(root, 'src/content/pages', file));
     }
+    await cp(join(sourceRoot, 'public/images/placeholders/ultrawide.webp'), join(root, 'public/images/placeholders/ultrawide.webp'));
     await fn(root);
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -81,6 +82,14 @@ test('penekanan judul hero harus cocok dengan teks judul', async () => fixture(a
   page.blocks[0].slides[0].emphasis = 'Tidak Ada';
   await writeFile(home, YAML.stringify(page));
   await assert.rejects(validateContent(root), /Teks emphasis harus muncul tepat sekali/);
+}));
+
+test('bento grid memerlukan sumber hero slides sebelumnya', async () => fixture(async (root) => {
+  const home = join(root, 'src/content/pages/home.yml');
+  const page = YAML.parse(await readFile(home, 'utf8'));
+  page.blocks = page.blocks.filter((block) => block.type !== 'hero-slides');
+  await writeFile(home, YAML.stringify(page));
+  await assert.rejects(validateContent(root), /Bento grid memerlukan hero slides sebelumnya/);
 }));
 
 test('navigasi bawah hanya menuju halaman yang terbit', async () => fixture(async (root) => {

@@ -27,3 +27,15 @@ blocks:
       - title: "Laporan dan Sertifikasi"
         emphasis: "Sertifikasi"
         description: "Laporan hasil pengujian dan sertifikasi uji beban menjadi bukti valid untuk kebutuhan inspeksi maupun serah terima proyek."
+  - type: panorama
+    id: panorama
+    image:
+      src: "/images/placeholders/ultrawide.webp"
+      alt: ""
+      width: 1920
+      height: 640
+      placeholder: true
+  - type: bento-grid
+    id: lingkup
+    heading: "Sewa dan Uji Beban"
+    source: hero-slides
