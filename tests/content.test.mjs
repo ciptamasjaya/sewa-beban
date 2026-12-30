@@ -71,3 +71,11 @@ test('hero beranda menuntut lima slide dan tidak menghasilkan H1 kedua', async (
   await writeFile(home, YAML.stringify(page));
   await assert.rejects(validateContent(root), /dua H1/);
 }));
+
+test('penekanan judul hero harus cocok dengan teks judul', async () => fixture(async (root) => {
+  const home = join(root, 'src/content/pages/home.yml');
+  const page = YAML.parse(await readFile(home, 'utf8'));
+  page.blocks[0].slides[0].emphasis = 'Tidak Ada';
+  await writeFile(home, YAML.stringify(page));
+  await assert.rejects(validateContent(root), /Teks emphasis harus muncul tepat sekali/);
+}));

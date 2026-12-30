@@ -58,7 +58,14 @@ const heroSlidesBlock = z.strictObject({
   intervalMs: z.number().int().min(6000).max(20000).default(8000),
   slides: z.array(z.strictObject({
     title: filled.max(80),
+    emphasis: filled.max(80).optional(),
     description: filled.max(220),
+  }).superRefine((slide, ctx) => {
+    if (!slide.emphasis) return;
+    const first = slide.title.indexOf(slide.emphasis);
+    if (first < 0 || slide.title.indexOf(slide.emphasis, first + slide.emphasis.length) >= 0) {
+      ctx.addIssue({ code: 'custom', path: ['emphasis'], message: 'Teks emphasis harus muncul tepat sekali dalam judul slide.' });
+    }
   })).min(2).max(8),
 });
 
