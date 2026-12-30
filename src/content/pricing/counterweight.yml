@@ -1,8 +1,7 @@
 id: counterweight
 currency: IDR
-pricing:
-  model: weight_based
-  rate_per_ton: 1000000
-  billing_period: day
-  minimum_rental_days: 1
-  personnel_included: true
+model: weight_based
+rate_per_ton: 1000000
+billing_period: day
+minimum_rental_days: 1
+personnel_included: true
