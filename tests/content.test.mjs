@@ -19,7 +19,14 @@ async function fixture(fn) {
     for (const file of await readdir(join(sourceRoot, 'src/content/pages'))) {
       if (file.endsWith('.yml')) await cp(join(sourceRoot, 'src/content/pages', file), join(root, 'src/content/pages', file));
     }
+    for (const dir of ['src/content/catalog', 'src/content/pricing']) {
+      await mkdir(join(root, dir), { recursive: true });
+      for (const file of await readdir(join(sourceRoot, dir))) {
+        if (file.endsWith('.yml')) await cp(join(sourceRoot, dir, file), join(root, dir, file));
+      }
+    }
     await cp(join(sourceRoot, 'public/images/placeholders/ultrawide.webp'), join(root, 'public/images/placeholders/ultrawide.webp'));
+    await cp(join(sourceRoot, 'public/images/placeholders/landscape.webp'), join(root, 'public/images/placeholders/landscape.webp'));
     await fn(root);
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -28,7 +35,10 @@ async function fixture(fn) {
 
 test('data awal valid dan referensi layanan rusak ditolak', async () => fixture(async (root) => {
   const home = join(root, 'src/content/pages/home.yml');
-  assert.equal((await validateContent(root)).pages, 7);
+  const result = await validateContent(root);
+  assert.equal(result.pages, 7);
+  assert.equal(result.catalog, 22);
+  assert.equal(result.pricing, 4);
   await writeFile(home, `${await readFile(home, 'utf8')}relatedServiceIds: [999]\n`);
   await assert.rejects(validateContent(root), /relatedServiceIds/);
 }));
@@ -98,4 +108,29 @@ test('navigasi bawah hanya menuju halaman yang terbit', async () => fixture(asyn
   navigation.items[0].href = '/tidak-ada/';
   await writeFile(file, YAML.stringify(navigation));
   await assert.rejects(validateContent(root), /Navigasi menuju halaman yang tidak terbit/);
+}));
+
+test('referensi pricing salah ditolak', async () => fixture(async (root) => {
+  const itemsFile = join(root, 'src/content/catalog/items.yml');
+  const items = YAML.parse(await readFile(itemsFile, 'utf8'));
+  items.items[0].pricingRef = 'tidak-ada';
+  await writeFile(itemsFile, YAML.stringify(items));
+  await assert.rejects(validateContent(root), /pricingRef tidak ditemukan: tidak-ada/);
+}));
+
+test('kapasitas tidak tersedia di pricing ditolak', async () => fixture(async (root) => {
+  const itemsFile = join(root, 'src/content/catalog/items.yml');
+  const items = YAML.parse(await readFile(itemsFile, 'utf8'));
+  const loadCell = items.items.find((item) => item.category === 'load-cell');
+  loadCell.capacityKg = 12345;
+  await writeFile(itemsFile, YAML.stringify(items));
+  await assert.rejects(validateContent(root), /kapasitas 12345 kg tidak tersedia di pricing load-cell/);
+}));
+
+test('detail sku tidak ada di katalog ditolak', async () => fixture(async (root) => {
+  const detailFile = join(root, 'src/content/catalog/detail-water-bag.yml');
+  const detail = YAML.parse(await readFile(detailFile, 'utf8'));
+  detail.sku = 'SB-XX-999999';
+  await writeFile(detailFile, YAML.stringify(detail));
+  await assert.rejects(validateContent(root), /detail sku tidak ada di katalog: SB-XX-999999/);
 }));

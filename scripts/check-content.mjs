@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { loadYaml } from '../src/lib/load-yaml.mjs';
 import { isSafeHref, navigationSchema, pageSchema, serviceSchema, siteSchema, themeSchema } from '../src/lib/schemas.mjs';
+import { catalogSchema, catalogDetailSchema } from '../src/lib/catalog-schema.mjs';
+import { pricingSchema } from '../src/lib/pricing-schema.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
 
@@ -22,6 +24,61 @@ function yamlFiles(directory) {
 function parseEntry(file, schema) {
   try { return { file, data: schema.parse(loadYaml(file)) }; }
   catch (error) { throw new Error(`${file}: ${error.message}`, { cause: error }); }
+}
+
+function loadCatalogEntries(directory) {
+  if (!existsSync(directory)) return { items: [], details: [] };
+  const items = [];
+  const details = [];
+  for (const file of yamlFiles(directory)) {
+    if (basename(file).startsWith('detail-')) {
+      details.push(parseEntry(file, catalogDetailSchema));
+    } else {
+      const entry = parseEntry(file, catalogSchema);
+      for (const item of entry.data.items) items.push({ file: entry.file, item });
+    }
+  }
+  return { items, details };
+}
+
+function loadPricingEntries(directory) {
+  if (!existsSync(directory)) return [];
+  return yamlFiles(directory).map((file) => parseEntry(file, pricingSchema));
+}
+
+function pricingHasCapacity(pricing, category, capacityKg) {
+  if (!pricing || !pricing.rates) return false;
+  if (category === 'los-bak' || category === 'mobile-crane') {
+    return Object.values(pricing.rates).some((cityRates) => {
+      const capacityMap = cityRates?.[category];
+      return Boolean(capacityMap) && Object.keys(capacityMap).includes(String(capacityKg));
+    });
+  }
+  return Object.keys(pricing.rates).includes(String(capacityKg));
+}
+
+function validateCatalogCrossReferences({ items, details }, pricingEntries) {
+  const pricingById = new Map();
+  for (const entry of pricingEntries) {
+    if (pricingById.has(entry.data.id)) throw new Error(`${entry.file}: id pricing duplikat: ${entry.data.id}`);
+    pricingById.set(entry.data.id, entry.data);
+  }
+  const itemSkus = new Set(items.map(({ item }) => item.sku));
+  const detailSkus = new Set();
+  for (const { file, item } of items) {
+    if (!pricingById.has(item.pricingRef)) throw new Error(`${file}: pricingRef tidak ditemukan: ${item.pricingRef}`);
+    const pricing = pricingById.get(item.pricingRef);
+    if (pricing && pricing.model !== 'weight_based' && !pricingHasCapacity(pricing, item.category, item.capacityKg)) {
+      throw new Error(`${file}: kapasitas ${item.capacityKg} kg tidak tersedia di pricing ${item.pricingRef}`);
+    }
+  }
+  for (const entry of details) {
+    const { file } = entry;
+    const detail = entry.data;
+    if (!itemSkus.has(detail.sku)) throw new Error(`${file}: detail sku tidak ada di katalog: ${detail.sku}`);
+    if (detailSkus.has(detail.sku)) throw new Error(`${file}: sku detail duplikat: ${detail.sku}`);
+    detailSkus.add(detail.sku);
+  }
 }
 
 function contrastRatio(foreground, background) {
@@ -74,6 +131,9 @@ export async function validateContent(root = projectRoot) {
   const pages = yamlFiles(join(contentRoot, 'pages')).map((file) => parseEntry(file, pageSchema));
   const services = yamlFiles(join(contentRoot, 'services')).map((file) => parseEntry(file, serviceSchema));
   const records = [...pages, ...services];
+  const catalog = loadCatalogEntries(join(contentRoot, 'catalog'));
+  const pricing = loadPricingEntries(join(contentRoot, 'pricing'));
+  validateCatalogCrossReferences(catalog, pricing);
 
   if (!pages.some(({ data }) => data.slug === 'home' && data.path === '/' && data.draft === false)) {
     throw new Error('Beranda terbit wajib ada.');
@@ -109,15 +169,21 @@ export async function validateContent(root = projectRoot) {
     }
     if (record.data.draft === false) await validateNested(record.data, record, publishedPaths, publicRoot, anchorIds);
   }
+  for (const { file, item } of catalog.items) {
+    await validateNested(item, { file }, publishedPaths, publicRoot, anchorIds);
+  }
+  for (const entry of catalog.details) {
+    await validateNested(entry.data, { file: entry.file }, publishedPaths, publicRoot, anchorIds);
+  }
   for (const surface of ['background', 'tertiary']) {
     if (contrastRatio(theme.colors.primary, theme.colors[surface]) < 4.5) {
       throw new Error(`Kontras primary pada ${surface} kurang dari 4.5:1.`);
     }
   }
-  return { site, pages: pages.length, services: services.length };
+  return { site, pages: pages.length, services: services.length, catalog: catalog.items.length, pricing: pricing.length };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const result = await validateContent();
-  console.log(`Konten valid: ${result.pages} halaman, ${result.services} layanan.`);
+  console.log(`Konten valid: ${result.pages} halaman, ${result.services} layanan, ${result.catalog} perangkat, ${result.pricing} harga.`);
 }
