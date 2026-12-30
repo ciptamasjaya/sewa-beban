@@ -6,9 +6,13 @@ interface Props {
 
 }
 const {items,variant='default'}=Astro.props;
+const effectiveVariant = (variant==='water-bag'||variant==='load-cell'||variant==='counterweight'||variant==='counterweight-alt') && items.length===4 || (variant==='los-bak'||variant==='mobile-crane') && items.length===3 ? variant : 'default';
+const rowSpans: number[]=[];
+for(let remaining=items.length;remaining>0;){const count=remaining===4?2:Math.min(3,remaining);rowSpans.push(...Array(count).fill(6/count));remaining-=count;}
+
 ---
-<div class:list={["catalog-grid bento-grid", `layout-${variant}`]}>
- {items.map((item,index) => <article id={item.slug} class:list={["glass-surface", {"bento-wide": variant === "default" && index % 4 === 0}]}>
+<div class:list={["catalog-grid bento-grid", `layout-${effectiveVariant}`]}>
+ {items.map((item,index) => <article id={item.slug} class="glass-surface" style={`--card-span:${rowSpans[index]}`}>
   <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" />
   <div class="copy">
    <h2><a href={`/produk/${item.slug}/`}>{item.name}</a></h2>
@@ -32,7 +36,12 @@ img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;bac
 @media(min-width:48rem){
 .catalog-grid:not(.layout-default){grid-template-columns:repeat(6,minmax(0,1fr))}
 .catalog-grid:not(.layout-default) > article{grid-column:span 2}
-.catalog-grid.layout-counterweight article:nth-child(1),.catalog-grid.layout-counterweight article:nth-child(5){grid-column:span 4}
+.catalog-grid.layout-default{grid-template-columns:repeat(6,minmax(0,1fr))}
+.catalog-grid.layout-default > article{grid-column:span var(--card-span)}
+.catalog-grid.layout-counterweight article:nth-child(1){grid-column:span 6;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+.catalog-grid.layout-counterweight-alt article{grid-column:span 3}
+.catalog-grid.layout-counterweight-alt article:nth-child(1){grid-column:span 2}
+.catalog-grid.layout-counterweight-alt article:nth-child(2){grid-column:span 4}
 .catalog-grid.layout-water-bag article:first-child{grid-column:span 3;grid-row:span 3}
 .catalog-grid.layout-water-bag article:not(:first-child){grid-column:span 3;display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1fr)}
 .catalog-grid.layout-load-cell article{grid-column:span 3}
