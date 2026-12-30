@@ -6,13 +6,13 @@ items:
     mobileLabel: "Produk"
     href: "/produk/"
     icon: package
-  - label: "Layanan"
-    mobileLabel: "Layanan"
-    href: "/layanan/"
-    icon: wrench
   - label: "Aplikasi"
     mobileLabel: "Aplikasi"
     href: "/aplikasi/"
+    icon: wrench
+  - label: "Industri"
+    mobileLabel: "Industri"
+    href: "/industri/"
     icon: factory
   - label: "Artikel"
     mobileLabel: "Artikel"
