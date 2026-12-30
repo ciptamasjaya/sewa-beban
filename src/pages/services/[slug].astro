@@ -1,5 +1,6 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
+import CatalogGrid from '../../components/catalog/CatalogGrid.astro';
 import BlockRenderer from '../../components/BlockRenderer.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import IndependentJsonLd from '../../components/seo/IndependentJsonLd.astro';
@@ -15,6 +16,10 @@ const siteEntry = await getEntry('site', 'site');
 if (!siteEntry) throw new Error('Data situs tidak tersedia.');
 const site = siteEntry.data;
 const service = entry.data;
+const catalog = await getEntry('catalog','items');
+const details = await getCollection('catalogDetails');
+const items = catalog?.data.items.filter(item=>item.category===service.slug) ?? [];
+const detailSkus = details.map(({data})=>data.sku);
 const nodes: Record<string, unknown>[] = [];
 if (Astro.site) {
   const url = new URL(service.path, Astro.site).href;
@@ -26,4 +31,5 @@ if (Astro.site) {
   <IndependentJsonLd slot="head" nodes={nodes} />
   <PageIntro title={service.title} />
   <BlockRenderer blocks={service.blocks} site={site} />
+  {items.length > 0 && <CatalogGrid items={items} detailSkus={detailSkus}/>}
 </BaseLayout>
