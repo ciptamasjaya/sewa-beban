@@ -21,3 +21,6 @@ The product index groups catalog YAML by category, using published service YAML 
 
 ## Primary navigation hero
 Every primary navigation destination must define hero.title, hero.description and hero.image in its page YAML. PageHero renders a full-width image with a single H1, gradient and glass overlay, solid fallback and reduced-transparency support. check-content enforces the hero requirement and validates image dimensions. Home carousel remains unchanged. Placeholder images are not real company photos. Runtime QA pending.
+
+## Gap-free catalog layout
+No category-nav on the product index. Counterweight uses two separate four-card Bento blocks in catalog order, under one full-width category banner. Desktop layouts must fill every grid row; two remaining cards use equal half-width columns, one uses full width. Unexpected item counts use calculated row spans rather than fixed category patterns. Mobile remains one column. No dense reordering. Runtime visual QA pending.
