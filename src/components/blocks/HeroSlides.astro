@@ -128,10 +128,9 @@ const count = slides.length;
 
 <style>
   .hero-slides {
-    width: min(100% - 2rem, 80rem);
-    margin: 1rem auto;
+    width: 100%;
+    margin: 0;
     overflow: hidden;
-    border-radius: var(--surface-radius);
     background: var(--color-primary);
     color: var(--color-background);
   }
@@ -143,7 +142,7 @@ const count = slides.length;
   .hero-slides__viewport { display: grid; }
   .hero-slides__slide {
     box-sizing: border-box;
-    width: min(100% - 3rem, 68rem);
+    width: min(100% - 2rem, 80rem);
     min-block-size: clamp(34rem, 78svh, 48rem);
     margin-inline: auto;
     padding-block: 4rem;

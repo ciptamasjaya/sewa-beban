@@ -42,7 +42,10 @@ const whatsappHref = `https://wa.me/${data.contact.phone.replace(/\D/g, '')}`;
       </div>
     </div>
 
-    <a class="large-footer__wordmark" href="/">{navigation.brandLabel}</a>
+    <a class="large-footer__wordmark" href="/">
+      <img src="/images/sewa-beban-1024x1024.png" width="112" height="112" alt="" />
+      <span>{navigation.brandLabel}</span>
+    </a>
 
     <div class="large-footer__bottom">
       <span>© {new Date().getFullYear()} {data.companyName}</span>
@@ -108,17 +111,21 @@ const whatsappHref = `https://wa.me/${data.contact.phone.replace(/\D/g, '')}`;
   }
   .large-footer__cta:hover { background: var(--color-tertiary); }
   .large-footer__wordmark {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: clamp(.75rem, 2vw, 1.5rem);
     width: fit-content;
     max-width: 100%;
     padding-block: .1em .15em;
     color: var(--color-tertiary) !important;
-    font-size: clamp(2.5rem, 11.5vw, 10.5rem);
+    font-size: clamp(2.5rem, 9vw, 8.5rem);
     font-weight: 900;
     line-height: .95;
     letter-spacing: -.075em;
     text-transform: uppercase;
   }
+  .large-footer__wordmark img { display: block; width: clamp(3rem, 8vw, 7rem); height: auto; border-radius: .5rem; flex: none; }
+  @media (max-width: 25rem) { .large-footer__wordmark { font-size: clamp(2rem, 10vw, 2.5rem); } }
   .large-footer__bottom {
     display: flex;
     flex-wrap: wrap;

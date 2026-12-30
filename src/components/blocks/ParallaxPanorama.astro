@@ -61,11 +61,10 @@ const { block, site } = Astro.props;
   .panorama {
     position: relative;
     isolation: isolate;
-    width: min(100% - 2rem, 80rem);
+    width: 100%;
     min-height: clamp(25rem, 65svh, 42rem);
-    margin: clamp(2rem, 6vw, 5rem) auto 0;
+    margin-block-start: clamp(2rem, 6vw, 5rem);
     overflow: hidden;
-    border-radius: var(--surface-radius);
     background: var(--color-primary);
   }
   .panorama__media {

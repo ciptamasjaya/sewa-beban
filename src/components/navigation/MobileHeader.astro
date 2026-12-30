@@ -10,7 +10,10 @@ const { navigation, site } = Astro.props;
 const whatsapp = `https://wa.me/${site.contact.phone.replace(/\D/g, '')}`;
 ---
 <header class="mobile-header glass-surface">
-  <a class="mobile-header__brand" href="/">{navigation.brandLabel}</a>
+  <a class="mobile-header__brand" href="/">
+    <img src="/images/sewa-beban-64x64.png" width="40" height="40" alt="" />
+    <span>{navigation.brandLabel}</span>
+  </a>
   <a class="mobile-header__quote" href={whatsapp}>{navigation.quoteLabel}</a>
 </header>
 
@@ -28,10 +31,14 @@ const whatsapp = `https://wa.me/${site.contact.phone.replace(/\D/g, '')}`;
     color: var(--color-primary);
   }
   .mobile-header__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .625rem;
     font-size: 1.125rem;
     font-weight: 800;
     text-decoration: none;
   }
+  .mobile-header__brand img { display: block; width: 2.5rem; height: 2.5rem; border-radius: .5rem; }
   .mobile-header__quote {
     display: inline-flex;
     align-items: center;
