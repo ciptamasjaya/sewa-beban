@@ -19,16 +19,19 @@ const service = entry.data;
 const catalog = await getEntry('catalog','items');
 const details = await getCollection('catalogDetails');
 const items = catalog?.data.items.filter(item=>item.category===service.slug) ?? [];
+const pilot = details[0]?.data;
 const detailSkus = details.map(({data})=>data.sku);
 const nodes: Record<string, unknown>[] = [];
 if (Astro.site) {
   const url = new URL(service.path, Astro.site).href;
   nodes.push({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: service.title, description: service.summary });
+  if (pilot) nodes.push({'@context':'https://schema.org','@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:pilot.homeLabel,item:{'@id':new URL('/',Astro.site).href}},{'@type':'ListItem',position:2,name:service.title,item:{'@id':url}}]});
   nodes.push({ '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`, url, name: service.title, description: service.summary, provider: { '@id': `${new URL(Astro.site).href}#organization` } });
 }
 ---
 <BaseLayout site={site} title={service.seo.title} description={service.seo.description} currentServiceId={service.id} relatedServiceIds={service.relatedServiceIds}>
   <IndependentJsonLd slot="head" nodes={nodes} />
+  {pilot && <nav aria-label={pilot.breadcrumbLabel}><a href="/">{pilot.homeLabel}</a> / <span aria-current="page">{service.title}</span></nav>}
   <PageIntro title={service.title} />
   <BlockRenderer blocks={service.blocks} site={site} />
   {items.length > 0 && <CatalogGrid items={items} detailSkus={detailSkus}/>}
