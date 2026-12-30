@@ -158,6 +158,7 @@ export async function validateContent(root = projectRoot) {
   const publishedPaths = new Map([...paths].filter(([, record]) => record.data.draft === false));
   for (const item of navigation.items) {
     if (!publishedPaths.has(item.href)) throw new Error(`Navigasi menuju halaman yang tidak terbit: ${item.href}`);
+    if (!publishedPaths.get(item.href).data.hero) throw new Error(`Halaman navigasi wajib memiliki hero: ${item.href}`);
   }
   const serviceById = new Map(services.map((record) => [record.data.id, record]));
   for (const record of records) {
