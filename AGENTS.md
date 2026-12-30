@@ -22,7 +22,7 @@ Before implementation, read all applicable documents:
 - Astro content collections: https://docs.astro.build/en/guides/content-collections/
 - UI/UX Pro Max: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 - 21st.dev: https://21st.dev/docs/connect
-- Bento: https://github.com/nyblnet/bento
+- Bento grid: https://github.com/rampstackco/bento-grid-theme
 - Magic UI: https://github.com/magicuidesign/magicui
 - Vercel Agent Skills: https://github.com/vercel-labs/agent-skills
 - Motion AI Kit: https://motion.dev/docs/ai-kit

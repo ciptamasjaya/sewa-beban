@@ -9,4 +9,4 @@
 - Shared content has one canonical source.
 - Build, type checks and content checks pass.
 ## Pending owner decisions
-Business scope, target audiences, service catalog, pricing, brand identity, conversion goals, integrations, deployment target and language strategy are not yet confirmed. Do not invent them. No CMS, database or authentication is mandated at this stage.
+Business scope, target audiences, service catalog, pricing, logo and other brand assets, conversion goals, integrations, deployment domain and language strategy beyond the current Indonesian content are not yet confirmed. The legal name, contact, service area and initial palette are recorded in YAML. Do not invent missing facts. No CMS, database or authentication is mandated at this stage.

@@ -4,7 +4,7 @@
 | Astro | https://docs.astro.build/ | Framework and content collections |
 | UI/UX Pro Max | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | UI/UX research and design decisions |
 | 21st.dev | https://21st.dev/docs/connect | Taste, component references, canvas and design review |
-| Bento | https://github.com/nyblnet/bento | Evaluate layout patterns |
+| Bento grid | https://github.com/rampstackco/bento-grid-theme | Evaluate responsive grid patterns |
 | Magic UI | https://github.com/magicuidesign/magicui | Evaluate components and visual effects |
 | Vercel Agent Skills | https://github.com/vercel-labs/agent-skills | Evaluate applicable engineering guidance |
 | Motion AI Kit | https://motion.dev/docs/ai-kit | Evaluate motion implementation |
