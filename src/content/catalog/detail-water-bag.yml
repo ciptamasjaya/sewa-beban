@@ -1,0 +1,27 @@
+sku: SB-WB-025000
+homeLabel: Beranda
+catalogLabel: Produk
+breadcrumbLabel: Jejak navigasi
+skuLabel: SKU
+capacityLabel: Kapasitas nominal
+capacityUnit: kg
+quoteLabel: Minta Penawaran
+quoteHref: /kontak/
+serviceName: Sewa Water Bag 25 ton
+serviceDescription: Penyewaan water bag untuk kebutuhan pengujian beban sesuai rencana pekerjaan.
+faqHeading: Pertanyaan umum
+faq:
+  - question: Berapa minimum durasi sewa?
+    answer: Minimum durasi sewa adalah satu hari.
+  - question: Apakah operator atau teknisi termasuk?
+    answer: Operator atau teknisi termasuk dalam biaya sewa.
+howToHeading: Cara meminta penawaran
+steps:
+  - name: Siapkan kebutuhan
+    text: Tentukan kapasitas beban, lokasi dan durasi pekerjaan.
+  - name: Hubungi tim
+    text: Sampaikan kebutuhan melalui halaman kontak untuk meminta penawaran.
+glossaryHeading: Istilah
+term:
+  name: Water Bag
+  description: Kantong yang diisi air untuk menyediakan beban dalam pengujian.
