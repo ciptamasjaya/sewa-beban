@@ -5,7 +5,7 @@ import PageIntro from '../components/PageIntro.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('pages', ({ data }) => data.draft === false && data.path !== '/');
+  const entries = await getCollection('pages', ({ data }) => data.draft === false && data.path !== '/' && data.slug !== 'produk');
   return entries.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
 }
 
