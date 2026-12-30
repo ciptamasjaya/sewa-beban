@@ -15,6 +15,7 @@ Before implementation, read all applicable documents:
 - [SKILLS](docs/agents/SKILLS.md)
 - [WORKFLOW](docs/agents/WORKFLOW.md)
 - [QUALITY](docs/agents/QUALITY.md)
+- [ASSETS](docs/agents/ASSETS.md)
 
 ## Required reference URLs
 - Astro: https://docs.astro.build/
