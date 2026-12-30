@@ -51,7 +51,18 @@ const textBlock = z.strictObject({
   action: actionSchema.optional(),
 });
 
-export const blockSchema = z.discriminatedUnion('type', [siteSummaryBlock, textBlock]);
+const heroSlidesBlock = z.strictObject({
+  type: z.literal('hero-slides'),
+  id: anchor,
+  autoplay: z.boolean(),
+  intervalMs: z.number().int().min(6000).max(20000).default(8000),
+  slides: z.array(z.strictObject({
+    title: filled.max(80),
+    description: filled.max(220),
+  })).min(2).max(8),
+});
+
+export const blockSchema = z.discriminatedUnion('type', [siteSummaryBlock, textBlock, heroSlidesBlock]);
 
 const blocksSchema = z.array(blockSchema).min(1).superRefine((blocks, ctx) => {
   const seen = new Set();
@@ -79,6 +90,16 @@ export const siteSchema = z.strictObject({
     phoneLabel: filled,
     emailLabel: filled,
     areaServedLabel: filled,
+    carousel: z.strictObject({
+      roleDescription: filled,
+      slideRoleDescription: filled,
+      previousLabel: filled,
+      nextLabel: filled,
+      pauseLabel: filled,
+      playLabel: filled,
+      slideLabel: filled,
+      ofLabel: filled,
+    }),
   }),
 });
 
@@ -95,6 +116,12 @@ export const pageSchema = z.strictObject({
   if (page.path !== '/' && !page.seo) ctx.addIssue({ code: 'custom', path: ['seo'], message: 'SEO wajib untuk halaman selain beranda.' });
   if (page.path !== '/' && page.blocks.some((block) => block.type === 'site-summary')) {
     ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Site summary hanya untuk beranda.' });
+  }
+  const hero = page.blocks.find((block) => block.type === 'hero-slides');
+  if (page.path === '/' && hero) {
+    if (page.blocks[0] !== hero) ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Hero beranda harus menjadi block pertama.' });
+    if (hero.slides.length !== 5) ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Hero beranda memerlukan tepat lima slide.' });
+    if (page.blocks.some((block) => block.type === 'site-summary')) ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Hero dan site summary tidak boleh menghasilkan dua H1.' });
   }
 });
 

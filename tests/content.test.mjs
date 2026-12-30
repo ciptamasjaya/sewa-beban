@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { validateContent } from '../scripts/check-content.mjs';
+import YAML from 'yaml';
 
 const sourceRoot = fileURLToPath(new URL('../', import.meta.url));
 
@@ -45,4 +46,24 @@ test('ID ganda ditolak sebelum rendering', async () => fixture(async (root) => {
 test('slug ganda ditolak lintas koleksi', async () => fixture(async (root) => {
   await writeFile(join(root, 'src/content/services/home.yml'), `schemaVersion: 1\nid: 2\nslug: home\npath: /services/home/\ndraft: false\ntitle: "Contoh"\nsummary: "Ringkasan"\nseo:\n  title: "Contoh"\n  description: "Deskripsi"\nblocks:\n  - type: text\n    id: deskripsi\n    heading: "Contoh"\n    paragraphs: ["Uraian"]\n`);
   await assert.rejects(validateContent(root), /slug duplikat/);
+}));
+
+test('hero beranda menuntut lima slide dan tidak menghasilkan H1 kedua', async () => fixture(async (root) => {
+  const home = join(root, 'src/content/pages/home.yml');
+  const page = YAML.parse(await readFile(home, 'utf8'));
+  page.blocks = [{
+    type: 'hero-slides',
+    id: 'hero',
+    autoplay: true,
+    slides: Array.from({ length: 5 }, (_, index) => ({ title: `Judul ${index + 1}`, description: `Deskripsi ${index + 1}` })),
+  }];
+  await writeFile(home, YAML.stringify(page));
+  assert.equal((await validateContent(root)).pages, 1);
+  page.blocks[0].slides.pop();
+  await writeFile(home, YAML.stringify(page));
+  await assert.rejects(validateContent(root), /tepat lima slide/);
+  page.blocks[0].slides.push({ title: 'Judul 5', description: 'Deskripsi 5' });
+  page.blocks.push({ type: 'site-summary', id: 'identitas' });
+  await writeFile(home, YAML.stringify(page));
+  await assert.rejects(validateContent(root), /dua H1/);
 }));

@@ -10,5 +10,5 @@ const site = siteEntry.data;
 const page = pageEntry.data;
 ---
 <BaseLayout site={site} title={page.seo?.title} description={page.seo?.description}>
-  <BlockRenderer blocks={page.blocks} site={site} />
+  <BlockRenderer blocks={page.blocks} site={site} heroHeadingLevel="h1" />
 </BaseLayout>

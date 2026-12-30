@@ -1,0 +1,185 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { z } from 'astro/zod';
+import { blockSchema } from '../../lib/schemas.mjs';
+
+type HeroBlock = Extract<z.infer<typeof blockSchema>, { type: 'hero-slides' }>;
+interface Props {
+  block: HeroBlock;
+  labels: CollectionEntry<'site'>['data']['ui']['carousel'];
+  firstHeadingLevel?: 'h1' | 'h2';
+}
+
+const { block, labels, firstHeadingLevel = 'h2' } = Astro.props;
+const count = block.slides.length;
+---
+<section
+  id={block.id}
+  class="hero-slides"
+  role="region"
+  aria-roledescription={labels.roleDescription}
+  aria-label={block.slides[0].title}
+  data-hero-slides
+  data-autoplay={block.autoplay ? 'true' : 'false'}
+  data-interval={block.intervalMs}
+  data-slide-label={labels.slideLabel}
+  data-of-label={labels.ofLabel}
+  data-pause-label={labels.pauseLabel}
+  data-play-label={labels.playLabel}
+>
+  <div class="hero-slides__viewport">
+    {block.slides.map((slide, index) => (
+      <article
+        class="hero-slides__slide"
+        role="group"
+        aria-roledescription={labels.slideRoleDescription}
+        aria-label={`${labels.slideLabel} ${index + 1} ${labels.ofLabel} ${count}`}
+        data-hero-slide
+        data-slide-title={slide.title}
+      >
+        {index === 0 && firstHeadingLevel === 'h1'
+          ? <h1 class="hero-slides__title">{slide.title}</h1>
+          : <h2 class="hero-slides__title">{slide.title}</h2>}
+        <p class="hero-slides__description">{slide.description}</p>
+      </article>
+    ))}
+  </div>
+  <div class="hero-slides__controls">
+    <button type="button" data-rotation>{labels.pauseLabel}</button>
+    <button type="button" data-previous>{labels.previousLabel}</button>
+    <output data-status aria-live="off" aria-atomic="true">
+      {labels.slideLabel} 1 {labels.ofLabel} {count}: {block.slides[0].title}
+    </output>
+    <button type="button" data-next>{labels.nextLabel}</button>
+  </div>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-hero-slides]')) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-hero-slide]')];
+    const rotation = root.querySelector<HTMLButtonElement>('[data-rotation]');
+    const previous = root.querySelector<HTMLButtonElement>('[data-previous]');
+    const next = root.querySelector<HTMLButtonElement>('[data-next]');
+    const status = root.querySelector<HTMLOutputElement>('[data-status]');
+    if (!slides.length || !rotation || !previous || !next || !status) continue;
+
+    let current = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    let hovering = false;
+    let pointerRotationState: boolean | null = null;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rotating = root.dataset.autoplay === 'true' && !reducedMotion.matches;
+    const interval = Number(root.dataset.interval) || 8000;
+
+    const clearTimer = () => {
+      if (timer) clearInterval(timer);
+      timer = undefined;
+    };
+    const update = () => {
+      slides.forEach((slide, index) => { slide.hidden = index !== current; });
+      status.textContent = `${root.dataset.slideLabel} ${current + 1} ${root.dataset.ofLabel} ${slides.length}: ${slides[current].dataset.slideTitle}`;
+      status.setAttribute('aria-live', rotating ? 'off' : 'polite');
+      rotation.textContent = rotating ? root.dataset.pauseLabel ?? '' : root.dataset.playLabel ?? '';
+    };
+    const show = (index: number) => {
+      current = (index + slides.length) % slides.length;
+      update();
+    };
+    const startTimer = () => {
+      clearTimer();
+      if (rotating && !hovering && !document.hidden) timer = setInterval(() => show(current + 1), interval);
+    };
+    const setRotating = (value: boolean) => {
+      rotating = value;
+      update();
+      startTimer();
+    };
+
+    update();
+    root.dataset.ready = 'true';
+    startTimer();
+
+    rotation.addEventListener('pointerdown', () => { pointerRotationState = rotating; });
+    rotation.addEventListener('click', () => {
+      const nextState = pointerRotationState === null ? !rotating : !pointerRotationState;
+      pointerRotationState = null;
+      setRotating(nextState);
+    });
+    previous.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    root.addEventListener('focusin', () => { if (rotating) setRotating(false); });
+    root.addEventListener('mouseenter', () => { hovering = true; clearTimer(); });
+    root.addEventListener('mouseleave', () => { hovering = false; startTimer(); });
+    document.addEventListener('visibilitychange', startTimer);
+    reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) setRotating(false); });
+  }
+</script>
+
+<style>
+  .hero-slides {
+    background: var(--color-primary);
+    color: var(--color-background);
+  }
+  .hero-slides[data-ready] {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-block-size: clamp(34rem, 78svh, 48rem);
+  }
+  .hero-slides__viewport { display: grid; }
+  .hero-slides__slide {
+    box-sizing: border-box;
+    width: min(100% - 2rem, 68rem);
+    min-block-size: clamp(34rem, 78svh, 48rem);
+    margin-inline: auto;
+    padding-block: 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .hero-slides[data-ready] .hero-slides__slide { min-block-size: 0; }
+  .hero-slides__slide[hidden] { display: none !important; }
+  .hero-slides__title {
+    max-width: 14ch;
+    margin: 0;
+    font-size: clamp(3rem, 9vw, 7rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  .hero-slides__description {
+    max-width: 62ch;
+    margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    line-height: 1.5;
+  }
+  .hero-slides__controls {
+    display: none;
+    width: min(100% - 2rem, 68rem);
+    margin-inline: auto;
+    padding-block: 0 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+  }
+  .hero-slides[data-ready] .hero-slides__controls { display: flex; }
+  .hero-slides button {
+    min-block-size: 2.75rem;
+    padding: .5rem .875rem;
+    border: 1px solid currentColor;
+    border-radius: .375rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  .hero-slides button:hover { background: var(--color-secondary); }
+  .hero-slides button:focus-visible { outline-color: var(--color-background); }
+  .hero-slides output { margin-inline: auto; font-variant-numeric: tabular-nums; }
+  @media (max-width: 40rem) {
+    .hero-slides__controls { display: none; }
+    .hero-slides[data-ready] .hero-slides__controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-slides button { min-inline-size: 0; }
+    .hero-slides output { grid-column: 1 / -1; grid-row: 1; margin-inline: 0; }
+  }
+</style>

@@ -12,3 +12,12 @@ ui:
   phoneLabel: "Telepon"
   emailLabel: "Email"
   areaServedLabel: "Area layanan"
+  carousel:
+    roleDescription: "tayangan slide"
+    slideRoleDescription: "slide"
+    previousLabel: "Slide sebelumnya"
+    nextLabel: "Slide berikutnya"
+    pauseLabel: "Jeda otomatis"
+    playLabel: "Lanjutkan otomatis"
+    slideLabel: "Slide"
+    ofLabel: "dari"

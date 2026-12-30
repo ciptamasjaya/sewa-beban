@@ -2,13 +2,17 @@
 import type { CollectionEntry } from 'astro:content';
 import SiteSummary from './blocks/SiteSummary.astro';
 import TextBlock from './blocks/TextBlock.astro';
+import HeroSlides from './blocks/HeroSlides.astro';
 
 interface Props {
   blocks: CollectionEntry<'pages'>['data']['blocks'];
   site: CollectionEntry<'site'>['data'];
+  heroHeadingLevel?: 'h1' | 'h2';
 }
-const { blocks, site } = Astro.props;
+const { blocks, site, heroHeadingLevel = 'h2' } = Astro.props;
 ---
 {blocks.map((block) => block.type === 'site-summary'
   ? <SiteSummary id={block.id} site={site} />
-  : <TextBlock block={block} />)}
+  : block.type === 'hero-slides'
+    ? <HeroSlides block={block} labels={site.ui.carousel} firstHeadingLevel={heroHeadingLevel} />
+    : <TextBlock block={block} />)}
