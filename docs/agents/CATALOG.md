@@ -18,3 +18,6 @@ Every applicable node must be emitted as its own application/ld+json script with
 
 ## Acceptance
 Register typed catalog and pricing collections, validate unique SKUs/slugs, capacity and pricing references, image dimensions, render catalog and detail routes without changing six primary navigation items. Validate each JSON-LD script independently and check references, visible content, canonical URLs and escaping. Run npm run check, npm test and npm run build; inspect mobile and desktop. This commit establishes data and implementation requirements only; UI, schema rendering and validation are not yet implemented.
+
+## Pilot SKU
+The first detail route is `/produk/water-bag-25000-kg/`, driven by `items.yml` and `detail-water-bag.yml`. ProductDetail and IndependentJsonLd are reusable. Only entries with authored detail data receive routes. Prices remain private. Build and browser verification are pending; catalog index integration and full pricing validation remain pending.
