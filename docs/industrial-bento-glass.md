@@ -24,3 +24,6 @@ Every primary navigation destination must define hero.title, hero.description an
 
 ## Gap-free catalog layout
 No category-nav on the product index. Counterweight uses two separate four-card Bento blocks in catalog order, under one full-width category banner. Desktop layouts must fill every grid row; two remaining cards use equal half-width columns, one uses full width. Unexpected item counts use calculated row spans rather than fixed category patterns. Mobile remains one column. No dense reordering. Runtime visual QA pending.
+
+## Skill-guided catalog refinement
+Local glass guidance prioritizes solid technical copy over translucent text. Catalog cards now separate glass image areas from solid copy, use clearer heading/SKU hierarchy, keyboard focus and restrained pointer-only hover with reduced-motion fallback. No dependency added. External project landing pages were reviewed, not full skill execution; the supplied nyblnet/bento is unrelated to UI grid design. Browser/build QA remains pending.
