@@ -1,0 +1,25 @@
+schemaVersion: 1
+id: 1006
+slug: layanan
+path: /layanan/
+draft: false
+placeholder: false
+seo:
+  title: Layanan
+  description: Penyewaan peralatan uji beban serta mobilisasi dan demobilisasi.
+relatedServiceIds: [1001, 1002, 1003, 1004, 1005]
+hero:
+  title: Layanan
+  description: Penyewaan peralatan uji beban serta mobilisasi dan demobilisasi.
+  image:
+    src: /images/placeholders/landscape.webp
+    alt: ""
+    width: 1200
+    height: 900
+    placeholder: true
+blocks:
+  - type: text
+    id: layanan
+    heading: Pilihan layanan
+    paragraphs:
+      - Pilih layanan sesuai kebutuhan pengujian beban dan kondisi lokasi.
