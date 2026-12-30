@@ -22,4 +22,7 @@ const services = defineCollection({
   schema: serviceSchema,
 });
 
-export const collections = { navigation, site, pages, services };
+import { catalogSchema, catalogDetailSchema } from './lib/catalog-schema.mjs';
+const catalog = defineCollection({loader:glob({pattern:'items.yml',base:'./src/content/catalog'}),schema:catalogSchema});
+const catalogDetails = defineCollection({loader:glob({pattern:'detail-*.yml',base:'./src/content/catalog'}),schema:catalogDetailSchema});
+export const collections = { navigation, site, pages, services, catalog, catalogDetails };
