@@ -9,16 +9,21 @@ const [site, page, catalog, details, navigation] = await Promise.all([getEntry('
 if (!site || !page || !catalog || !navigation) throw new Error('Missing catalog data');
 const items = catalog.data.items;
 const detailSkus = details.map(({data})=>data.sku);
+const pilot = details[0]?.data;
+const term = page.data.blocks.find(block=>block.type==='text' && block.id==='katalog');
 const nodes: Record<string,unknown>[] = [];
 if (Astro.site) {
  const url = new URL(page.data.path, Astro.site).href;
  const add = (type:string,fragment:string,data:Record<string,unknown>)=>nodes.push({'@context':'https://schema.org','@type':type,'@id':url+'#'+fragment,...data});
  add('CollectionPage','webpage',{url,name:page.data.seo?.title,description:page.data.seo?.description,mainEntity:{'@id':url+'#items'}});
+ if (pilot) add('BreadcrumbList','breadcrumb',{itemListElement:[{'@type':'ListItem',position:1,name:pilot.homeLabel,item:{'@id':new URL('/',Astro.site).href}},{'@type':'ListItem',position:2,name:pilot.catalogLabel,item:{'@id':url}}]});
+ if (term?.type==='text') add('DefinedTerm','term',{name:'SKU',description:term.paragraphs[1]});
  add('ItemList','items',{numberOfItems:items.length,itemListElement:items.map((item,index)=>({'@type':'ListItem',position:index+1,name:item.name,item:{'@id':detailSkus.includes(item.sku)?new URL(`/produk/${item.slug}/`,Astro.site).href:url+'#'+item.slug}}))});
 }
 ---
 <BaseLayout site={site.data} title={page.data.seo?.title} description={page.data.seo?.description}>
  <IndependentJsonLd slot="head" nodes={nodes}/>
+ {pilot && <nav aria-label={pilot.breadcrumbLabel}><a href="/">{pilot.homeLabel}</a> / <span aria-current="page">{pilot.catalogLabel}</span></nav>}
  <PageIntro title={page.data.seo?.title ?? navigation.data.brandLabel}/>
  <BlockRenderer blocks={page.data.blocks} site={site.data}/>
  <CatalogGrid items={items} detailSkus={detailSkus}/>
