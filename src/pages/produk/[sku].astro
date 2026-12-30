@@ -24,7 +24,12 @@ if(Astro.site){
  add('WebPage','webpage',{url,name:item.seo.title,description:item.seo.description,mainEntity:ref('product'),breadcrumb:ref('breadcrumb')});
  add('Product','product',{name:item.name,sku:item.sku,description:item.description,additionalProperty:{'@type':'PropertyValue',name:detail.capacityLabel,value:item.capacityKg,unitCode:'KGM'},...(!item.image.placeholder?{image:new URL(item.image.src,Astro.site).href}:{})});
  add('Service','service',{name:detail.serviceName,description:detail.serviceDescription});
- add('BreadcrumbList','breadcrumb',{itemListElement:[{name:detail.homeLabel,item:new URL('/',Astro.site).href},{name:detail.catalogLabel,item:new URL('/produk/',Astro.site).href},{name:item.name,item:url}].map((entry,i)=>({'@type':'ListItem',position:i+1,...entry}))});
+ const breadcrumbItems = [
+  { name: detail.homeLabel, item: new URL('/', Astro.site).href },
+  { name: detail.catalogLabel, item: new URL('/produk/', Astro.site).href },
+  { name: item.name, item: url },
+ ];
+ add('BreadcrumbList','breadcrumb',{itemListElement:breadcrumbItems.map((entry,index)=>({'@type':'ListItem',position:index+1,name:entry.name,item:{'@id':entry.item}}))});
  add('FAQPage','faq',{mainEntity:detail.faq.map(f=>({'@type':'Question',name:f.question,acceptedAnswer:{'@type':'Answer',text:f.answer}}))});
  add('HowTo','howto',{name:detail.howToHeading,step:detail.steps.map(s=>({'@type':'HowToStep',...s}))});
  add('DefinedTerm','term',detail.term);

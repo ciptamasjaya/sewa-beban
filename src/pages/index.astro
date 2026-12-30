@@ -2,13 +2,24 @@
 import { getEntry } from 'astro:content';
 import BlockRenderer from '../components/BlockRenderer.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import IndependentJsonLd from '../components/seo/IndependentJsonLd.astro';
 
 const siteEntry = await getEntry('site', 'site');
 const pageEntry = await getEntry('pages', 'home');
 if (!siteEntry || !pageEntry || pageEntry.data.draft) throw new Error('Data situs atau beranda tidak tersedia.');
 const site = siteEntry.data;
 const page = pageEntry.data;
+const nodes: Record<string, unknown>[] = [];
+if (Astro.site) {
+  const origin = new URL(Astro.site).href;
+  const url = new URL(Astro.url.pathname, Astro.site).href;
+  const addNode = (type: string, id: string, data: Record<string, unknown>) => nodes.push({ '@context': 'https://schema.org', '@type': type, '@id': id, ...data });
+  addNode('WebSite', origin, { name: site.legalName, url: origin });
+  addNode('WebPage', `${url}#webpage`, { url, name: page.seo?.title, description: page.seo?.description });
+  addNode('Organization', `${origin}#organization`, { name: site.legalName, url: origin });
+}
 ---
 <BaseLayout site={site} title={page.seo?.title} description={page.seo?.description} relatedServiceIds={page.relatedServiceIds}>
+  <IndependentJsonLd slot="head" nodes={nodes}/>
   <BlockRenderer blocks={page.blocks} site={site} heroHeadingLevel="h1" />
 </BaseLayout>
