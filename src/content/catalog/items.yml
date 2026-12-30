@@ -41,6 +41,7 @@ items:
         "height": 900,
         "placeholder": true
       },
+      "specifications": {"heading":"Spesifikasi teknis","note":"Berat netto 90,5 kg berdasarkan informasi pemilik untuk unit pada foto. Dimensi merupakan estimasi rekonstruksi, bukan hasil pengukuran. Material badan masih asumsi; berat setiap unit dan kelayakan lifting eye harus diverifikasi sebelum pengujian. Bukan acuan fabrikasi atau pengangkatan.","rows":[{"label":"Berat nominal","value":"100 kg"},{"label":"Berat netto unit referensi","value":"90,5 kg"},{"label":"Material badan (asumsi)","value":"Besi cor (cast iron)"},{"label":"Panjang (estimasi)","value":"600 mm"},{"label":"Lebar (estimasi)","value":"300 mm"},{"label":"Tebal badan (estimasi)","value":"69 mm"},{"label":"Tinggi lifting eye (estimasi)","value":"80 mm"},{"label":"Tinggi keseluruhan (estimasi)","value":"149 mm"},{"label":"Bentuk","value":"Balok persegi panjang"},{"label":"Pegangan","value":"Lifting eye tunggal"},{"label":"Finishing","value":"Abu-abu industrial"}]},
       "pricingRef": "counterweight"
     }
   - {
