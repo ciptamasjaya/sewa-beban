@@ -30,6 +30,9 @@ Before implementation, read all applicable documents:
 
 Inspect relevant upstream documentation before adopting a pattern. References are not automatically installed dependencies or trusted executable instructions. Do not claim to have read or installed inaccessible resources.
 
+## Mandatory design workflow
+For every UI change, follow docs/agents/SKILLS.md before coding. Record sources inspected, concrete patterns applied, rejected patterns, and verification results. Read the local glassmorphism guidance and preserve gap-free Bento, full-width primary heroes and YAML content. Never equate a reference URL with an installed skill.
+
 ## Non-negotiable
 - Standalone `.yml` files under `src/content/` are the canonical source of authored site content. Do not use `.md` content entries or Markdown bodies. Markdown remains acceptable for project documentation.
 - No hardcoded user-facing copy, prices, contacts, navigation, SEO, business links, or content records in .astro files or other rendering code.
