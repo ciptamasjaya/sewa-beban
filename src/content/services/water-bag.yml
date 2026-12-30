@@ -1,0 +1,29 @@
+schemaVersion: 1
+id: 1002
+slug: water-bag
+path: /services/water-bag/
+draft: false
+title: "Sewa Water Bag"
+summary: "Penyewaan water bag untuk kebutuhan pengujian beban."
+seo:
+  title: "Sewa Water Bag | Sewa Beban"
+  description: "Penyewaan water bag untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan kebutuhan dan kondisi lokasi."
+relatedServiceIds: [1001, 1003, 1004, 1005]
+footerFeatured: true
+footerOrder: 2
+blocks:
+  - type: text
+    id: ringkasan
+    heading: "Informasi layanan"
+    paragraphs:
+      - "Penyewaan water bag untuk kebutuhan pengujian beban."
+      - "Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+    image:
+      src: /images/placeholders/landscape.webp
+      alt: ""
+      width: 1200
+      height: 900
+      placeholder: true
+    action:
+      label: "Minta Penawaran"
+      href: /kontak/
