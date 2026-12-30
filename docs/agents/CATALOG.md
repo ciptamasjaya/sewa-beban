@@ -21,3 +21,6 @@ Register typed catalog and pricing collections, validate unique SKUs/slugs, capa
 
 ## Pilot SKU
 The first detail route is `/produk/water-bag-25000-kg/`, driven by `items.yml` and `detail-water-bag.yml`. ProductDetail and IndependentJsonLd are reusable. Only entries with authored detail data receive routes. Prices remain private. Build and browser verification are pending; catalog index integration and full pricing validation remain pending.
+
+## Follow-up implementation
+Catalog index and service grids render the 22 catalog variants. Only authored detail entries link to detail routes; other variants remain visible as cards. Internal base rental calculation supports weight-based, daily capacity and round-trip rates. Build, full tests and browser verification remain pending.
