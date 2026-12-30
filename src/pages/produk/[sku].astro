@@ -6,36 +6,43 @@ import IndependentJsonLd from '../../components/seo/IndependentJsonLd.astro';
 export async function getStaticPaths(){
  const catalog=await getEntry('catalog','items');
  if(!catalog) throw new Error('Missing catalog');
- return (await getCollection('catalogDetails')).map(({data:detail})=>{
-  const item=catalog.data.items.find(i=>i.sku===detail.sku);
-  if(!item) throw new Error('Unknown SKU '+detail.sku);
-  return {params:{sku:item.slug},props:{item,detail}};
- });
+ const details=await getCollection('catalogDetails');
+ return catalog.data.items.map(item=>({params:{sku:item.slug},props:{item,detail:details.find(({data})=>data.sku===item.sku)?.data}}));
 }
 const {item,detail}=Astro.props;
 const site=await getEntry('site','site');
 if(!site) throw new Error('Missing site');
+const navigation=await getEntry('navigation','navigation');
+const services=await getCollection('services');
+const service=services.find(({data})=>data.slug===item.category && !data.draft)?.data;
+const labels=(await getCollection('catalogDetails'))[0]?.data;
+if(!navigation || !labels || !service) throw new Error('Missing detail labels or service');
+const fleet=item.capacityMeaning==='nominal_fleet_class';
 const nodes: Record<string,unknown>[]=[];
 if(Astro.site){
  const url=new URL(Astro.url.pathname,Astro.site).href;
  const id=(fragment:string)=>url+'#'+fragment;
  const ref=(fragment:string)=>({'@id':id(fragment)});
  const add=(type:string,fragment:string,data:Record<string,unknown>)=>nodes.push({'@context':'https://schema.org','@type':type,'@id':id(fragment),...data});
- add('WebPage','webpage',{url,name:item.seo.title,description:item.seo.description,mainEntity:ref('product'),breadcrumb:ref('breadcrumb')});
- add('Product','product',{name:item.name,sku:item.sku,description:item.description,additionalProperty:{'@type':'PropertyValue',name:detail.capacityLabel,value:item.capacityKg,unitCode:'KGM'},...(!item.image.placeholder?{image:new URL(item.image.src,Astro.site).href}:{})});
- add('Service','service',{name:detail.serviceName,description:detail.serviceDescription});
+ add('WebPage','webpage',{url,name:item.seo.title,description:item.seo.description,mainEntity:ref(fleet?'service':'product'),breadcrumb:ref('breadcrumb')});
+ if(!fleet) add('Product','product',{name:item.name,sku:item.sku,description:item.description,additionalProperty:{'@type':'PropertyValue',name:labels.capacityLabel,value:item.capacityKg,unitCode:'KGM'},...(!item.image.placeholder?{image:new URL(item.image.src,Astro.site).href}:{})});
+ add('Service','service',{name:detail?.serviceName ?? service.title,description:detail?.serviceDescription ?? item.description});
  const breadcrumbItems = [
-  { name: detail.homeLabel, item: new URL('/', Astro.site).href },
-  { name: detail.catalogLabel, item: new URL('/produk/', Astro.site).href },
+  { name: labels.homeLabel, item: new URL('/', Astro.site).href },
+  { name: labels.catalogLabel, item: new URL('/produk/', Astro.site).href },
   { name: item.name, item: url },
  ];
  add('BreadcrumbList','breadcrumb',{itemListElement:breadcrumbItems.map((entry,index)=>({'@type':'ListItem',position:index+1,name:entry.name,item:{'@id':entry.item}}))});
+ if(detail){
  add('FAQPage','faq',{mainEntity:detail.faq.map(f=>({'@type':'Question',name:f.question,acceptedAnswer:{'@type':'Answer',text:f.answer}}))});
  add('HowTo','howto',{name:detail.howToHeading,step:detail.steps.map(s=>({'@type':'HowToStep',...s}))});
  add('DefinedTerm','term',detail.term);
+ }
 }
 ---
 <BaseLayout site={site.data} title={item.seo.title} description={item.seo.description}>
  <IndependentJsonLd slot="head" nodes={nodes}/>
- <ProductDetail item={item} detail={detail}/>
+ {detail ? <ProductDetail item={item} detail={detail}/> : <article class="basic-detail"><nav aria-label={labels.breadcrumbLabel}><a href="/">{labels.homeLabel}</a> / <a href="/produk/">{labels.catalogLabel}</a> / <span aria-current="page">{item.name}</span></nav><div class="bento-grid"><figure class="glass-surface bento-wide"><img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height}/></figure><section class="glass-surface"><h1>{item.name}</h1><p>{labels.skuLabel}: {item.sku}</p><p>{item.description}</p><p><a href={service.path}>{service.title}</a></p><a class="quote" href={labels.quoteHref}>{navigation.data.quoteLabel}</a></section></div></article>}
 </BaseLayout>
+
+<style>.basic-detail{width:min(100% - 2rem,75rem);margin:2rem auto}.basic-detail figure{margin:0;overflow:hidden}.basic-detail img{width:100%;height:auto}.basic-detail section{padding:1.25rem}.quote{display:inline-flex;min-height:44px;align-items:center;background:var(--color-primary);color:var(--color-background);padding:.5rem 1rem;border-radius:var(--surface-radius)}</style>
