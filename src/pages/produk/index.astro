@@ -1,0 +1,25 @@
+---
+import { getEntry, getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import BlockRenderer from '../../components/BlockRenderer.astro';
+import CatalogGrid from '../../components/catalog/CatalogGrid.astro';
+import IndependentJsonLd from '../../components/seo/IndependentJsonLd.astro';
+const [site, page, catalog, details, navigation] = await Promise.all([getEntry('site','site'),getEntry('pages','produk'),getEntry('catalog','items'),getCollection('catalogDetails'),getEntry('navigation','navigation')]);
+if (!site || !page || !catalog || !navigation) throw new Error('Missing catalog data');
+const items = catalog.data.items;
+const detailSkus = details.map(({data})=>data.sku);
+const nodes: Record<string,unknown>[] = [];
+if (Astro.site) {
+ const url = new URL(page.data.path, Astro.site).href;
+ const add = (type:string,fragment:string,data:Record<string,unknown>)=>nodes.push({'@context':'https://schema.org','@type':type,'@id':url+'#'+fragment,...data});
+ add('CollectionPage','webpage',{url,name:page.data.seo?.title,description:page.data.seo?.description,mainEntity:{'@id':url+'#items'}});
+ add('ItemList','items',{numberOfItems:items.length,itemListElement:items.map((item,index)=>({'@type':'ListItem',position:index+1,name:item.name,item:{'@id':detailSkus.includes(item.sku)?new URL(`/produk/${item.slug}/`,Astro.site).href:url+'#'+item.slug}}))});
+}
+---
+<BaseLayout site={site.data} title={page.data.seo?.title} description={page.data.seo?.description}>
+ <IndependentJsonLd slot="head" nodes={nodes}/>
+ <PageIntro title={page.data.seo?.title ?? navigation.data.brandLabel}/>
+ <BlockRenderer blocks={page.data.blocks} site={site.data}/>
+ <CatalogGrid items={items} detailSkus={detailSkus}/>
+</BaseLayout>
