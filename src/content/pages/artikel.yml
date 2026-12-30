@@ -7,4 +7,13 @@ placeholder: true
 seo:
   title: "Artikel"
   description: "Informasi Artikel."
+hero:
+  title: "Artikel"
+  description: "Informasi Artikel."
+  image:
+    src: /images/placeholders/landscape.webp
+    alt: ""
+    width: 1200
+    height: 900
+    placeholder: true
 blocks: []
