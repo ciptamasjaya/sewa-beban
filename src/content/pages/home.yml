@@ -1,0 +1,8 @@
+schemaVersion: 1
+id: 1
+slug: home
+path: /
+draft: false
+blocks:
+  - type: site-summary
+    id: identitas

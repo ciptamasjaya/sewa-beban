@@ -1,0 +1,14 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SiteSummary from './blocks/SiteSummary.astro';
+import TextBlock from './blocks/TextBlock.astro';
+
+interface Props {
+  blocks: CollectionEntry<'pages'>['data']['blocks'];
+  site: CollectionEntry<'site'>['data'];
+}
+const { blocks, site } = Astro.props;
+---
+{blocks.map((block) => block.type === 'site-summary'
+  ? <SiteSummary id={block.id} site={site} />
+  : <TextBlock block={block} />)}

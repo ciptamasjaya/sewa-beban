@@ -1,0 +1,14 @@
+---
+import { getEntry } from 'astro:content';
+import BlockRenderer from '../components/BlockRenderer.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteEntry = await getEntry('site', 'site');
+const pageEntry = await getEntry('pages', 'home');
+if (!siteEntry || !pageEntry || pageEntry.data.draft) throw new Error('Data situs atau beranda tidak tersedia.');
+const site = siteEntry.data;
+const page = pageEntry.data;
+---
+<BaseLayout site={site} title={page.seo?.title} description={page.seo?.description}>
+  <BlockRenderer blocks={page.blocks} site={site} />
+</BaseLayout>

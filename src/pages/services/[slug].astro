@@ -1,0 +1,21 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BlockRenderer from '../../components/BlockRenderer.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('services', ({ data }) => data.draft === false);
+  return entries.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const siteEntry = await getEntry('site', 'site');
+if (!siteEntry) throw new Error('Data situs tidak tersedia.');
+const site = siteEntry.data;
+const service = entry.data;
+---
+<BaseLayout site={site} title={service.seo.title} description={service.seo.description}>
+  <PageIntro title={service.title} />
+  <BlockRenderer blocks={service.blocks} site={site} />
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { theme } from '../lib/theme.mjs';
+import '../styles/global.css';
+
+interface Props {
+  site: CollectionEntry<'site'>['data'];
+  title?: string;
+  description?: string;
+}
+
+const { site, title = site.legalName, description } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const themeStyle = {
+  '--color-primary': theme.colors.primary,
+  '--color-secondary': theme.colors.secondary,
+  '--color-tertiary': theme.colors.tertiary,
+  '--color-accent': theme.colors.accent,
+  '--color-background': theme.colors.background,
+};
+---
+<!doctype html>
+<html lang={site.language} style={themeStyle}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{site.ui.skipToContent}</a>
+    <main id="main"><slot /></main>
+  </body>
+</html>
+
+<style>
+  .skip-link { position: absolute; inset-block-start: -5rem; inset-inline-start: 1rem; padding: .5rem 1rem; background: var(--color-background); z-index: 10; }
+  .skip-link:focus { inset-block-start: 1rem; }
+</style>

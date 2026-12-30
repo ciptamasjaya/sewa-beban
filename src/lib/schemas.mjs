@@ -1,0 +1,128 @@
+import { z } from 'astro/zod';
+
+const filled = z.string().trim().min(1);
+const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+const anchor = z.string().regex(/^[a-z][a-z0-9-]*$/);
+const rootPath = z.string().regex(/^\/(?:[a-z0-9-]+\/)*$/);
+const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/);
+
+export function isSafeHref(value) {
+  if (typeof value !== 'string' || /[\s\\]/.test(value)) return false;
+  if (/^\/(?!\/)(?:[a-z0-9-]+\/)*(?:#[a-z][a-z0-9-]*)?$/.test(value)) return true;
+  if (/^#[a-z][a-z0-9-]*$/.test(value)) return true;
+  if (/^mailto:[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) return true;
+  if (/^tel:\+[1-9][0-9]{7,14}$/.test(value)) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+
+export const imageSchema = z.strictObject({
+  src: z.string().regex(/^\/images\/(?:[a-z0-9-]+\/)*[a-z0-9-]+\.(?:webp|png|jpe?g|svg)$/),
+  alt: z.string(),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  placeholder: z.boolean(),
+}).superRefine((image, ctx) => {
+  if (image.placeholder !== image.src.startsWith('/images/placeholders/')) {
+    ctx.addIssue({ code: 'custom', message: 'Flag placeholder harus cocok dengan path gambar.' });
+  }
+});
+
+const actionSchema = z.strictObject({
+  label: filled,
+  href: z.string().refine(isSafeHref, 'Tautan tidak aman.'),
+});
+
+const siteSummaryBlock = z.strictObject({
+  type: z.literal('site-summary'),
+  id: anchor,
+});
+
+const textBlock = z.strictObject({
+  type: z.literal('text'),
+  id: anchor,
+  heading: filled,
+  paragraphs: z.array(filled).min(1),
+  image: imageSchema.optional(),
+  action: actionSchema.optional(),
+});
+
+export const blockSchema = z.discriminatedUnion('type', [siteSummaryBlock, textBlock]);
+
+const blocksSchema = z.array(blockSchema).min(1).superRefine((blocks, ctx) => {
+  const seen = new Set();
+  for (const [index, block] of blocks.entries()) {
+    if (seen.has(block.id)) ctx.addIssue({ code: 'custom', path: [index, 'id'], message: 'ID block duplikat.' });
+    seen.add(block.id);
+  }
+});
+
+const seoSchema = z.strictObject({ title: filled, description: filled });
+
+export const siteSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  legalName: filled,
+  language: z.literal('id'),
+  address: filled,
+  contact: z.strictObject({
+    phone: z.string().regex(/^\+[0-9][0-9\s-]{7,}$/),
+    email: z.email(),
+  }),
+  areaServed: filled,
+  ui: z.strictObject({
+    skipToContent: filled,
+    addressLabel: filled,
+    phoneLabel: filled,
+    emailLabel: filled,
+    areaServedLabel: filled,
+  }),
+});
+
+export const pageSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  id: z.number().int().positive(),
+  slug,
+  path: rootPath,
+  draft: z.boolean(),
+  seo: seoSchema.optional(),
+  relatedServiceIds: z.array(z.number().int().positive()).default([]),
+  blocks: blocksSchema,
+}).superRefine((page, ctx) => {
+  if (page.path !== '/' && !page.seo) ctx.addIssue({ code: 'custom', path: ['seo'], message: 'SEO wajib untuk halaman selain beranda.' });
+  if (page.path !== '/' && page.blocks.some((block) => block.type === 'site-summary')) {
+    ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Site summary hanya untuk beranda.' });
+  }
+});
+
+export const serviceSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  id: z.number().int().positive(),
+  slug,
+  path: rootPath,
+  draft: z.boolean(),
+  title: filled,
+  summary: filled,
+  seo: seoSchema,
+  relatedServiceIds: z.array(z.number().int().positive()).default([]),
+  footerFeatured: z.boolean().default(false),
+  footerOrder: z.number().int().positive().optional(),
+  blocks: blocksSchema,
+}).superRefine((service, ctx) => {
+  if (service.blocks.some((block) => block.type === 'site-summary')) {
+    ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Site summary hanya untuk beranda.' });
+  }
+});
+
+export const themeSchema = z.strictObject({
+  colors: z.strictObject({
+    primary: hex,
+    secondary: hex,
+    tertiary: hex,
+    accent: hex,
+    background: hex,
+  }),
+});

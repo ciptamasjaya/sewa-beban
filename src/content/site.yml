@@ -1,7 +1,14 @@
 schemaVersion: 1
 legalName: "PT. Nariza Teknik Inspeksi"
+language: "id"
 address: "Rukan Exclusive Radin Inten, Jl. Radin Inten II No.80 kav.18, RT.2/RW.7, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah Khusus Ibukota Jakarta 13440"
 contact:
   phone: "+62 856-8258-841"
   email: "sewa-beban@gmail.com"
 areaServed: "Indonesia"
+ui:
+  skipToContent: "Lewati ke konten"
+  addressLabel: "Alamat"
+  phoneLabel: "Telepon"
+  emailLabel: "Email"
+  areaServedLabel: "Area layanan"

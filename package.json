@@ -7,6 +7,15 @@
     "node": ">=22.23.4",
     "npm": ">=10"
   },
+  "scripts": {
+    "dev": "astro dev",
+    "check:content": "node scripts/check-content.mjs",
+    "audit:copy": "node scripts/audit-hardcoded.mjs",
+    "check": "npm run check:content && npm run audit:copy && astro check",
+    "build": "npm run check && astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs"
+  },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",
     "@tailwindcss/vite": "4.3.5",
@@ -16,8 +25,9 @@
     "yaml": "2.9.1"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.12",
     "@types/node": "26.6.12",
     "sharp": "0.35.6",
-    "typescript": "7.1.2"
+    "typescript": "6.0.3"
   }
 }

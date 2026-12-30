@@ -1,0 +1,8 @@
+---
+import type { z } from 'astro/zod';
+import { imageSchema } from '../lib/schemas.mjs';
+
+interface Props { image: z.infer<typeof imageSchema> }
+const { image } = Astro.props;
+---
+<img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" decoding="async" />

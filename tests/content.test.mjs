@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import { cp, mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { validateContent } from '../scripts/check-content.mjs';
+
+const sourceRoot = fileURLToPath(new URL('../', import.meta.url));
+
+async function fixture(fn) {
+  const root = await mkdtemp(join(tmpdir(), 'sewa-beban-content-'));
+  try {
+    for (const dir of ['src/content/pages', 'src/content/services', 'src/data', 'public/images']) await mkdir(join(root, dir), { recursive: true });
+    for (const file of ['src/content/site.yml', 'src/content/pages/home.yml', 'src/data/theme.yml']) {
+      await cp(join(sourceRoot, file), join(root, file));
+    }
+    await fn(root);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+}
+
+test('data awal valid dan referensi layanan rusak ditolak', async () => fixture(async (root) => {
+  const home = join(root, 'src/content/pages/home.yml');
+  assert.equal((await validateContent(root)).pages, 1);
+  await writeFile(home, `${await readFile(home, 'utf8')}relatedServiceIds: [999]\n`);
+  await assert.rejects(validateContent(root), /relatedServiceIds/);
+}));
+
+test('tautan berbahaya dan aset hilang ditolak', async () => fixture(async (root) => {
+  const home = join(root, 'src/content/pages/home.yml');
+  const original = await readFile(home, 'utf8');
+  await writeFile(home, original.replace('    id: identitas', '    id: identitas\n  - type: text\n    id: tambahan\n    heading: "Info"\n    paragraphs: ["Isi"]\n    action:\n      label: "Buka"\n      href: "javascript:alert(1)"'));
+  await assert.rejects(validateContent(root), /Tautan tidak aman/);
+  await writeFile(home, original.replace('    id: identitas', '    id: identitas\n  - type: text\n    id: tambahan\n    heading: "Info"\n    paragraphs: ["Isi"]\n    image:\n      src: "/images/hilang.webp"\n      alt: "Gambar"\n      width: 100\n      height: 100\n      placeholder: false'));
+  await assert.rejects(validateContent(root), /gambar tidak ditemukan/);
+}));
+
+test('ID ganda ditolak sebelum rendering', async () => fixture(async (root) => {
+  await writeFile(join(root, 'src/content/services/contoh.yml'), `schemaVersion: 1\nid: 1\nslug: contoh\npath: /services/contoh/\ndraft: false\ntitle: "Contoh"\nsummary: "Ringkasan"\nseo:\n  title: "Contoh"\n  description: "Deskripsi"\nblocks:\n  - type: text\n    id: deskripsi\n    heading: "Contoh"\n    paragraphs: ["Uraian"]\n`);
+  await assert.rejects(validateContent(root), /ID duplikat/);
+}));
+
+test('slug ganda ditolak lintas koleksi', async () => fixture(async (root) => {
+  await writeFile(join(root, 'src/content/services/home.yml'), `schemaVersion: 1\nid: 2\nslug: home\npath: /services/home/\ndraft: false\ntitle: "Contoh"\nsummary: "Ringkasan"\nseo:\n  title: "Contoh"\n  description: "Deskripsi"\nblocks:\n  - type: text\n    id: deskripsi\n    heading: "Contoh"\n    paragraphs: ["Uraian"]\n`);
+  await assert.rejects(validateContent(root), /slug duplikat/);
+}));
