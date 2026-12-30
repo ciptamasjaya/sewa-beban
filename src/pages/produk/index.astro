@@ -17,7 +17,7 @@ if (Astro.site) {
  const add = (type:string,fragment:string,data:Record<string,unknown>)=>nodes.push({'@context':'https://schema.org','@type':type,'@id':url+'#'+fragment,...data});
  add('CollectionPage','webpage',{url,name:page.data.seo?.title,description:page.data.seo?.description,mainEntity:{'@id':url+'#items'}});
  if (pilot) add('BreadcrumbList','breadcrumb',{itemListElement:[{'@type':'ListItem',position:1,name:pilot.homeLabel,item:{'@id':new URL('/',Astro.site).href}},{'@type':'ListItem',position:2,name:pilot.catalogLabel,item:{'@id':url}}]});
- if (term?.type==='text') add('DefinedTerm','term',{name:'SKU',description:term.paragraphs[1]});
+ if (term?.type==='text') add('DefinedTerm','term',{name:term.paragraphs[1].split(' ')[0],description:term.paragraphs[1]});
  add('ItemList','items',{numberOfItems:items.length,itemListElement:items.map((item,index)=>({'@type':'ListItem',position:index+1,name:item.name,item:{'@id':detailSkus.includes(item.sku)?new URL(`/produk/${item.slug}/`,Astro.site).href:url+'#'+item.slug}}))});
 }
 ---
