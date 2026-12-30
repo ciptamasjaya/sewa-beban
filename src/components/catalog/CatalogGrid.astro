@@ -2,15 +2,15 @@
 import type { CollectionEntry } from 'astro:content';
 interface Props {
  items: CollectionEntry<'catalog'>['data']['items'];
- detailSkus: string[];
+
 }
-const {items,detailSkus}=Astro.props;
+const {items}=Astro.props;
 ---
 <div class="catalog-grid bento-grid">
  {items.map((item,index) => <article id={item.slug} class:list={["glass-surface", {"bento-wide": index % 4 === 0}]}>
   <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" />
   <div class="copy">
-   <h2>{detailSkus.includes(item.sku) ? <a href={`/produk/${item.slug}/`}>{item.name}</a> : item.name}</h2>
+   <h2><a href={`/produk/${item.slug}/`}>{item.name}</a></h2>
    <p>{item.sku}</p><p>{item.description}</p>
   </div>
  </article>)}
