@@ -1,6 +1,7 @@
 ---
 import {getCollection,getEntry} from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductSpecifications from '../../components/catalog/ProductSpecifications.astro';
 import ProductDetail from '../../components/catalog/ProductDetail.astro';
 import IndependentJsonLd from '../../components/seo/IndependentJsonLd.astro';
 export async function getStaticPaths(){
@@ -42,7 +43,7 @@ if(Astro.site){
 ---
 <BaseLayout site={site.data} title={item.seo.title} description={item.seo.description}>
  <IndependentJsonLd slot="head" nodes={nodes}/>
- {detail ? <ProductDetail item={item} detail={detail}/> : <article class="basic-detail"><div class="bento-grid"><figure class="glass-surface bento-wide"><img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height}/></figure><section class="glass-surface"><h1>{item.name}</h1><p>{labels.skuLabel}: {item.sku}</p><p>{item.description}</p>{!fleet && <p>{labels.capacityLabel}: {new Intl.NumberFormat('id-ID').format(item.capacityKg)} {labels.capacityUnit}</p>}<p><a href={service.path}>{service.title}</a></p><a class="quote" href={labels.quoteHref}>{navigation.data.quoteLabel}</a></section></div></article>}
+ {detail ? <ProductDetail item={item} detail={detail}/> : <article class="basic-detail"><div class="bento-grid"><figure class="glass-surface bento-wide"><img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height}/></figure><section class="glass-surface"><h1>{item.name}</h1><p>{labels.skuLabel}: {item.sku}</p><p>{item.description}</p>{!fleet && <p>{labels.capacityLabel}: {new Intl.NumberFormat('id-ID').format(item.capacityKg)} {labels.capacityUnit}</p>}<p><a href={service.path}>{service.title}</a></p><a class="quote" href={labels.quoteHref}>{navigation.data.quoteLabel}</a></section></div>{item.specifications && <ProductSpecifications specifications={item.specifications}/>}</article>}
 </BaseLayout>
 
 <style>.basic-detail{width:min(100% - 2rem,75rem);margin:2rem auto}.basic-detail figure{margin:0;overflow:hidden}.basic-detail img{width:100%;height:auto}.basic-detail section{padding:1.25rem}.quote{display:inline-flex;min-height:44px;align-items:center;background:var(--color-primary);color:var(--color-background);padding:.5rem 1rem;border-radius:var(--surface-radius)}</style>

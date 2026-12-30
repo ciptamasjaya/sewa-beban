@@ -19,6 +19,7 @@ items:
         "height": 900,
         "placeholder": true
       },
+      "specifications": {"heading":"Spesifikasi teknis","note":"Dimensi merupakan estimasi rekonstruksi dari foto, belum diukur langsung. Bukan gambar produksi atau acuan pengangkatan. Berat aktual dan kelayakan pegangan harus diverifikasi.","rows":[{"label":"Material","value":"Besi cor (cast iron)"},{"label":"Berat nominal","value":"25 kg"},{"label":"Dimensi keseluruhan (estimasi)","value":"200 × 200 × 100 mm"},{"label":"Diameter cekungan (estimasi)","value":"120 mm"},{"label":"Kedalaman cekungan (estimasi)","value":"50 mm"},{"label":"Diameter pegangan (estimasi)","value":"20 mm"},{"label":"Panjang pegangan (estimasi)","value":"120 mm"},{"label":"Bentuk","value":"Balok persegi dengan pegangan horizontal di dalam cekungan"},{"label":"Finishing","value":"Cat kuning industrial"}]},
       "pricingRef": "counterweight"
     }
   - {
