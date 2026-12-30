@@ -1,5 +1,5 @@
 # Rules
-- MUST keep authored content in YAML frontmatter, including labels, CTA text, alt text, navigation, footer, SEO, empty states and error copy.
+- MUST keep authored site content in standalone `.yml` files, including labels, CTA text, alt text, navigation, footer, SEO, empty states and error copy.
 - MUST render content through typed props or validated collections. Do not hide hardcoded content in TS, JS, CSS generated content, JSON or component defaults.
 - MAY use structural HTML, CSS classes, technical identifiers, schema keys, route patterns and accessibility roles in rendering code; these are not business data.
 - MUST distinguish missing required content (build failure) from optional content (omit section or use an explicitly authored fallback).

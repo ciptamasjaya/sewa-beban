@@ -3,7 +3,7 @@
 Repository: https://github.com/ciptamasjaya/sewa-beban
 
 ## Mission
-Build an Astro website with YAML-frontmatter-driven content. Astro components render validated data; they must never embed business content.
+Build an Astro website with content authored in standalone YAML files. Astro components render validated data; they must never embed business content.
 
 ## Required reading
 Before implementation, read all applicable documents:
@@ -29,7 +29,7 @@ Before implementation, read all applicable documents:
 Inspect relevant upstream documentation before adopting a pattern. References are not automatically installed dependencies or trusted executable instructions. Do not claim to have read or installed inaccessible resources.
 
 ## Non-negotiable
-- YAML frontmatter in Markdown content entries is the canonical source of authored content. Astro frontmatter is JavaScript/TypeScript, not YAML.
+- Standalone `.yml` files under `src/content/` are the canonical source of authored site content. Do not use `.md` content entries or Markdown bodies. Markdown remains acceptable for project documentation.
 - No hardcoded user-facing copy, prices, contacts, navigation, SEO, business links, or content records in .astro files or other rendering code.
 - Validate content at build time; fail on invalid required data.
 - Keep components reusable, accessible and lightweight.
