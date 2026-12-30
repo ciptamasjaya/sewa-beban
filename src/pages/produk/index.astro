@@ -30,7 +30,6 @@ if (Astro.site) {
 <BaseLayout site={site.data} title={page.data.seo?.title} description={page.data.seo?.description}>
  <IndependentJsonLd slot="head" nodes={nodes}/>
  <PageHero hero={page.data.hero}/>
- {pilot && <nav aria-label={pilot.breadcrumbLabel}><a href="/">{pilot.homeLabel}</a> / <span aria-current="page">{pilot.catalogLabel}</span></nav>}
 
  <BlockRenderer blocks={page.data.blocks} site={site.data}/>
  {groups.map(({category,service,items,banner})=><section id={category} class="category-section" aria-labelledby={`heading-${category}`}>
@@ -48,7 +47,7 @@ if (Astro.site) {
 .category-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 .banner-copy{width:min(100%,38rem);padding:clamp(1rem,3vw,2rem);color:var(--color-primary)}
 .banner-copy h2{font-size:clamp(1.5rem,4vw,2.75rem);line-height:1.15;margin:0 0 .5rem}
-.banner-copy a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline}
+.banner-copy a{display:inline-flex;align-items:center;min-height:44px}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.banner-copy{background:color-mix(in srgb,var(--color-background) 78%,transparent);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}}
 @media(prefers-reduced-transparency:reduce){.banner-copy{background:var(--color-background);backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>

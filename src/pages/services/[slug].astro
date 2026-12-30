@@ -30,7 +30,6 @@ if (Astro.site) {
 ---
 <BaseLayout site={site} title={service.seo.title} description={service.seo.description} currentServiceId={service.id} relatedServiceIds={service.relatedServiceIds}>
   <IndependentJsonLd slot="head" nodes={nodes} />
-  {pilot && <nav aria-label={pilot.breadcrumbLabel}><a href="/">{pilot.homeLabel}</a> / <span aria-current="page">{service.title}</span></nav>}
   <PageIntro title={service.title} />
   <BlockRenderer blocks={service.blocks} site={site} />
   {items.length > 0 && <CatalogGrid items={items}/>}

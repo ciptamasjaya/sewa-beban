@@ -14,7 +14,34 @@ body {
   margin: 0;
   min-width: 320px;
   font-family: system-ui, sans-serif;
-  line-height: 1.6;
+  line-height: 1.65;
+}
+
+/* Typography scale: Tailwind preflight resets heading size and weight,
+   so hierarchy is re-established here for components without their own scale.
+   Headings pair a serif stack against the sans body for clear contrast. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem); }
+h2 { font-size: clamp(1.5rem, 1.15rem + 1.6vw, 2.5rem); }
+h3 { font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem); }
+h4 { font-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem); }
+
+p {
+  margin-block: 0 0.85em;
+}
+p:last-child {
+  margin-block-end: 0;
 }
 
 main {
@@ -23,6 +50,7 @@ main {
 
 a {
   color: inherit;
+  text-decoration: none;
   text-underline-offset: 0.2em;
 }
 

@@ -7,7 +7,6 @@ interface Props {
 const {item,detail}=Astro.props;
 ---
 <article class="product-detail">
- <nav aria-label={detail.breadcrumbLabel}><a href="/">{detail.homeLabel}</a> / <a href="/produk/">{detail.catalogLabel}</a> / <span aria-current="page">{item.name}</span></nav>
  <div class="product-grid">
   <figure class="glass-surface"><img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} /></figure>
   <section class="panel glass-surface">
