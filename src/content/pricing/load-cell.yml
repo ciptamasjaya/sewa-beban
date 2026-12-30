@@ -1,0 +1,8 @@
+id: load-cell
+currency: IDR
+billing_period: day
+rates:
+  3000: 1000000
+  15000: 4000000
+  75000: 8000000
+  100000: 10000000
