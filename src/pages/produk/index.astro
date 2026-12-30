@@ -38,7 +38,7 @@ if (Astro.site) {
    <img src={banner.src} alt={banner.alt} width={banner.width} height={banner.height} loading="lazy"/>
    <div class="banner-copy glass-surface"><h2 id={`heading-${category}`}>{service.title}</h2><p>{service.summary}</p><a href={service.path}>{service.title}</a></div>
   </header>
-  {category === 'counterweight' ? [items.slice(0,4),items.slice(4)].filter(block=>block.length).map((block,index)=><CatalogGrid items={block} variant={index===0?'counterweight':'counterweight-alt'}/>) : <CatalogGrid items={items} variant={category}/>}
+  {category === 'counterweight' ? [items.slice(0,4),items.slice(4)].filter(block=>block.length).map((block,index)=><CatalogGrid headingLevel={3} items={block} variant={index===0?'counterweight':'counterweight-alt'}/>) : <CatalogGrid headingLevel={3} items={items} variant={category}/>}
  </section>)}
 </BaseLayout>
 
