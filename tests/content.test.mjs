@@ -19,6 +19,9 @@ async function fixture(fn) {
     for (const file of await readdir(join(sourceRoot, 'src/content/pages'))) {
       if (file.endsWith('.yml')) await cp(join(sourceRoot, 'src/content/pages', file), join(root, 'src/content/pages', file));
     }
+    for (const file of await readdir(join(sourceRoot, 'src/content/services'))) {
+      if (file.endsWith('.yml')) await cp(join(sourceRoot, 'src/content/services', file), join(root, 'src/content/services', file));
+    }
     for (const dir of ['src/content/catalog', 'src/content/pricing']) {
       await mkdir(join(root, dir), { recursive: true });
       for (const file of await readdir(join(sourceRoot, dir))) {
@@ -36,7 +39,7 @@ async function fixture(fn) {
 test('data awal valid dan referensi layanan rusak ditolak', async () => fixture(async (root) => {
   const home = join(root, 'src/content/pages/home.yml');
   const result = await validateContent(root);
-  assert.equal(result.pages, 7);
+  assert.equal(result.pages, 8);
   assert.equal(result.catalog, 22);
   assert.equal(result.pricing, 4);
   await writeFile(home, `${await readFile(home, 'utf8')}relatedServiceIds: [999]\n`);
@@ -76,7 +79,7 @@ test('hero beranda menuntut lima slide dan tidak menghasilkan H1 kedua', async (
     slides: Array.from({ length: 5 }, (_, index) => ({ title: `Judul ${index + 1}`, description: `Deskripsi ${index + 1}` })),
   }];
   await writeFile(home, YAML.stringify(page));
-  assert.equal((await validateContent(root)).pages, 7);
+  assert.equal((await validateContent(root)).pages, 8);
   page.blocks[0].slides.pop();
   await writeFile(home, YAML.stringify(page));
   await assert.rejects(validateContent(root), /tepat lima slide/);
