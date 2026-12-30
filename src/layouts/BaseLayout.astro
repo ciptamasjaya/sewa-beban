@@ -2,6 +2,7 @@
 import { getEntry, type CollectionEntry } from 'astro:content';
 import { theme } from '../lib/theme.mjs';
 import MobileHeader from '../components/navigation/MobileHeader.astro';
+import DesktopHeader from '../components/navigation/DesktopHeader.astro';
 import BottomNav from '../components/navigation/BottomNav.astro';
 import '../styles/global.css';
 
@@ -35,6 +36,7 @@ const themeStyle = {
   </head>
   <body>
     <a class="skip-link" href="#main">{site.ui.skipToContent}</a>
+    <DesktopHeader navigation={navigation} site={site} />
     <MobileHeader navigation={navigation} site={site} />
     <main id="main"><slot /></main>
     <BottomNav navigation={navigation} />
@@ -45,6 +47,6 @@ const themeStyle = {
   .skip-link { position: absolute; inset-block-start: -5rem; inset-inline-start: 1rem; padding: .5rem 1rem; background: var(--color-background); z-index: 40; }
   .skip-link:focus { inset-block-start: 1rem; }
   @media (max-width: 63.999rem) {
-    body { padding-block-end: calc(4.1rem + env(safe-area-inset-bottom, 0px)); }
+    body { padding-block-end: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
   }
 </style>

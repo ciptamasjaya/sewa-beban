@@ -8,19 +8,19 @@ const emailHref = `mailto:${site.contact.email}`;
 ---
 <section id={id} class="site-summary" aria-labelledby={`${id}-title`}>
   <h1 id={`${id}-title`}>{site.legalName}</h1>
-  <dl>
-    <div><dt>{site.ui.addressLabel}</dt><dd>{site.address}</dd></div>
-    <div><dt>{site.ui.phoneLabel}</dt><dd><a href={phoneHref}>{site.contact.phone}</a></dd></div>
-    <div><dt>{site.ui.emailLabel}</dt><dd><a href={emailHref}>{site.contact.email}</a></dd></div>
-    <div><dt>{site.ui.areaServedLabel}</dt><dd>{site.areaServed}</dd></div>
+  <dl class="bento-grid">
+    <div class="glass-surface bento-wide"><dt>{site.ui.addressLabel}</dt><dd>{site.address}</dd></div>
+    <div class="glass-surface"><dt>{site.ui.phoneLabel}</dt><dd><a href={phoneHref}>{site.contact.phone}</a></dd></div>
+    <div class="glass-surface"><dt>{site.ui.emailLabel}</dt><dd><a href={emailHref}>{site.contact.email}</a></dd></div>
+    <div class="glass-surface bento-wide"><dt>{site.ui.areaServedLabel}</dt><dd>{site.areaServed}</dd></div>
   </dl>
 </section>
 
 <style>
   .site-summary { width: min(100% - 2rem, 68rem); margin-inline: auto; padding-block: clamp(3rem, 8vw, 7rem); }
   h1 { max-width: 15ch; margin: 0 0 2rem; font-size: clamp(2.25rem, 7vw, 5rem); line-height: 1.08; letter-spacing: -.035em; }
-  dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin: 0; }
-  dl > div { min-width: 0; padding: 1.25rem; border-radius: .75rem; background: var(--color-tertiary); }
+  dl { margin: 0; }
+  dl > div { min-width: 0; padding: 1.25rem;  }
   dt { font-size: .875rem; font-weight: 700; }
   dd { margin: .5rem 0 0; overflow-wrap: anywhere; }
 </style>

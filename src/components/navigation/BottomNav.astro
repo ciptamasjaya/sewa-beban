@@ -13,7 +13,7 @@ const iconPaths = {
   phone: ['M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.4 10a16 16 0 0 0 6.6 6.6l1.6-1.6a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.7 2Z'],
 };
 ---
-<nav class="bottom-nav" aria-label={navigation.ariaLabel}>
+<nav class="bottom-nav glass-surface" aria-label={navigation.ariaLabel}>
   {navigation.items.map((item) => {
     const active = pathname === item.href || pathname.startsWith(item.href);
     return <a href={item.href} class:list={{ active }} aria-current={pathname === item.href ? 'page' : active ? 'location' : undefined} aria-label={item.label}>
@@ -29,14 +29,12 @@ const iconPaths = {
 <style>
   .bottom-nav {
     position: fixed;
-    inset-inline: 0;
-    inset-block-end: 0;
+    inset-inline: .375rem;
+    inset-block-end: max(.375rem, env(safe-area-inset-bottom, 0px));
     z-index: 30;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    padding-block: .25rem calc(.25rem + env(safe-area-inset-bottom, 0px));
-    border-block-start: 1px solid var(--color-tertiary);
-    background: var(--color-background);
+    padding: .25rem;
     color: var(--color-primary);
   }
   .bottom-nav a {
@@ -55,8 +53,8 @@ const iconPaths = {
     text-align: center;
     text-decoration: none;
   }
-  .bottom-nav a.active { background: var(--color-tertiary); }
-  .bottom-nav a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: -3px; }
+  .bottom-nav a.active { background: var(--color-tertiary); text-decoration: underline; text-underline-offset: .15em; }
+  .bottom-nav a:focus-visible { outline: 3px solid var(--color-primary); outline-offset: -3px; }
   .bottom-nav svg {
     inline-size: 1.25rem;
     block-size: 1.25rem;

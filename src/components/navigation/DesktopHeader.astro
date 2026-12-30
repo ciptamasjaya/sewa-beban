@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  navigation: CollectionEntry<'navigation'>['data'];
+  site: CollectionEntry<'site'>['data'];
+}
+const { navigation, site } = Astro.props;
+const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const whatsapp = `https://wa.me/${site.contact.phone.replace(/\D/g, '')}`;
+---
+<header class="desktop-header glass-surface">
+  <a class="brand" href="/">{navigation.brandLabel}</a>
+  <nav aria-label={navigation.ariaLabel}>
+    {navigation.items.map((item) => <a href={item.href} aria-current={pathname === item.href ? 'page' : pathname.startsWith(item.href) ? 'location' : undefined}>{item.label}</a>)}
+  </nav>
+  <a class="quote" href={whatsapp}>{navigation.quoteLabel}</a>
+</header>
+<style>
+  .desktop-header { display: none; }
+  @media (min-width: 64rem) {
+    .desktop-header { position: sticky; inset-block-start: .5rem; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(100% - 2rem, 80rem); margin: .5rem auto; padding: .5rem 1rem; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem; justify-content: center; }
+    a { display: inline-flex; align-items: center; min-block-size: 44px; padding: .375rem .5rem; text-decoration: none; font-weight: 600; }
+    a[aria-current] { background: var(--color-tertiary); border-radius: .5rem; text-decoration: underline; }
+    .brand { font-weight: 800; }
+    .quote { background: var(--color-primary); color: var(--color-background); border-radius: .5rem; text-align: center; }
+  }
+</style>

@@ -34,3 +34,36 @@ a {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Industrial Bento Glass: derived surfaces, never a second brand palette. */
+:root {
+  --surface-radius: 1.25rem;
+  --bento-gap: 1rem;
+  --glass-blur: 16px;
+  --glass-shadow: 0 8px 24px color-mix(in srgb, var(--color-primary) 12%, transparent);
+}
+body {
+  background: radial-gradient(ellipse at 95% 15%, color-mix(in srgb, var(--color-tertiary) 65%, transparent), transparent 55%), var(--color-background);
+}
+.glass-surface {
+  background: var(--color-background);
+  border: 1px solid var(--color-tertiary);
+  border-radius: var(--surface-radius);
+  box-shadow: var(--glass-shadow);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-surface {
+    background: color-mix(in srgb, var(--color-background) 92%, transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-surface { background: var(--color-background); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+.bento-grid { display: grid; gap: var(--bento-gap); grid-template-columns: minmax(0, 1fr); }
+.bento-grid > * { min-width: 0; }
+@media (min-width: 48rem) {
+  .bento-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bento-wide { grid-column: span 2; }
+}

@@ -128,7 +128,11 @@ const count = slides.length;
 
 <style>
   .hero-slides {
-    background: var(--color-primary);
+    width: min(100% - 2rem, 80rem);
+    margin: 1rem auto;
+    overflow: hidden;
+    border-radius: var(--surface-radius);
+    background: radial-gradient(ellipse at top right, var(--color-secondary), transparent 65%), var(--color-primary);
     color: var(--color-background);
   }
   .hero-slides[data-ready] {
@@ -139,7 +143,7 @@ const count = slides.length;
   .hero-slides__viewport { display: grid; }
   .hero-slides__slide {
     box-sizing: border-box;
-    width: min(100% - 2rem, 68rem);
+    width: min(100% - 3rem, 68rem);
     min-block-size: clamp(34rem, 78svh, 48rem);
     margin-inline: auto;
     padding-block: 4rem;
@@ -159,7 +163,10 @@ const count = slides.length;
     text-wrap: balance;
   }
   .hero-slides__title em {
-    color: var(--color-accent);
+    color: var(--color-background);
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent);
+    text-underline-offset: .12em;
     font-style: normal;
   }
   .hero-slides__description {
@@ -181,8 +188,8 @@ const count = slides.length;
   .hero-slides button {
     display: grid;
     place-items: center;
-    inline-size: 2.5rem;
-    block-size: 2.5rem;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
     padding: 0;
     border: 1px solid currentColor;
     border-radius: 50%;

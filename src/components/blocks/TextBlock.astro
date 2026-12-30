@@ -7,7 +7,7 @@ type TextBlock = Extract<z.infer<typeof blockSchema>, { type: 'text' }>;
 interface Props { block: TextBlock }
 const { block } = Astro.props;
 ---
-<section id={block.id} class="text-block" aria-labelledby={`${block.id}-title`}>
+<section id={block.id} class="text-block glass-surface" aria-labelledby={`${block.id}-title`}>
   <div>
     <h2 id={`${block.id}-title`}>{block.heading}</h2>
     {block.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
@@ -17,7 +17,7 @@ const { block } = Astro.props;
 </section>
 
 <style>
-  .text-block { width: min(100% - 2rem, 68rem); margin-inline: auto; padding-block: 3rem; display: grid; gap: 2rem; }
+  .text-block { width: min(100% - 2rem, 68rem); margin: 1rem auto; padding: clamp(1rem, 4vw, 3rem); display: grid; gap: 2rem; }
   .text-block :global(img) { max-width: 100%; height: auto; }
   @media (min-width: 48rem) { .text-block:has(img) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } }
 </style>
