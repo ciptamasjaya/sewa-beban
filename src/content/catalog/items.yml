@@ -1,0 +1,464 @@
+schemaVersion: 1
+items:
+  - {
+      "sku": "SB-CW-000025",
+      "slug": "counterweight-25-kg",
+      "category": "counterweight",
+      "name": "Counterweight 25 kg",
+      "capacityKg": 25,
+      "capacityMeaning": "weight",
+      "description": "Penyewaan Counterweight 25 kg untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Counterweight 25 kg | Sewa Beban",
+        "description": "Penyewaan Counterweight 25 kg untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "counterweight"
+    }
+  - {
+      "sku": "SB-CW-000100",
+      "slug": "counterweight-100-kg",
+      "category": "counterweight",
+      "name": "Counterweight 100 kg",
+      "capacityKg": 100,
+      "capacityMeaning": "weight",
+      "description": "Penyewaan Counterweight 100 kg untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Counterweight 100 kg | Sewa Beban",
+        "description": "Penyewaan Counterweight 100 kg untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "counterweight"
+    }
+  - {
+      "sku": "SB-CW-000500",
+      "slug": "counterweight-500-kg",
+      "category": "counterweight",
+      "name": "Counterweight 500 kg",
+      "capacityKg": 500,
+      "capacityMeaning": "weight",
+      "description": "Penyewaan Counterweight 500 kg untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Counterweight 500 kg | Sewa Beban",
+        "description": "Penyewaan Counterweight 500 kg untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "counterweight"
+    }
+  - {
+      "sku": "SB-CW-001000",
+      "slug": "counterweight-1000-kg",
+      "category": "counterweight",
+      "name": "Counterweight 1 ton",
+      "capacityKg": 1000,
+      "capacityMeaning": "weight",
+      "description": "Penyewaan Counterweight 1 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Counterweight 1 ton | Sewa Beban",
+        "description": "Penyewaan Counterweight 1 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "counterweight"
+    }
+  - {
+      "sku": "SB-CW-002000",
+      "slug": "counterweight-2000-kg",
+      "category": "counterweight",
+      "name": "Counterweight 2 ton",
+      "capacityKg": 2000,
+      "capacityMeaning": "weight",
+      "description": "Penyewaan Counterweight 2 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Counterweight 2 ton | Sewa Beban",
+        "description": "Penyewaan Counterweight 2 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "counterweight"
+    }
+  - {
+      "sku": "SB-CW-003000",
+      "slug": "counterweight-3000-kg",
+      "category": "counterweight",
+      "name": "Counterweight 3 ton",
+      "capacityKg": 3000,
+      "capacityMeaning": "weight",
+      "description": "Penyewaan Counterweight 3 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Counterweight 3 ton | Sewa Beban",
+        "description": "Penyewaan Counterweight 3 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "counterweight"
+    }
+  - {
+      "sku": "SB-CW-005000",
+      "slug": "counterweight-5000-kg",
+      "category": "counterweight",
+      "name": "Counterweight 5 ton",
+      "capacityKg": 5000,
+      "capacityMeaning": "weight",
+      "description": "Penyewaan Counterweight 5 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Counterweight 5 ton | Sewa Beban",
+        "description": "Penyewaan Counterweight 5 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "counterweight"
+    }
+  - {
+      "sku": "SB-CW-010000",
+      "slug": "counterweight-10000-kg",
+      "category": "counterweight",
+      "name": "Counterweight 10 ton",
+      "capacityKg": 10000,
+      "capacityMeaning": "weight",
+      "description": "Penyewaan Counterweight 10 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Counterweight 10 ton | Sewa Beban",
+        "description": "Penyewaan Counterweight 10 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "counterweight"
+    }
+  - {
+      "sku": "SB-WB-010000",
+      "slug": "water-bag-10000-kg",
+      "category": "water-bag",
+      "name": "Water Bag 10 ton",
+      "capacityKg": 10000,
+      "capacityMeaning": "rated_capacity",
+      "description": "Penyewaan Water Bag 10 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Water Bag 10 ton | Sewa Beban",
+        "description": "Penyewaan Water Bag 10 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "water-bag"
+    }
+  - {
+      "sku": "SB-WB-015000",
+      "slug": "water-bag-15000-kg",
+      "category": "water-bag",
+      "name": "Water Bag 15 ton",
+      "capacityKg": 15000,
+      "capacityMeaning": "rated_capacity",
+      "description": "Penyewaan Water Bag 15 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Water Bag 15 ton | Sewa Beban",
+        "description": "Penyewaan Water Bag 15 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "water-bag"
+    }
+  - {
+      "sku": "SB-WB-025000",
+      "slug": "water-bag-25000-kg",
+      "category": "water-bag",
+      "name": "Water Bag 25 ton",
+      "capacityKg": 25000,
+      "capacityMeaning": "rated_capacity",
+      "description": "Penyewaan Water Bag 25 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Water Bag 25 ton | Sewa Beban",
+        "description": "Penyewaan Water Bag 25 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "water-bag"
+    }
+  - {
+      "sku": "SB-WB-050000",
+      "slug": "water-bag-50000-kg",
+      "category": "water-bag",
+      "name": "Water Bag 50 ton",
+      "capacityKg": 50000,
+      "capacityMeaning": "rated_capacity",
+      "description": "Penyewaan Water Bag 50 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Water Bag 50 ton | Sewa Beban",
+        "description": "Penyewaan Water Bag 50 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "water-bag"
+    }
+  - {
+      "sku": "SB-LC-003000",
+      "slug": "load-cell-3000-kg",
+      "category": "load-cell",
+      "name": "Load Cell 3 ton",
+      "capacityKg": 3000,
+      "capacityMeaning": "rated_capacity",
+      "description": "Penyewaan Load Cell 3 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Load Cell 3 ton | Sewa Beban",
+        "description": "Penyewaan Load Cell 3 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "load-cell"
+    }
+  - {
+      "sku": "SB-LC-015000",
+      "slug": "load-cell-15000-kg",
+      "category": "load-cell",
+      "name": "Load Cell 15 ton",
+      "capacityKg": 15000,
+      "capacityMeaning": "rated_capacity",
+      "description": "Penyewaan Load Cell 15 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Load Cell 15 ton | Sewa Beban",
+        "description": "Penyewaan Load Cell 15 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "load-cell"
+    }
+  - {
+      "sku": "SB-LC-075000",
+      "slug": "load-cell-75000-kg",
+      "category": "load-cell",
+      "name": "Load Cell 75 ton",
+      "capacityKg": 75000,
+      "capacityMeaning": "rated_capacity",
+      "description": "Penyewaan Load Cell 75 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Load Cell 75 ton | Sewa Beban",
+        "description": "Penyewaan Load Cell 75 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "load-cell"
+    }
+  - {
+      "sku": "SB-LC-100000",
+      "slug": "load-cell-100000-kg",
+      "category": "load-cell",
+      "name": "Load Cell 100 ton",
+      "capacityKg": 100000,
+      "capacityMeaning": "rated_capacity",
+      "description": "Penyewaan Load Cell 100 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Load Cell 100 ton | Sewa Beban",
+        "description": "Penyewaan Load Cell 100 ton untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "load-cell"
+    }
+  - {
+      "sku": "SB-LB-005000",
+      "slug": "los-bak-5000-kg",
+      "category": "los-bak",
+      "name": "Los Bak Tanpa Crane 5 ton",
+      "capacityKg": 5000,
+      "capacityMeaning": "nominal_fleet_class",
+      "description": "Pilihan armada Los Bak Tanpa Crane 5 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Los Bak Tanpa Crane 5 ton | Sewa Beban",
+        "description": "Pilihan armada Los Bak Tanpa Crane 5 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "transport"
+    }
+  - {
+      "sku": "SB-LB-015000",
+      "slug": "los-bak-15000-kg",
+      "category": "los-bak",
+      "name": "Los Bak Tanpa Crane 15 ton",
+      "capacityKg": 15000,
+      "capacityMeaning": "nominal_fleet_class",
+      "description": "Pilihan armada Los Bak Tanpa Crane 15 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Los Bak Tanpa Crane 15 ton | Sewa Beban",
+        "description": "Pilihan armada Los Bak Tanpa Crane 15 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "transport"
+    }
+  - {
+      "sku": "SB-LB-025000",
+      "slug": "los-bak-25000-kg",
+      "category": "los-bak",
+      "name": "Los Bak Tanpa Crane 25 ton",
+      "capacityKg": 25000,
+      "capacityMeaning": "nominal_fleet_class",
+      "description": "Pilihan armada Los Bak Tanpa Crane 25 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Los Bak Tanpa Crane 25 ton | Sewa Beban",
+        "description": "Pilihan armada Los Bak Tanpa Crane 25 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "transport"
+    }
+  - {
+      "sku": "SB-MC-005000",
+      "slug": "mobile-crane-5000-kg",
+      "category": "mobile-crane",
+      "name": "Mobile Crane 5 ton",
+      "capacityKg": 5000,
+      "capacityMeaning": "nominal_fleet_class",
+      "description": "Pilihan armada Mobile Crane 5 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Mobile Crane 5 ton | Sewa Beban",
+        "description": "Pilihan armada Mobile Crane 5 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "transport"
+    }
+  - {
+      "sku": "SB-MC-015000",
+      "slug": "mobile-crane-15000-kg",
+      "category": "mobile-crane",
+      "name": "Mobile Crane 15 ton",
+      "capacityKg": 15000,
+      "capacityMeaning": "nominal_fleet_class",
+      "description": "Pilihan armada Mobile Crane 15 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Mobile Crane 15 ton | Sewa Beban",
+        "description": "Pilihan armada Mobile Crane 15 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "transport"
+    }
+  - {
+      "sku": "SB-MC-025000",
+      "slug": "mobile-crane-25000-kg",
+      "category": "mobile-crane",
+      "name": "Mobile Crane 25 ton",
+      "capacityKg": 25000,
+      "capacityMeaning": "nominal_fleet_class",
+      "description": "Pilihan armada Mobile Crane 25 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi.",
+      "seo": {
+        "title": "Sewa Mobile Crane 25 ton | Sewa Beban",
+        "description": "Pilihan armada Mobile Crane 25 ton untuk mobilisasi dan demobilisasi peralatan uji beban. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi."
+      },
+      "image": {
+        "src": "/images/placeholders/landscape.webp",
+        "alt": "",
+        "width": 1200,
+        "height": 900,
+        "placeholder": true
+      },
+      "pricingRef": "transport"
+    }
