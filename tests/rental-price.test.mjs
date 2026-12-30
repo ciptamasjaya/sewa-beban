@@ -16,3 +16,12 @@ test('round trip rate', () => {
  assert.equal(calculateRentalPrice(p,{capacityKg:5000,route:'cilegon-jakarta',category:'los-bak'}),4000000);
  assert.throws(()=>calculateRentalPrice(p,{capacityKg:5000,route:'unknown',category:'los-bak'}));
 });
+test('los-bak 30 ton round trip equals 25 ton plus 3000000', async () => {
+ const { loadYaml } = await import('../src/lib/load-yaml.mjs');
+ const transport = loadYaml('src/content/pricing/transport.yml');
+ for (const [route, categories] of Object.entries(transport.rates)) {
+  const rate = categories['los-bak'];
+  assert.equal(rate[30000], rate[25000] + 3000000, route);
+  assert.equal(calculateRentalPrice(transport, { capacityKg: 30000, route, category: 'los-bak' }), rate[30000]);
+ }
+});

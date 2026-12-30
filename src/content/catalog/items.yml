@@ -454,10 +454,10 @@ items:
         "height": 900,
         "placeholder": true
       },
-      "pricingRef": null,
+      "pricingRef": "transport",
       "specifications": {
         "heading": "Spesifikasi teknis",
-        "note": "Kelas 30 ton berdasarkan informasi pemilik, bukan daya angkut legal terverifikasi. Dimensi bak merupakan estimasi; verifikasi dokumen kendaraan, ukuran bak dan batas muatan sebelum mobilisasi. Tarif belum ditetapkan.",
+        "note": "Kelas 30 ton berdasarkan informasi pemilik, bukan daya angkut legal terverifikasi. Dimensi bak merupakan estimasi; verifikasi dokumen kendaraan, ukuran bak dan batas muatan sebelum mobilisasi.",
         "rows": [
           {
             "label": "Kelas nominal",
