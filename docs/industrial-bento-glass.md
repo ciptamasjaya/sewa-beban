@@ -12,3 +12,6 @@ Owner-approved direction: Bento layout + selective glassmorphism, industrial pro
 
 ## QA
 Run npm run check, npm test, npm run build. Inspect 320/375/768/1024/1440px, keyboard, contrast, fallback, reduced motion/transparency, and carousel. This change was prepared through GitHub API; local build and browser verification were not available. Do not treat this as a release-ready visual audit.
+
+## Catalog and navigation follow-up
+Catalog and service cards use shared bento-grid, bento-wide and glass-surface classes. All 22 SKU routes render from catalog YAML; the authored pilot retains its additional content. Navigation has six entries: Produk, Layanan, Aplikasi & Industri, Artikel, Tentang Kami, Kontak. The existing /industri/ placeholder remains reachable directly. Runtime verification pending.
