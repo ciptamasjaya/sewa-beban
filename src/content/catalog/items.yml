@@ -223,7 +223,8 @@ items:
         "height": 900,
         "placeholder": true
       },
-      "pricingRef": "water-bag"
+      "pricingRef": "water-bag",
+      "specifications": {"heading":"Spesifikasi teknis","note":"Data referensi katalog XH Marine, bukan spesifikasi unit aktual. Dimensi, bobot kosong, material, tinggi termasuk rigging, SWL dan sertifikasi harus diverifikasi sebelum pengujian. Volume nominal merupakan ekuivalen air, bukan volume pengisian terverifikasi. Bukan acuan pengangkatan.","rows":[{"label":"Kapasitas nominal","value":"10.000 kg (10 ton)"},{"label":"Diameter (referensi)","value":"2.600 mm"},{"label":"Tinggi (referensi)","value":"3.850 mm"},{"label":"Bobot kosong (referensi)","value":"110 kg"},{"label":"Volume nominal ekuivalen air","value":"10 m³"},{"label":"Material (referensi)","value":"PVC polyester"},{"label":"Sumber referensi","value":"https://www.xhmarine.com/water-filled-load-test-water-bags.html"}]}
     }
   - {
       "sku": "SB-WB-015000",
@@ -244,7 +245,8 @@ items:
         "height": 900,
         "placeholder": true
       },
-      "pricingRef": "water-bag"
+      "pricingRef": "water-bag",
+      "specifications": {"heading":"Spesifikasi teknis","note":"Data referensi katalog XH Marine, bukan spesifikasi unit aktual. Dimensi, bobot kosong, material, tinggi termasuk rigging, SWL dan sertifikasi harus diverifikasi sebelum pengujian. Volume nominal merupakan ekuivalen air, bukan volume pengisian terverifikasi. Bukan acuan pengangkatan.","rows":[{"label":"Kapasitas nominal","value":"15.000 kg (15 ton)"},{"label":"Diameter (referensi)","value":"3.000 mm"},{"label":"Tinggi (referensi)","value":"4.350 mm"},{"label":"Bobot kosong (referensi)","value":"130 kg"},{"label":"Volume nominal ekuivalen air","value":"15 m³"},{"label":"Material (referensi)","value":"PVC polyester"},{"label":"Sumber referensi","value":"https://www.xhmarine.com/water-filled-load-test-water-bags.html"}]}
     }
   - {
       "sku": "SB-WB-025000",
@@ -265,7 +267,8 @@ items:
         "height": 900,
         "placeholder": true
       },
-      "pricingRef": "water-bag"
+      "pricingRef": "water-bag",
+      "specifications": {"heading":"Spesifikasi teknis","note":"Data referensi katalog XH Marine, bukan spesifikasi unit aktual. Dimensi, bobot kosong, material, tinggi termasuk rigging, SWL dan sertifikasi harus diverifikasi sebelum pengujian. Volume nominal merupakan ekuivalen air, bukan volume pengisian terverifikasi. Bukan acuan pengangkatan.","rows":[{"label":"Kapasitas nominal","value":"25.000 kg (25 ton)"},{"label":"Diameter (referensi)","value":"3.900 mm"},{"label":"Tinggi (referensi)","value":"6.100 mm"},{"label":"Bobot kosong (referensi)","value":"190 kg"},{"label":"Volume nominal ekuivalen air","value":"25 m³"},{"label":"Material (referensi)","value":"PVC polyester"},{"label":"Sumber referensi","value":"https://www.xhmarine.com/water-filled-load-test-water-bags.html"}]}
     }
   - {
       "sku": "SB-WB-050000",
@@ -286,7 +289,8 @@ items:
         "height": 900,
         "placeholder": true
       },
-      "pricingRef": "water-bag"
+      "pricingRef": "water-bag",
+      "specifications": {"heading":"Spesifikasi teknis","note":"Data referensi katalog XH Marine, bukan spesifikasi unit aktual. Dimensi, bobot kosong, material, tinggi termasuk rigging, SWL dan sertifikasi harus diverifikasi sebelum pengujian. Volume nominal merupakan ekuivalen air, bukan volume pengisian terverifikasi. Bukan acuan pengangkatan.","rows":[{"label":"Kapasitas nominal","value":"50.000 kg (50 ton)"},{"label":"Diameter (referensi)","value":"5.100 mm"},{"label":"Tinggi (referensi)","value":"7.620 mm"},{"label":"Bobot kosong (referensi)","value":"450 kg"},{"label":"Volume nominal ekuivalen air","value":"50 m³"},{"label":"Material (referensi)","value":"PVC polyester"},{"label":"Sumber referensi","value":"https://www.xhmarine.com/water-filled-load-test-water-bags.html"}]}
     }
   - {
       "sku": "SB-LC-003000",
