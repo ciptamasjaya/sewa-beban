@@ -7,4 +7,13 @@ placeholder: true
 seo:
   title: "Industri"
   description: "Informasi Industri."
+hero:
+  title: "Industri"
+  description: "Informasi Industri."
+  image:
+    src: /images/placeholders/landscape.webp
+    alt: ""
+    width: 1200
+    height: 900
+    placeholder: true
 blocks: []
