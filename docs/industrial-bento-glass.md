@@ -18,3 +18,6 @@ Catalog and service cards use shared bento-grid, bento-wide and glass-surface cl
 
 ## Grouped product catalog
 The product index groups catalog YAML by category, using published service YAML for category headings, summaries and full-width banner assets. Five native CSS layouts preserve DOM order and collapse to one column on mobile. Catalog cards use 68% light glass, 24px blur, layered palette-derived backgrounds, solid fallback and reduced-transparency support; global glass defaults remain unchanged. Banners reuse existing transparent placeholders until real photos are supplied. No additional dependencies. Runtime and visual QA pending.
+
+## Primary navigation hero
+Every primary navigation destination must define hero.title, hero.description and hero.image in its page YAML. PageHero renders a full-width image with a single H1, gradient and glass overlay, solid fallback and reduced-transparency support. check-content enforces the hero requirement and validates image dimensions. Home carousel remains unchanged. Placeholder images are not real company photos. Runtime QA pending.
