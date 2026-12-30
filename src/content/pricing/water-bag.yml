@@ -1,0 +1,8 @@
+id: water-bag
+currency: IDR
+billing_period: day
+rates:
+  10000: 5000000
+  15000: 8000000
+  25000: 12500000
+  50000: 25000000
