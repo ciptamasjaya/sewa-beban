@@ -20,6 +20,6 @@ Atur document root vhost ke direktori `dist/` setelah build. Saat origin publik 
 
 `src/lib/footer-data.mjs` memilih layanan terbit berdasarkan layanan halaman, relasi YAML, layanan unggulan, lalu sisanya. Fungsi itu hanya menyiapkan data; bentuk visual footer akan ditentukan saat desain komponen dikerjakan. Jika katalog layanan masih kosong, daftar layanan footer juga kosong.
 
-Beranda saat ini hanya menampilkan identitas dan kontak yang telah diberikan pemilik. Katalog layanan, rincian penawaran, logo, dan copy pemasaran menunggu data yang disetujui.
+Beranda saat ini menampilkan lima slide hero yang teksnya diberikan pemilik. Katalog layanan, rincian penawaran dan logo menunggu data yang disetujui.
 
-Struktur hero slide teks dijelaskan di `docs/hero-slides.md`. Usulan lima slide ada di `docs/hero-slide-copy-draft.md` dan belum dimuat ke beranda sampai copy disetujui.
+Struktur hero slide teks dijelaskan di `docs/hero-slides.md`. Satu sumber teks tayang adalah `src/content/pages/home.yml`.

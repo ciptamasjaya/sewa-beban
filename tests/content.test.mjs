@@ -31,10 +31,14 @@ test('data awal valid dan referensi layanan rusak ditolak', async () => fixture(
 
 test('tautan berbahaya dan aset hilang ditolak', async () => fixture(async (root) => {
   const home = join(root, 'src/content/pages/home.yml');
-  const original = await readFile(home, 'utf8');
-  await writeFile(home, original.replace('    id: identitas', '    id: identitas\n  - type: text\n    id: tambahan\n    heading: "Info"\n    paragraphs: ["Isi"]\n    action:\n      label: "Buka"\n      href: "javascript:alert(1)"'));
+  const original = YAML.parse(await readFile(home, 'utf8'));
+  const unsafeLink = structuredClone(original);
+  unsafeLink.blocks.push({ type: 'text', id: 'tambahan', heading: 'Info', paragraphs: ['Isi'], action: { label: 'Buka', href: 'javascript:alert(1)' } });
+  await writeFile(home, YAML.stringify(unsafeLink));
   await assert.rejects(validateContent(root), /Tautan tidak aman/);
-  await writeFile(home, original.replace('    id: identitas', '    id: identitas\n  - type: text\n    id: tambahan\n    heading: "Info"\n    paragraphs: ["Isi"]\n    image:\n      src: "/images/hilang.webp"\n      alt: "Gambar"\n      width: 100\n      height: 100\n      placeholder: false'));
+  const missingImage = structuredClone(original);
+  missingImage.blocks.push({ type: 'text', id: 'tambahan', heading: 'Info', paragraphs: ['Isi'], image: { src: '/images/hilang.webp', alt: 'Gambar', width: 100, height: 100, placeholder: false } });
+  await writeFile(home, YAML.stringify(missingImage));
   await assert.rejects(validateContent(root), /gambar tidak ditemukan/);
 }));
 

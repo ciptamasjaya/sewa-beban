@@ -4,5 +4,18 @@ slug: home
 path: /
 draft: false
 blocks:
-  - type: site-summary
-    id: identitas
+  - type: hero-slides
+    id: hero
+    autoplay: true
+    intervalMs: 8000
+    slides:
+      - title: "Sewa Beban"
+        description: "Kebutuhan sewa beban untuk pengujian dimulai dari spesifikasi objek, besaran beban, dan kondisi pekerjaan."
+      - title: "Uji Beban"
+        description: "Pengujian beban membantu menilai respons peralatan atau struktur terhadap beban yang ditentukan dalam rencana pengujian."
+      - title: "Mobilisasi & Demobilisasi"
+        description: "Pengiriman hingga penarikan kembali unit beban dikelola secara terjadwal agar selaras dengan waktu kerja di lokasi."
+      - title: "Rigger Bersertifikat"
+        description: "Penataan beban, pengikatan, dan pengaturan posisi di lapangan ditangani oleh tenaga rigger yang kompeten demi keselamatan kerja."
+      - title: "Laporan dan Sertifikasi"
+        description: "Laporan hasil pengujian dan sertifikasi uji beban menjadi bukti valid untuk kebutuhan inspeksi maupun serah terima proyek."
