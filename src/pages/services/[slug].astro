@@ -2,6 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import BlockRenderer from '../../components/BlockRenderer.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import IndependentJsonLd from '../../components/seo/IndependentJsonLd.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -14,8 +15,15 @@ const siteEntry = await getEntry('site', 'site');
 if (!siteEntry) throw new Error('Data situs tidak tersedia.');
 const site = siteEntry.data;
 const service = entry.data;
+const nodes: Record<string, unknown>[] = [];
+if (Astro.site) {
+  const url = new URL(service.path, Astro.site).href;
+  nodes.push({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: service.title, description: service.summary });
+  nodes.push({ '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`, url, name: service.title, description: service.summary, provider: { '@id': `${new URL(Astro.site).href}#organization` } });
+}
 ---
 <BaseLayout site={site} title={service.seo.title} description={service.seo.description} currentServiceId={service.id} relatedServiceIds={service.relatedServiceIds}>
+  <IndependentJsonLd slot="head" nodes={nodes} />
   <PageIntro title={service.title} />
   <BlockRenderer blocks={service.blocks} site={site} />
 </BaseLayout>
