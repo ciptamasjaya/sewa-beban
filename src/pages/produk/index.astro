@@ -1,12 +1,12 @@
 ---
 import { getEntry, getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageIntro from '../../components/PageIntro.astro';
+import PageHero from '../../components/PageHero.astro';
 import BlockRenderer from '../../components/BlockRenderer.astro';
 import CatalogGrid from '../../components/catalog/CatalogGrid.astro';
 import IndependentJsonLd from '../../components/seo/IndependentJsonLd.astro';
 const [site, page, catalog, details, navigation] = await Promise.all([getEntry('site','site'),getEntry('pages','produk'),getEntry('catalog','items'),getCollection('catalogDetails'),getEntry('navigation','navigation')]);
-if (!site || !page || !catalog || !navigation) throw new Error('Missing catalog data');
+if (!site || !page || !page.data.hero || !catalog || !navigation) throw new Error('Missing catalog data');
 const items = catalog.data.items;
 const services = await getCollection('services', ({data})=>!data.draft);
 const categories = [...new Set(items.map(item=>item.category))];
@@ -29,8 +29,9 @@ if (Astro.site) {
 ---
 <BaseLayout site={site.data} title={page.data.seo?.title} description={page.data.seo?.description}>
  <IndependentJsonLd slot="head" nodes={nodes}/>
+ <PageHero hero={page.data.hero}/>
  {pilot && <nav aria-label={pilot.breadcrumbLabel}><a href="/">{pilot.homeLabel}</a> / <span aria-current="page">{pilot.catalogLabel}</span></nav>}
- <PageIntro title={page.data.seo?.title ?? navigation.data.brandLabel}/>
+
  <BlockRenderer blocks={page.data.blocks} site={site.data}/>
  <nav class="category-nav" aria-label={page.data.seo?.title}>{groups.map(({category,service})=><a class="glass-surface" href={`#${category}`}>{service.title}</a>)}</nav>
  {groups.map(({category,service,items,banner})=><section id={category} class="category-section" aria-labelledby={`heading-${category}`}>
