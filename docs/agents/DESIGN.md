@@ -1,0 +1,3 @@
+# Design
+Use UI/UX Pro Max for design research, 21st.dev for reference discovery, Bento for relevant grid/layout patterns, Magic UI for selective component inspiration and Motion for purposeful animation. See SKILLS.md for URLs.
+Establish typography, color, spacing, radius and motion tokens before building many components. Use semantic HTML, keyboard navigation, visible focus, sufficient contrast and reduced-motion support. Target WCAG 2.2 AA. Design mobile-first; test real content lengths and empty states. Bento layouts are optional, not a mandate. Do not copy incompatible React components into Astro or add animation dependencies solely for decoration. Keep content separate from styling. Brand choices require owner confirmation.
