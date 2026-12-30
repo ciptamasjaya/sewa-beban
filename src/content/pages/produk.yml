@@ -3,8 +3,15 @@ id: 2
 slug: produk
 path: /produk/
 draft: false
-placeholder: true
+placeholder: false
 seo:
   title: "Produk"
-  description: "Informasi Produk."
-blocks: []
+  description: "Katalog peralatan uji beban dan pilihan armada mobilisasi serta demobilisasi."
+blocks:
+  - type: text
+    id: katalog
+    heading: Katalog peralatan dan armada
+    paragraphs:
+      - Pilih varian peralatan sesuai rencana pengujian beban dan kondisi lokasi.
+      - SKU adalah kode pengenal varian kapasitas, bukan nomor aset individual.
+
