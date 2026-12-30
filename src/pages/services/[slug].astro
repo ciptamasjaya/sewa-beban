@@ -20,7 +20,6 @@ const catalog = await getEntry('catalog','items');
 const details = await getCollection('catalogDetails');
 const items = catalog?.data.items.filter(item=>item.category===service.slug) ?? [];
 const pilot = details[0]?.data;
-const detailSkus = details.map(({data})=>data.sku);
 const nodes: Record<string, unknown>[] = [];
 if (Astro.site) {
   const url = new URL(service.path, Astro.site).href;
@@ -34,5 +33,5 @@ if (Astro.site) {
   {pilot && <nav aria-label={pilot.breadcrumbLabel}><a href="/">{pilot.homeLabel}</a> / <span aria-current="page">{service.title}</span></nav>}
   <PageIntro title={service.title} />
   <BlockRenderer blocks={service.blocks} site={site} />
-  {items.length > 0 && <CatalogGrid items={items} detailSkus={detailSkus}/>}
+  {items.length > 0 && <CatalogGrid items={items}/>}
 </BaseLayout>
