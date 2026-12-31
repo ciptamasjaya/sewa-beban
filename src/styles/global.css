@@ -164,6 +164,24 @@ body::before {
     repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-background) 7%, transparent) 0 1px, transparent 1px 5rem),
     repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-background) 7%, transparent) 0 1px, transparent 1px 5rem);
 }
+/* Photo heroes, back to front: photo, shade with the round ornaments, grid lines, glass panels. */
+.hero-scene.has-photo { background: var(--color-primary) var(--hero-photo, none) center top / cover no-repeat; }
+.hero-scene.has-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 47% 88%, color-mix(in srgb, var(--color-accent) 58%, transparent) 0 9rem, transparent 9.1rem),
+    radial-gradient(circle at 96% 12%, color-mix(in srgb, var(--color-secondary) 42%, transparent) 0 16rem, transparent 16.1rem),
+    radial-gradient(circle at 6% 14%, color-mix(in srgb, var(--color-secondary) 45%, transparent) 0 13rem, transparent 13.1rem),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 62%, transparent), color-mix(in srgb, var(--color-primary) 34%, transparent));
+}
+.hero-scene.has-photo .glass-dark {
+  background: color-mix(in srgb, var(--color-primary) 52%, transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
 .hero-scene :focus-visible { outline-color: var(--color-background); }
 
 /* Primary and light calls to action */

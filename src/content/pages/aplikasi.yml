@@ -16,4 +16,5 @@ hero:
     width: 1448
     height: 1086
     placeholder: false
+  imageBackdrop: true
 blocks: []

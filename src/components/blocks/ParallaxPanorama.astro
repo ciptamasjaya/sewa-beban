@@ -88,4 +88,6 @@ const { block, site } = Astro.props;
   @media (max-width: 47.999rem), (prefers-reduced-motion: reduce) {
     .panorama__media { transform: none; }
   }
+  /* Hug the name so the photo subject stays visible beside the panel. */
+  @media (min-width: 48rem) { .has-photo .panorama__panel { width: fit-content; max-width: 25rem; } }
 </style>

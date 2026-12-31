@@ -181,7 +181,7 @@ export const pageSchema = z.strictObject({
   draft: z.boolean(),
   placeholder: z.boolean().default(false),
   seo: seoSchema.optional(),
-  hero: z.strictObject({ title: filled, description: filled.optional(), image: imageSchema, art: artSchema.optional() }).optional(),
+  hero: z.strictObject({ title: filled, description: filled.optional(), image: imageSchema, imageBackdrop: z.boolean().default(false), art: artSchema.optional() }).optional(),
   relatedServiceIds: z.array(z.number().int().positive()).default([]),
   blocks: blocksSchema,
 }).superRefine((page, ctx) => {

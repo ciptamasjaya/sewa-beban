@@ -59,7 +59,7 @@ blocks:
     id: panorama
     image:
       src: /images/photos/panorama.webp
-      alt: Ilustrasi area kerja industri dengan crane
+      alt: Ilustrasi crane mengangkat tumpukan counterweight saat matahari terbenam
       width: 1672
       height: 941
       placeholder: false

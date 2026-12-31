@@ -141,26 +141,8 @@ const count = slides.length;
 
 <style>
   .hero-slides { width: 100%; padding-block: calc(var(--header-height) + 1.5rem) clamp(1.5rem, 4vw, 3rem); }
-  /* Layers, back to front: photo, shade with the round ornaments, grid lines, glass panels. */
-  .hero-slides.has-photo { background: var(--color-primary); }
   .hero-slides__photo { position: absolute; inset: 0; z-index: -3; }
   .hero-slides__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
-  .hero-slides.has-photo::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background:
-      radial-gradient(circle at 47% 88%, color-mix(in srgb, var(--color-accent) 58%, transparent) 0 9rem, transparent 9.1rem),
-      radial-gradient(circle at 96% 12%, color-mix(in srgb, var(--color-secondary) 42%, transparent) 0 16rem, transparent 16.1rem),
-      radial-gradient(circle at 6% 14%, color-mix(in srgb, var(--color-secondary) 45%, transparent) 0 13rem, transparent 13.1rem),
-      linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 62%, transparent), color-mix(in srgb, var(--color-primary) 34%, transparent));
-  }
-  .hero-slides.has-photo .glass-dark {
-    background: color-mix(in srgb, var(--color-primary) 52%, transparent);
-    -webkit-backdrop-filter: blur(5px);
-    backdrop-filter: blur(5px);
-  }
   .hero-slides__grid { display: grid; gap: var(--bento-gap); width: min(100% - 2rem, var(--page-width)); margin-inline: auto; }
   .hero-slides__panel { display: grid; min-width: 0; grid-template-rows: minmax(0, 1fr) auto; min-block-size: 23rem; padding: clamp(1.5rem, 4vw, 3rem); }
   .hero-slides__viewport { display: grid; }
