@@ -22,6 +22,7 @@ Services, variants, vendors and rates are split between authored text (YAML) and
 |---|---|
 | Service text, SEO, FAQ, process, glossary, blocks | `src/content/services/<slug>.yml` |
 | Article: lead, sections and cards | `src/content/articles/<slug>.yml` |
+| Equipment page: facts, lead, sections and cards | `src/content/applications/<slug>.yml` |
 | Service record: path, draft, vendor, relations, pricing reference, footer | `src/data/services.json` |
 | Variant text, SEO, image, specifications | `src/content/service-variants/variants.yml` |
 | Variant record: service, vendor, offer mode, capacity, pricing reference | `src/data/variants.json` |
@@ -36,3 +37,9 @@ The owner-confirmed rate is the `counterweight` entry in `src/data/pricing.json`
 
 ## Articles
 One file per article in `src/content/articles/`, rendered at `/artikel/<slug>/` and listed on `/artikel/`. The owner's structure: an h1 followed by one paragraph, then at least eight sections; each section is one h2, one paragraph and one bento grid of h3 cards. Do not add other h2 blocks to the article template. Verify legal references against the regulation and link the official text. Run `npm run og` after adding an article.
+
+## Equipment pages
+One file per machine in `src/content/applications/`, rendered at `/aplikasi/<slug>/` and listed on `/aplikasi/` by id. They share the article structure through `src/components/articles/ArticlePage.astro` and add two `facts` for the hero. Describe the machine itself (how it works, parts, types, specifications, operation, wear, maintenance) before its load test. Publishing order and status live in `docs/rencana-konten.md`. Photos are named `aplikasi-<slug>`. Owner's wording: the title is "Uji Beban pada <alat>"; the image alt and the SEO description both start with "Uji beban pada <alat> adalah", short and long respectively.
+
+## Publication times
+Every page carries `publishedAt` and `updatedAt` in UTC to the second, unique across the site: the home and menu pages, services, variants, articles and equipment pages. Leave both out of a new entry and run `npm run stamp`: it dates new entries and moves `updatedAt` only when the content changed (hashes in `src/data/content-hashes.json`). A price or record change counts for the service and variant that show it, and a listing page (`aplikasi`, `artikel`, `layanan`) counts its entries. The validator `npm run check:dates` (also part of `check` and `build`) rejects missing, non-UTC, future, duplicate or reversed times and content changed without a stamp; the build fails when an indexed page has no time. The times feed the sitemap `lastmod` and the article JSON-LD; visible dates use `timeZone` from `site.yml`. The sitemap is served at `/sitemap.xml` and announced in `/robots.txt`; both follow `SITE_URL`.

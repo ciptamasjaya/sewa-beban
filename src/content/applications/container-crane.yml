@@ -1,0 +1,162 @@
+schemaVersion: 1
+id: 4008
+slug: container-crane
+draft: false
+publishedAt: "2026-12-31T08:32:31Z"
+updatedAt: "2026-12-31T08:32:31Z"
+title: "Uji Beban pada Container Crane"
+lead: "Uji beban pada container crane adalah pengujian boom, troli, dan mesin angkatnya di sisi laut maupun darat. Kenali dulu spreader, istilah kapasitas, bahaya angin, dan perawatannya."
+facts:
+  - label: "Kelompok alat"
+    value: "Keran angkat pelabuhan"
+  - label: "Uji statis minimal"
+    value: "125% untuk keran dengan girder"
+seo:
+  title: "Uji Beban pada Container Crane: STS dan Spreader"
+  description: "Uji beban pada container crane adalah pengujian boom, troli, dan mesin angkat di dermaga, statis minimal 125%. Pelajari spreader, kapasitas, dan perawatannya."
+image:
+  src: /images/photos/aplikasi-container-crane.webp
+  alt: Uji beban pada container crane adalah pengujian boom, troli, dan alat angkat di dermaga
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: pengertian
+    heading: "Apa itu container crane?"
+    paragraph: "Container crane adalah keran raksasa di tepi dermaga yang membongkar dan memuat peti kemas. Nama lainnya ship-to-shore crane, disingkat STS, atau quay crane."
+    layout: mosaic
+    cards:
+      - heading: "Lengan menjulur ke laut"
+        text: "Boom menjangkau deretan peti kemas di atas kapal. Setelah selesai, boom diangkat agar kapal bisa bersandar atau berangkat."
+        art: container-crane
+      - heading: "Berjalan di rel dermaga"
+        text: "Crane bergeser sejajar kapal untuk berpindah palka."
+      - heading: "Bekerja dalam siklus"
+        text: "Setiap siklus memindahkan satu atau beberapa peti kemas."
+  - id: bagian
+    heading: "Apa saja bagian utamanya?"
+    paragraph: "Ukurannya besar, tetapi prinsipnya tetap sama: rangka, jalur troli, mesin angkat, dan alat pemegang beban."
+    layout: zigzag
+    cards:
+      - heading: "Portal dan kaki"
+        text: "Rangka yang berdiri di atas dua rel. Truk dan peti kemas lewat di bawahnya, sehingga ruang di antara kaki menjadi area kerja sibuk."
+        art: container-crane
+      - heading: "Boom dan girder"
+        text: "Jalur troli dari sisi laut ke sisi darat."
+      - heading: "Troli dan kabin"
+        text: "Pada banyak tipe, kabin operator ikut bergerak bersama troli."
+      - heading: "Rumah mesin"
+        text: "Berisi motor, gearbox, rem, dan tromol. Ruangannya harus bersih, kering, dan mudah dimasuki teknisi."
+  - id: spreader
+    heading: "Bagaimana spreader memegang peti kemas?"
+    paragraph: "Peti kemas tidak diikat sling satu per satu. Spreader mengunci empat sudutnya sekaligus."
+    layout: mosaic
+    cards:
+      - heading: "Twist lock"
+        text: "Pengunci masuk ke lubang di sudut peti kemas lalu diputar. Sensor memastikan keempatnya terkunci sebelum beban boleh naik."
+        art: container-crane
+      - heading: "Teleskopik"
+        text: "Panjangnya menyesuaikan peti kemas 20, 40, atau 45 kaki."
+      - heading: "Twin lift"
+        text: "Mengangkat dua peti kemas 20 kaki sekaligus."
+      - heading: "Flipper"
+        text: "Pemandu di sudut yang membantu spreader turun tepat di atas peti kemas."
+  - id: istilah
+    heading: "Apa beda beban di spreader dan di kait?"
+    paragraph: "Satu crane dapat memiliki beberapa angka kapasitas. Salah membaca angkanya membuat beban uji ikut salah."
+    layout: zigzag
+    cards:
+      - heading: "Di bawah spreader"
+        text: "Berat peti kemas yang boleh diangkat, tidak termasuk spreader."
+      - heading: "Di bawah head block atau kait"
+        text: "Biasanya lebih besar karena spreader dilepas."
+      - heading: "Berat spreader"
+        text: "Bisa mencapai belasan ton, jadi selalu ikut dihitung."
+  - id: dibanding-rtg
+    heading: "Apa bedanya dengan crane lapangan?"
+    paragraph: "Peti kemas berpindah tangan beberapa kali di terminal. Setiap tahap memakai alat yang berbeda."
+    layout: zigzag
+    cards:
+      - heading: "Container crane di dermaga"
+        text: "Menangani kapal, dengan jangkauan ke arah laut. Kecepatannya menentukan lama kapal bersandar."
+      - heading: "RTG dan RMG di lapangan"
+        text: "Menyusun peti kemas dalam blok, beroda karet atau berjalan di rel."
+      - heading: "Reach stacker"
+        text: "Kendaraan yang mengangkat peti kemas dari depan."
+      - heading: "Satu keluarga dengan gantry"
+        text: "Ketiganya memiliki rangka atau prinsip angkat yang mirip. Dasar tentang kaki, rel, dan kestabilannya ada di halaman gantry crane."
+        action: { label: "Pelajari gantry crane", href: "/aplikasi/gantry-crane/" }
+  - id: angin
+    heading: "Mengapa angin menjadi perhatian utama?"
+    paragraph: "Dermaga jarang terlindung dan boom berada di ketinggian. Crane harus punya rencana untuk angin kerja maupun badai."
+    layout: mosaic
+    cards:
+      - heading: "Saat bekerja"
+        text: "Pantau anemometer dan hentikan operasi sesuai batas pabrikan. Untuk keran angkat, Permenaker 8/2020 menetapkan 38 km/jam."
+        art: container-crane
+      - heading: "Saat parkir"
+        text: "Pasang pin dan tie-down pada titik yang disediakan di dermaga."
+      - heading: "Saat badai"
+        text: "Boom ditempatkan pada posisi aman menurut manual, dan semua orang turun."
+  - id: bahaya
+    heading: "Risiko apa yang ada di bawah crane?"
+    paragraph: "Truk, petugas lashing, dan crane bekerja di ruang yang sama. Pemisahan waktu dan jalur mencegah pertemuan yang berbahaya."
+    layout: zigzag
+    cards:
+      - heading: "Peti kemas tersangkut"
+        text: "Pengunci antar-tumpukan yang belum terlepas membuat beban naik mendadak miring. Angkat sedikit, berhenti, lalu periksa."
+        art: container-crane
+      - heading: "Truk ikut terangkat"
+        text: "Pastikan pengunci sasis sudah dibuka."
+      - heading: "Orang di jalur kaki"
+        text: "Gunakan alarm dan sensor saat crane bergeser."
+      - heading: "Pandangan terhalang"
+        text: "Operator tidak selalu melihat dasar palka. Pemberi isyarat di kapal menjadi matanya, dengan radio yang selalu diuji sebelum mulai."
+        action: { label: "Baca tugas rigger", href: "/artikel/tugas-rigger-saat-uji-beban/" }
+  - id: perawatan
+    heading: "Bagaimana merawatnya di udara laut?"
+    paragraph: "Garam mempercepat karat, sedangkan siklus tinggi mempercepat kelelahan logam. Keduanya bekerja diam-diam."
+    layout: mosaic
+    cards:
+      - heading: "Retak lelah"
+        text: "Sambungan las di boom, girder, dan jalur troli menerima beban berulang ribuan kali. Pengujian tidak merusak membantu menemukan retak yang belum terlihat."
+        art: container-crane
+      - heading: "Lapisan cat"
+        text: "Karat kecil segera dibersihkan dan dicat ulang."
+      - heading: "Tali angkat"
+        text: "Umurnya mengikuti jumlah siklus, bukan kalender."
+      - heading: "Spreader"
+        text: "Sering terbentur, jadi periksa twist lock dan sensornya setiap giliran kerja."
+      - heading: "Listrik"
+        text: "Jaga panel tetap kering dan pemanasnya berfungsi."
+  - id: uji-beban
+    heading: "Bagaimana container crane diuji beban?"
+    paragraph: "Pengujian memerlukan beban besar, dermaga yang kosong, dan cuaca tenang. Posisi ujinya mencakup sisi laut dan sisi darat."
+    layout: zigzag
+    cards:
+      - heading: "Contoh kapasitas 40 ton"
+        text: "Uji statis 125% menjadi 50 ton. Satu water bag 50 ton dapat mencapainya, atau lima blok counterweight 10 ton."
+        art: water-bag
+        action: { label: "Lihat water bag", href: "/services/water-bag/" }
+      - heading: "Titik uji"
+        text: "Ujung boom, tengah bentang, dan sisi darat."
+      - heading: "Ruang gantung"
+        text: "Water bag 50 ton setinggi sekitar 7,62 meter, belum termasuk sling."
+      - heading: "Air dan pembuangan"
+        text: "Dermaga dekat dengan air, tetapi kualitas air dan tempat pembuangannya tetap perlu izin pengelola pelabuhan."
+        action: { label: "Bandingkan media beban", href: "/artikel/counterweight-atau-water-bag/" }
+  - id: permintaan
+    heading: "Apa yang disiapkan bersama pengelola dermaga?"
+    paragraph: "Waktu tanpa kapal sangat terbatas. Persiapan yang matang membuat pengujian selesai dalam jendela yang diberikan."
+    layout: zigzag
+    cards:
+      - heading: "Data crane"
+        text: "Kapasitas di bawah spreader dan di bawah kait, jangkauan, serta jarak rel. Lampirkan gambar titik uji bila tersedia."
+        action: { label: "Lihat layanan uji beban", href: "/services/uji-beban/" }
+      - heading: "Jendela waktu"
+        text: "Jadwal sandar kapal dan waktu dermaga kosong."
+      - heading: "Izin masuk"
+        text: "Data kendaraan, petugas, dan alat."
+      - heading: "Dokumen hasil"
+        text: "Sampaikan format laporan yang diminta pengelola sejak awal agar data yang dicatat saat pengujian lengkap."
+        action: { label: "Lihat layanan laporan", href: "/services/laporan-sertifikasi/" }

@@ -1,0 +1,159 @@
+schemaVersion: 1
+id: 4005
+slug: gantry-crane
+draft: false
+publishedAt: "2026-12-31T08:32:28Z"
+updatedAt: "2026-12-31T08:32:28Z"
+title: "Uji Beban pada Gantry Crane"
+lead: "Uji beban pada gantry crane adalah pengujian girder, kaki, dan relnya saat memikul beban nyata. Kenali dulu bentuk, stabilitas di area terbuka, bahaya, dan perawatan alatnya."
+facts:
+  - label: "Kelompok alat"
+    value: "Keran angkat dengan girder"
+  - label: "Uji statis minimal"
+    value: "125% beban kerja aman"
+seo:
+  title: "Uji Beban pada Gantry Crane: 125% Beban Kerja"
+  description: "Uji beban pada gantry crane adalah pengujian girder, kaki, dan rel dengan beban nyata, statis minimal 125%. Pelajari jenis, stabilitas, dan perawatannya."
+image:
+  src: /images/photos/aplikasi-gantry-crane.webp
+  alt: Uji beban pada gantry crane adalah pengujian kekuatan girder, kaki, dan relnya
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: pengertian
+    heading: "Apa itu gantry crane?"
+    paragraph: "Gantry crane memiliki girder seperti overhead crane, tetapi ditopang kaki yang berdiri di tanah. Bentuknya menyerupai gerbang yang berjalan melewati beban."
+    layout: mosaic
+    cards:
+      - heading: "Tidak menumpang gedung"
+        text: "Berat crane dan beban turun langsung ke rel atau roda di tanah. Karena itu alat ini cocok untuk lapangan terbuka dan bangunan sewa."
+        art: gantry-crane
+      - heading: "Melangkahi pekerjaan"
+        text: "Truk, girder, atau blok kapal bisa berada di antara kedua kakinya."
+      - heading: "Bisa punya kantilever"
+        text: "Girder yang menjulur melewati kaki menambah jangkauan ke samping."
+  - id: pilih
+    heading: "Kapan memilih gantry, bukan overhead?"
+    paragraph: "Keduanya mengangkat dengan cara yang sama. Bangunan, luas area, dan rencana jangka panjang yang membedakannya."
+    layout: zigzag
+    cards:
+      - heading: "Tidak ada bangunan"
+        text: "Mendirikan kolom hanya untuk crane sering lebih mahal daripada membuat rel di tanah."
+      - heading: "Struktur gedung terbatas"
+        text: "Kolom lama belum tentu sanggup memikul crane baru."
+      - heading: "Lokasi akan berpindah"
+        text: "Gantry lebih mudah dibongkar dan didirikan lagi."
+      - heading: "Overhead lebih tepat bila lantai padat"
+        text: "Kaki gantry memerlukan jalur bebas di lantai. Untuk pabrik yang penuh mesin, crane di atas struktur bangunan biasanya lebih leluasa."
+        action: { label: "Pelajari overhead crane", href: "/aplikasi/overhead-crane/" }
+  - id: jenis
+    heading: "Apa saja bentuknya?"
+    paragraph: "Nama gantry crane biasanya menjelaskan cara kakinya bergerak. Pilihan ini menentukan fondasi yang harus dibuat."
+    layout: mosaic
+    cards:
+      - heading: "Full gantry di atas rel"
+        text: "Kedua sisi berkaki dan berjalan pada rel. Gerakannya terarah, cocok untuk pekerjaan berulang di jalur yang sama."
+        art: gantry-crane
+      - heading: "Semi gantry"
+        text: "Satu sisi berkaki, sisi lain bertumpu pada balok gedung."
+      - heading: "Roda karet"
+        text: "Bisa berpindah jalur tanpa rel, banyak dipakai untuk peti kemas."
+      - heading: "Portabel"
+        text: "Berukuran kecil dan didorong tangan untuk bengkel atau perawatan mesin."
+  - id: rel
+    heading: "Mengapa rel perlu perhatian khusus?"
+    paragraph: "Rel di tanah menerima air, lumpur, dan penurunan tanah. Masalah kecil pada rel akan terasa di seluruh struktur."
+    layout: zigzag
+    cards:
+      - heading: "Kesejajaran"
+        text: "Kedua rel harus sejajar dan sama tinggi. Selisihnya membuat satu kaki tertinggal, roda bergesek, dan rangka terpuntir."
+        art: gantry-crane
+      - heading: "Penghenti ujung"
+        text: "Mencegah crane keluar dari rel."
+      - heading: "Jalur bersih"
+        text: "Kerikil dan sisa besi bisa mengganjal roda."
+      - heading: "Penyeberangan"
+        text: "Bila kendaraan harus melintasi rel, buat titik penyeberangan yang rata agar rel tidak rusak dan ban tidak tersangkut."
+  - id: angin
+    heading: "Apa pengaruh angin pada gantry crane?"
+    paragraph: "Struktur besar di ruang terbuka bertindak seperti layar. Crane bisa bergerak sendiri walaupun mesinnya mati."
+    layout: zigzag
+    cards:
+      - heading: "Kunci saat parkir"
+        text: "Pasang rail clamp atau pin penahan setiap selesai bekerja."
+      - heading: "Berhenti pada 38 km/jam"
+        text: "Turunkan beban, bukan menahannya di udara."
+      - heading: "Hindari beban lebar"
+        text: "Panel dan bekisting mudah terdorong angin."
+  - id: bahaya
+    heading: "Bahaya apa yang khas pada alat ini?"
+    paragraph: "Kaki yang bergerak di permukaan tanah membuat gantry crane berbahaya bagi orang di sekitarnya, bukan hanya di bawah beban."
+    layout: mosaic
+    cards:
+      - heading: "Terjepit kaki berjalan"
+        text: "Roda bergerak pelan dan hampir tanpa suara. Pasang alarm, lampu, serta sensor atau bumper di kedua kaki."
+        art: gantry-crane
+      - heading: "Menabrak material"
+        text: "Tandai batas penumpukan agar tidak masuk ke jalur kaki."
+      - heading: "Kaki tidak serempak"
+        text: "Hentikan crane bila satu sisi berjalan lebih cepat."
+  - id: pemakaian
+    heading: "Industri apa yang memakainya?"
+    paragraph: "Gantry crane muncul di mana pun beban besar harus ditangani di luar ruangan."
+    layout: zigzag
+    cards:
+      - heading: "Beton pracetak"
+        text: "Mengangkat girder jembatan dan panel dari cetakan ke tempat penyimpanan. Dua crane sering bekerja bersama untuk balok panjang."
+      - heading: "Galangan kapal"
+        text: "Memindahkan blok lambung ke area perakitan."
+      - heading: "Lapangan baja"
+        text: "Menyusun pelat, pipa, dan profil."
+      - heading: "Terminal peti kemas"
+        text: "Menata peti kemas di lapangan. Untuk memindahkannya dari kapal ke dermaga, dipakai jenis lain yang jauh lebih besar."
+        action: { label: "Pelajari container crane", href: "/aplikasi/container-crane/" }
+  - id: perawatan
+    heading: "Apa yang dirawat di ruang terbuka?"
+    paragraph: "Hujan dan panas mempercepat karat serta kerusakan listrik. Jadwal perawatannya lebih rapat daripada crane dalam ruangan."
+    layout: zigzag
+    cards:
+      - heading: "Sambungan kaki dan girder"
+        text: "Periksa baut dan las di sudut, karena di sana gaya dari kedua arah bertemu. Bersihkan cat yang retak untuk melihat logamnya."
+        art: gantry-crane
+      - heading: "Kabel daya"
+        text: "Kabel gulung mudah terlindas dan terkelupas."
+      - heading: "Roda dan bantalan"
+        text: "Ukur flensa dan dengarkan bunyi kasar."
+      - heading: "Panel listrik"
+        text: "Pastikan tutupnya rapat dan bagian dalamnya kering. Hewan kecil dan embun sering menjadi penyebab gangguan."
+  - id: uji-beban
+    heading: "Bagaimana gantry crane diuji beban?"
+    paragraph: "Karena memakai girder, uji statisnya paling sedikit 125% dari beban kerja aman. Pijakan rel ikut diamati selama beban ditahan."
+    layout: zigzag
+    cards:
+      - heading: "Contoh crane 32 ton"
+        text: "Uji statis minimal 40 ton. Susunannya bisa empat blok 10 ton, atau water bag 25 ton dan 15 ton dengan rencana gantungan yang dihitung."
+        art: water-bag
+        action: { label: "Lihat water bag", href: "/services/water-bag/" }
+      - heading: "Lendutan"
+        text: "Untuk girder ganda dengan bentang 30 meter, batasnya 50 mm."
+      - heading: "Uji kantilever"
+        text: "Lakukan terpisah bila kapasitas di ujungnya berbeda."
+      - heading: "Pilih media beban"
+        text: "Lapangan terbuka memberi ruang tinggi untuk water bag, asalkan ada air, saluran buang, dan angin yang tenang."
+        action: { label: "Bandingkan media beban", href: "/artikel/counterweight-atau-water-bag/" }
+  - id: permintaan
+    heading: "Apa yang perlu dikirim untuk penawaran?"
+    paragraph: "Pengujian di lapangan terbuka bergantung pada akses dan cuaca. Data berikut membantu kami meninjau kebutuhannya."
+    layout: zigzag
+    cards:
+      - heading: "Data alat"
+        text: "Kapasitas, bentang, panjang kantilever, tinggi angkat, serta jumlah girder. Cantumkan juga tahun pemasangan dan perbaikan terakhir."
+        action: { label: "Lihat layanan uji beban", href: "/services/uji-beban/" }
+      - heading: "Kondisi rel"
+        text: "Foto jalur, sambungan, dan penghenti ujung."
+      - heading: "Akses truk"
+        text: "Jalan masuk dan kekuatan tanah menuju bawah kait."
+      - heading: "Rencana pengiriman"
+        text: "Tentukan tempat menaruh pemberat agar tidak perlu dipindahkan dua kali di lapangan."
+        action: { label: "Baca persiapan mobilisasi", href: "/artikel/persiapan-mobilisasi-beban-uji/" }

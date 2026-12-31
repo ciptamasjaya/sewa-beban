@@ -1,0 +1,156 @@
+schemaVersion: 1
+id: 4006
+slug: hoist-crane
+draft: false
+publishedAt: "2026-12-31T08:32:27Z"
+updatedAt: "2026-12-31T08:32:27Z"
+title: "Uji Beban pada Hoist Crane"
+lead: "Uji beban pada hoist crane adalah pengujian rem, tali atau rantai, kait, dan balok dudukannya. Kenali dulu cara kerja, jumlah lilitan, pengaman, dan kebiasaan yang merusaknya."
+facts:
+  - label: "Kelompok alat"
+    value: "Keran angkat"
+  - label: "Uji statis minimal"
+    value: "125% bila tanpa load chart"
+seo:
+  title: "Uji Beban pada Hoist Crane: Rem, Tali, dan Kait"
+  description: "Uji beban pada hoist crane adalah pengujian rem, tali atau rantai, kait, dan balok dudukannya. Pelajari jenis hoist, lilitan tali, duty cycle, dan perawatannya."
+image:
+  src: /images/photos/aplikasi-hoist-crane.webp
+  alt: Uji beban pada hoist crane adalah pengujian rem, tali, dan kait pengangkatnya
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: pengertian
+    heading: "Apa itu hoist crane?"
+    paragraph: "Hoist adalah unit pengangkat yang bisa berdiri sendiri atau menjadi jantung dari crane lain. Istilah hoist crane dipakai bila unit ini dipasang pada balok atau rangka untuk mengangkat beban."
+    layout: mosaic
+    cards:
+      - heading: "Motor, gearbox, dan tromol"
+        text: "Motor berputar cepat, gearbox mengubahnya menjadi putaran lambat bertenaga, lalu tromol menggulung tali. Rem mengunci begitu tombol dilepas."
+        art: hoist-crane
+      - heading: "Bisa diam atau berjalan"
+        text: "Dipasang tetap pada satu titik, atau digantung pada troli."
+      - heading: "Ada di banyak crane"
+        text: "Overhead, gantry, jib, dan monorail memakai hoist untuk mengangkat."
+  - id: tali-rantai
+    heading: "Pilih tali baja atau rantai?"
+    paragraph: "Keduanya mengangkat beban yang sama dengan sifat berbeda. Pertimbangkan tinggi angkat, kecepatan, dan lingkungan kerja."
+    layout: zigzag
+    cards:
+      - heading: "Wire rope hoist"
+        text: "Memakai tali baja pada tromol. Gerakannya cepat dan halus, cocok untuk kapasitas besar dan angkatan tinggi."
+        art: hoist-crane
+      - heading: "Electric chain hoist"
+        text: "Memakai rantai baja, ringkas, dan mudah dipasang."
+      - heading: "Chain block manual"
+        text: "Ditarik tangan, cocok untuk perawatan dan lokasi tanpa listrik."
+      - heading: "Lingkungan kerja"
+        text: "Debu, uap, dan bahan kimia memengaruhi umur keduanya. Tanyakan kelas perlindungan motor untuk area basah atau berdebu."
+  - id: lilitan
+    heading: "Apa arti jumlah lilitan tali?"
+    paragraph: "Tali yang dilipat lewat puli membagi beban ke beberapa bagian. Istilahnya falls atau jumlah tali yang menahan kait."
+    layout: mosaic
+    cards:
+      - heading: "Contoh dua lilitan"
+        text: "Beban 2 ton yang ditahan dua bagian tali memberi tarikan sekitar 1 ton pada masing-masing, belum termasuk gesekan puli."
+        art: hoist-crane
+      - heading: "Lebih kuat, lebih lambat"
+        text: "Menambah lilitan menaikkan kapasitas, tetapi menurunkan kecepatan."
+      - heading: "Jangan diubah sendiri"
+        text: "Mengganti lilitan mengubah kapasitas dan perlu persetujuan pabrikan."
+  - id: duty
+    heading: "Mengapa duty cycle penting?"
+    paragraph: "Hoist yang cukup kuat bisa tetap rusak bila bekerja terlalu sering. Duty cycle menggambarkan seberapa berat ritme kerjanya."
+    layout: zigzag
+    cards:
+      - heading: "Jumlah start"
+        text: "Setiap start memanaskan motor dan mengauskan kontaktor."
+      - heading: "Lama bekerja"
+        text: "Motor memerlukan waktu dingin di antara pengangkatan."
+      - heading: "Rata-rata beban"
+        text: "Sering mengangkat beban penuh memperpendek umur gearbox."
+  - id: pengaman
+    heading: "Pengaman apa yang wajib berfungsi?"
+    paragraph: "Permenaker 8/2020 meminta beberapa pengaman pada keran bermotor listrik. Coba fungsinya, jangan hanya melihat keberadaannya."
+    layout: mosaic
+    cards:
+      - heading: "Rem otomatis"
+        text: "Menahan beban saat gerakan berhenti, termasuk ketika listrik padam. Rem harus sanggup menahan paling sedikit 1,25 kali beban kerja maksimum."
+        art: hoist-crane
+      - heading: "Pembatas atas"
+        text: "Menghentikan kait sebelum membentur tromol."
+      - heading: "Pembatas beban"
+        text: "Menghentikan tenaga angkat bila beban melewati batas."
+      - heading: "Tombol kembali netral"
+        text: "Gerakan berhenti begitu tombol pada pendant dilepas, dan arah gerak ditandai dengan jelas."
+  - id: kait
+    heading: "Bagaimana menilai kondisi kait?"
+    paragraph: "Kait adalah titik terakhir yang memegang beban. Ukuran awalnya perlu dicatat supaya perubahan bisa dihitung."
+    layout: zigzag
+    cards:
+      - heading: "Bukaan mulut"
+        text: "Tidak boleh melebar lebih dari 5%. Kait dengan bukaan 40 mm sudah melewati batas bila lebih dari 42 mm."
+        art: rigger
+      - heading: "Keausan"
+        text: "Dimensi tidak boleh berkurang lebih dari 10%."
+      - heading: "Kunci pengaman"
+        text: "Lidah pengaman harus menutup sendiri."
+      - heading: "Putaran"
+        text: "Kait harus berputar bebas. Kait yang macet memuntir tali dan membuat beban sulit diarahkan."
+  - id: kebiasaan
+    heading: "Kebiasaan apa yang merusak hoist?"
+    paragraph: "Kerusakan sering berasal dari cara pakai sehari-hari. Hentikan kebiasaan berikut sebelum mengganti suku cadang."
+    layout: zigzag
+    cards:
+      - heading: "Menarik ke samping"
+        text: "Tali keluar dari alur tromol dan bergesek dengan rangka. Geser troli atau pindahkan beban lebih dulu."
+      - heading: "Menekan tombol berulang"
+        text: "Gerakan patah-patah membuat motor dan kontaktor panas."
+      - heading: "Mengandalkan limit switch"
+        text: "Pembatas adalah pengaman terakhir, bukan tombol berhenti."
+      - heading: "Melilitkan tali ke beban"
+        text: "Tali hoist bukan alat pengikat. Gunakan sling yang sesuai, dipasang oleh juru ikat yang memahami kapasitasnya."
+        action: { label: "Baca tugas rigger", href: "/artikel/tugas-rigger-saat-uji-beban/" }
+  - id: perawatan
+    heading: "Bagaimana merawat tali dan tromol?"
+    paragraph: "Tali dan tromol harus saling cocok. Satu bagian yang aus akan merusak bagian lainnya."
+    layout: zigzag
+    cards:
+      - heading: "Sisakan lilitan mati"
+        text: "Paling sedikit dua lilitan penuh tetap di tromol saat kait di posisi terendah."
+      - heading: "Lumasi dengan benar"
+        text: "Gunakan pelumas tanpa asam atau alkali."
+      - heading: "Cocokkan diameter"
+        text: "Tromol dan puli paling sedikit 18 kali diameter tali. Tali 12 mm memerlukan 216 mm."
+  - id: uji-beban
+    heading: "Bagaimana hoist diuji beban?"
+    paragraph: "Nilai uji mengikuti cara hoist dipasang. Tentukan dulu bagian yang paling lemah: hoist, troli, atau baloknya."
+    layout: zigzag
+    cards:
+      - heading: "Contoh hoist 2 ton"
+        text: "Uji dinamis sampai 2 ton. Uji statis 125% menjadi 2,5 ton, disusun dari blok 2 ton dan 500 kg."
+        art: counterweight
+        action: { label: "Lihat counterweight", href: "/services/counterweight/" }
+      - heading: "Uji rem"
+        text: "Hentikan beban saat turun dan ukur jarak luncurnya."
+      - heading: "Uji di titik terlemah"
+        text: "Pada monorail, tahan beban di tengah bentang balok."
+      - heading: "Balok ikut diuji"
+        text: "Kapasitas sistem mengikuti bagian yang terkecil. Hoist 3 ton pada balok 2 ton hanya boleh dipakai untuk 2 ton."
+        action: { label: "Baca panduan uji beban crane", href: "/artikel/panduan-uji-beban-crane/" }
+  - id: permintaan
+    heading: "Informasi apa yang perlu disampaikan?"
+    paragraph: "Hoist kecil sering berada di tempat sempit. Foto lokasi sama pentingnya dengan data kapasitas."
+    layout: zigzag
+    cards:
+      - heading: "Data hoist"
+        text: "Merek, tipe, kapasitas, jumlah lilitan, dan tinggi angkat. Tambahkan jumlah unit bila ada beberapa hoist di lokasi yang sama."
+        action: { label: "Lihat layanan uji beban", href: "/services/uji-beban/" }
+      - heading: "Tempat pemasangan"
+        text: "Jenis balok, bentang, dan cara penggantungannya."
+      - heading: "Jalan masuk beban"
+        text: "Lebar pintu dan alat bantu yang tersedia di dalam."
+      - heading: "Hoist bagian dari crane"
+        text: "Bila hoist terpasang pada jembatan yang berjalan, pengujiannya mengikuti crane secara keseluruhan."
+        action: { label: "Pelajari overhead crane", href: "/aplikasi/overhead-crane/" }

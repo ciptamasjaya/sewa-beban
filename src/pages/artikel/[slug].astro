@@ -1,9 +1,6 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
-import PageHero from '../../components/PageHero.astro';
-import ArticleSection from '../../components/articles/ArticleSection.astro';
-import IndependentJsonLd from '../../components/seo/IndependentJsonLd.astro';
-import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import ArticlePage from '../../components/articles/ArticlePage.astro';
 import { getArticlePath } from '../../lib/article-path.mjs';
 
 export async function getStaticPaths() {
@@ -12,38 +9,5 @@ export async function getStaticPaths() {
 }
 
 const { article } = Astro.props;
-const siteEntry = await getEntry('site', 'site');
-const navigation = await getEntry('navigation', 'navigation');
-const listing = (await getCollection('pages')).find(({ data }) => data.slug === 'artikel');
-if (!siteEntry || !navigation || !listing) throw new Error('Data situs, navigasi, atau halaman artikel tidak tersedia.');
-const site = siteEntry.data;
-const listingTitle = listing.data.hero?.title ?? listing.data.seo?.title ?? site.legalName;
-const published = new Intl.DateTimeFormat(site.language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(article.publishedAt));
-const facts = [
-  { label: site.ui.publishedLabel, value: published },
-  { label: site.ui.areaServedLabel, value: site.areaServed },
-];
-const action = { label: navigation.data.quoteLabel, href: `https://wa.me/${site.contact.phone.replace(/\D/g, '')}` };
-const nodes: Record<string, unknown>[] = [];
-if (Astro.site) {
-  const absolute = (path: string) => new URL(path, Astro.site).href;
-  const url = absolute(getArticlePath(article.slug));
-  const organization = { '@id': `${absolute('/')}#organization` };
-  const context = 'https://schema.org';
-  nodes.push({ '@context': context, '@type': 'WebPage', '@id': `${url}#webpage`, url, name: article.title, description: article.seo.description, inLanguage: site.language });
-  nodes.push({ '@context': context, '@type': 'Article', '@id': `${url}#article`, url, headline: article.title, description: article.lead, image: absolute(article.image.src), datePublished: article.publishedAt, inLanguage: site.language, mainEntityOfPage: { '@id': `${url}#webpage` }, author: { '@type': 'Organization', name: site.legalName, url: absolute('/') }, publisher: organization });
-  nodes.push({ '@context': context, '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [[site.ui.homeLabel, '/'], [listingTitle, listing.data.path], [article.title, getArticlePath(article.slug)]].map(([name, path], index) => ({ '@type': 'ListItem', position: index + 1, name, item: { '@id': absolute(path) } })) });
-}
 ---
-<BaseLayout site={site} title={article.seo.title} description={article.seo.description}>
-  <IndependentJsonLd slot="head" nodes={nodes} />
-  <PageHero title={article.title} description={article.lead} image={article.image} imageBackdrop facts={facts} action={action}>
-    <nav class="breadcrumbs" aria-label={site.ui.breadcrumbLabel}><a href="/">{site.ui.homeLabel}</a><span aria-hidden="true">/</span><a href={listing.data.path}>{listingTitle}</a></nav>
-  </PageHero>
-  {article.sections.map((section, index) => <ArticleSection section={section} index={index} />)}
-</BaseLayout>
-
-<style>
-  .breadcrumbs { display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: center; margin-block-end: auto; padding-block-end: .5rem; font-size: .9rem; }
-  .breadcrumbs a { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-tertiary); }
-</style>
+<ArticlePage article={article} path={getArticlePath(article.slug)} listingSlug="artikel" />

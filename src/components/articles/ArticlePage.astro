@@ -1,0 +1,53 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
+import PageHero from '../PageHero.astro';
+import ArticleSection from './ArticleSection.astro';
+import IndependentJsonLd from '../seo/IndependentJsonLd.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Props {
+  article: CollectionEntry<'articles'>['data'];
+  path: string;
+  /** Slug of the page that lists this entry; used for the breadcrumb. */
+  listingSlug: string;
+  /** Replaces the default publication date and service area. */
+  facts?: { label: string; value: string }[];
+}
+
+const { article, path: pagePath, listingSlug, facts: ownFacts } = Astro.props;
+const siteEntry = await getEntry('site', 'site');
+const navigation = await getEntry('navigation', 'navigation');
+const listing = (await getCollection('pages')).find(({ data }) => data.slug === listingSlug);
+if (!siteEntry || !navigation || !listing) throw new Error('Data situs, navigasi, atau halaman daftar tidak tersedia.');
+const site = siteEntry.data;
+const listingTitle = listing.data.hero?.title ?? listing.data.seo?.title ?? site.legalName;
+const published = new Intl.DateTimeFormat(site.language, { dateStyle: 'long', timeZone: site.timeZone }).format(new Date(article.publishedAt));
+const facts = ownFacts ?? [
+  { label: site.ui.publishedLabel, value: published },
+  { label: site.ui.areaServedLabel, value: site.areaServed },
+];
+const action = { label: navigation.data.quoteLabel, href: `https://wa.me/${site.contact.phone.replace(/\D/g, '')}` };
+const nodes: Record<string, unknown>[] = [];
+if (Astro.site) {
+  const absolute = (path: string) => new URL(path, Astro.site).href;
+  const url = absolute(pagePath);
+  const organization = { '@id': `${absolute('/')}#organization` };
+  const context = 'https://schema.org';
+  nodes.push({ '@context': context, '@type': 'WebPage', '@id': `${url}#webpage`, url, name: article.title, description: article.seo.description, inLanguage: site.language });
+  nodes.push({ '@context': context, '@type': 'Article', '@id': `${url}#article`, url, headline: article.title, description: article.lead, image: absolute(article.image.src), datePublished: article.publishedAt, dateModified: article.updatedAt, inLanguage: site.language, mainEntityOfPage: { '@id': `${url}#webpage` }, author: { '@type': 'Organization', name: site.legalName, url: absolute('/') }, publisher: organization });
+  nodes.push({ '@context': context, '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`, itemListElement: [[site.ui.homeLabel, '/'], [listingTitle, listing.data.path], [article.title, pagePath]].map(([name, path], index) => ({ '@type': 'ListItem', position: index + 1, name, item: { '@id': absolute(path) } })) });
+}
+---
+<BaseLayout site={site} title={article.seo.title} description={article.seo.description}>
+  <IndependentJsonLd slot="head" nodes={nodes} />
+  <PageHero title={article.title} description={article.lead} image={article.image} imageBackdrop facts={facts} action={action}>
+    <nav class="breadcrumbs" aria-label={site.ui.breadcrumbLabel}><a href="/">{site.ui.homeLabel}</a><span aria-hidden="true">/</span><a href={listing.data.path}>{listingTitle}</a></nav>
+  </PageHero>
+  {article.sections.map((section, index) => <ArticleSection section={section} index={index} />)}
+</BaseLayout>
+
+<style>
+  .breadcrumbs { display: flex; flex-wrap: wrap; gap: .25rem .5rem; align-items: center; margin-block-end: auto; padding-block-end: .5rem; font-size: .9rem; }
+  .breadcrumbs a { display: inline-flex; min-height: 44px; align-items: center; color: var(--color-tertiary); }
+</style>

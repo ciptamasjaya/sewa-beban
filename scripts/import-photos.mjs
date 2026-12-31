@@ -16,8 +16,10 @@ const variantsFile = join(content, 'service-variants/variants.yml');
 function findTarget(name) {
   if (name === 'panorama') return { file: join(content, 'pages/home.yml'), from: '  - type: panorama\n' };
   if (name === 'hero-beranda') return { file: join(content, 'pages/home.yml'), from: '  - type: hero-slides\n' };
-  const article = name.match(/^artikel-([a-z0-9-]+)$/)?.[1];
-  if (article && existsSync(join(content, `articles/${article}.yml`))) return { file: join(content, `articles/${article}.yml`), from: '\nimage:\n', inclusive: true };
+  for (const [prefix, directory] of [['artikel', 'articles'], ['aplikasi', 'applications']]) {
+    const file = join(content, directory, `${name.replace(`${prefix}-`, '')}.yml`);
+    if (name.startsWith(`${prefix}-`) && existsSync(file)) return { file, from: '\nimage:\n', inclusive: true };
+  }
   const page = name.match(/^halaman-([a-z0-9-]+)$/)?.[1];
   const file = join(content, page ? `pages/${page}.yml` : `services/${name}.yml`);
   if (existsSync(file)) return { file, from: page ? 'hero:\n' : '\nimage:\n', inclusive: !page };

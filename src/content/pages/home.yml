@@ -3,6 +3,8 @@ id: 1
 slug: home
 path: /
 draft: false
+publishedAt: "2026-12-30T16:23:54Z"
+updatedAt: "2026-12-31T04:35:03Z"
 seo:
   title: "Sewa dan Uji Beban"
   description: "Kebutuhan sewa beban untuk pengujian dimulai dari spesifikasi objek, besaran beban, dan kondisi pekerjaan."

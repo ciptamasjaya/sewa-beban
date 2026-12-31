@@ -1,6 +1,6 @@
 # Daftar foto unik
 
-45 foto berbeda: satu untuk tiap layanan, varian, halaman utama, dan panorama. Simpan dengan nama file di bawah (`.jpg`, `.png`, atau `.webp`).
+53 foto berbeda: satu untuk tiap layanan, varian, halaman utama, dan panorama. Simpan dengan nama file di bawah (`.jpg`, `.png`, atau `.webp`).
 
 - Ukuran: **1600 x 1200 (4:3)**, kecuali `panorama` **2400 x 1350**.
 - Objek di tengah; tepi foto bisa terpotong pada layar tertentu.
@@ -297,4 +297,52 @@ A flatbed truck without crane being loaded at a storage yard: a forklift places 
 
 ```text
 A fictional Indonesian rigger crouches beside a dark grey steel test weight resting on timber on the ground and inspects a bow shackle and wire rope sling before lifting, the sling is slack, crane hook visible above out of focus, close three-quarter view, 50mm lens, outdoor industrial yard. All people wear the same uniform: long-sleeve slate grey work shirt with a pointed collar, bright red yoke across the shoulders, chest and upper back, a horizontal silver reflective stripe along the lower edge of the red yoke on chest and back, red panels running down the outer sleeves, a silver reflective band around each sleeve near the elbow, two buttoned chest pockets, a small plain white patch without text on the left chest, a small red-over-white Indonesian flag patch on one upper sleeve, black trousers, black safety shoes, plain white safety helmet with chin strap, black work gloves. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, subject centered with margin on all sides, no text, no lettering, no logo, no landmarks, no watermark.
+```
+
+### `aplikasi-overhead-crane`
+
+```text
+Interior of a long steel fabrication hall seen from an elevated walkway: a yellow double girder overhead travelling crane spans the full width on runway beams, end carriages, trolley hoist, walkway railing and hook block clearly visible, empty hook, organized steel plates on the floor far below, nobody under the hook, wide angle 24mm lens. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, the machine is the clear main subject, centered with margin on all sides, no text, no lettering, no numbers, no logo, no landmarks, no watermark.
+```
+
+### `aplikasi-mobile-crane`
+
+```text
+An olive green all-terrain mobile crane with telescopic boom raised about 60 degrees, four outriggers fully extended on large timber mats, wheels lifted off the ground, empty hook block, on a level compacted construction site, one fictional Indonesian operator standing beside the front outrigger checking it, three-quarter view, 28mm lens. All people wear the same uniform: long-sleeve slate grey work shirt with a pointed collar, bright red yoke across the shoulders, chest and upper back, a horizontal silver reflective stripe along the lower edge of the red yoke on chest and back, red panels running down the outer sleeves, a silver reflective band around each sleeve near the elbow, two buttoned chest pockets, a small plain white patch without text on the left chest, a small red-over-white Indonesian flag patch on one upper sleeve, black trousers, black safety shoes, plain white safety helmet with chin strap. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, the machine is the clear main subject, centered with margin on all sides, no text, no lettering, no numbers, no logo, no landmarks, no watermark.
+```
+
+### `aplikasi-tower-crane`
+
+```text
+A hammerhead tower crane with lattice mast, slewing unit, operator cabin, horizontal jib, trolley and concrete counterweight blocks at the counter-jib, standing beside a mid-rise concrete building under construction in a green Indonesian suburb, low angle view with the whole crane in frame, no load, late afternoon, 28mm lens. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, the machine is the clear main subject, centered with margin on all sides, no text, no lettering, no numbers, no logo, no landmarks, no watermark.
+```
+
+### `aplikasi-forklift`
+
+```text
+An olive green counterbalance forklift with mast, load chain, backrest, two forks and overhead guard clearly visible, forks lowered carrying one wooden pallet with plain boxes, in a clean warehouse aisle, one fictional Indonesian operator seated wearing a seat belt, three-quarter front view, 35mm lens. All people wear the same uniform: long-sleeve slate grey work shirt with a pointed collar, bright red yoke across the shoulders, chest and upper back, a horizontal silver reflective stripe along the lower edge of the red yoke on chest and back, red panels running down the outer sleeves, a silver reflective band around each sleeve near the elbow, two buttoned chest pockets, a small plain white patch without text on the left chest, a small red-over-white Indonesian flag patch on one upper sleeve, black trousers, black safety shoes, plain white safety helmet with chin strap. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, the machine is the clear main subject, centered with margin on all sides, no text, no lettering, no numbers, no logo, no landmarks, no watermark.
+```
+
+### `aplikasi-gantry-crane`
+
+```text
+A terracotta coloured double girder rail-mounted gantry crane with two A-frame legs on ground rails in an open precast concrete yard, trolley hoist and hook visible, rows of precast concrete girders stacked below at a distance, nobody under the crane, wide three-quarter view, morning, 28mm lens. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, the machine is the clear main subject, centered with margin on all sides, no text, no lettering, no numbers, no logo, no landmarks, no watermark.
+```
+
+### `aplikasi-hoist-crane`
+
+```text
+Close-up of an electric wire rope hoist on an I-beam trolley: drum, motor, gearbox, wire rope, hook block with safety latch and hanging push-button pendant clearly visible, in a clean workshop with softly blurred background, no load, eye level from a maintenance platform, 50mm lens. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, the machine is the clear main subject, centered with margin on all sides, no text, no lettering, no numbers, no logo, no landmarks, no watermark.
+```
+
+### `aplikasi-crawler-crane`
+
+```text
+A large olive green crawler crane with wide steel tracks, lattice boom, pendant lines, rear counterweight stack and operator cab, standing on steel mats at a bridge foundation site beside concrete piers, empty hook, nobody near the tracks, side three-quarter view, whole machine in frame, 28mm lens. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, the machine is the clear main subject, centered with margin on all sides, no text, no lettering, no numbers, no logo, no landmarks, no watermark.
+```
+
+### `aplikasi-container-crane`
+
+```text
+A ship-to-shore container gantry crane on quay rails, tall portal legs, long boom over a moored container ship, trolley with spreader holding one plain unmarked terracotta container, plain unmarked containers on the deck, calm harbour in the morning, view from the quay at a safe distance, whole crane in frame, 28mm lens. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, the machine is the clear main subject, centered with margin on all sides, no text, no lettering, no numbers, no logo, no landmarks, no watermark.
 ```

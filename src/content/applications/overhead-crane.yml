@@ -1,0 +1,160 @@
+schemaVersion: 1
+id: 4001
+slug: overhead-crane
+draft: false
+publishedAt: "2026-12-31T08:32:25Z"
+updatedAt: "2026-12-31T08:32:25Z"
+title: "Uji Beban pada Overhead Crane"
+lead: "Uji beban pada overhead crane adalah pengujian untuk memastikan girder, hoist, dan remnya sanggup menahan beban kerja. Kenali dulu cara kerja, bagian, jenis, dan perawatan alatnya."
+facts:
+  - label: "Kelompok alat"
+    value: "Keran angkat dengan girder"
+  - label: "Uji statis minimal"
+    value: "125% beban kerja aman"
+seo:
+  title: "Uji Beban pada Overhead Crane: 125% Beban Kerja"
+  description: "Uji beban pada overhead crane adalah pengujian girder, hoist, dan rem dengan beban nyata, statis minimal 125%. Pelajari cara kerja, bagian, dan perawatannya."
+image:
+  src: /images/photos/aplikasi-overhead-crane.webp
+  alt: Uji beban pada overhead crane adalah pengujian kekuatan girder, hoist, dan rem
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: pengertian
+    heading: "Apa itu overhead crane?"
+    paragraph: "Overhead crane adalah keran yang bergerak di atas rel pada struktur bangunan. Jembatannya melintang dari satu sisi ruangan ke sisi lain, sehingga hampir seluruh lantai dapat dijangkau."
+    layout: mosaic
+    cards:
+      - heading: "Bergerak ke tiga arah"
+        text: "Jembatan berjalan sepanjang ruangan, troli bergerak melintang, dan hoist menaikkan atau menurunkan beban. Gabungan ketiganya membuat beban bisa diletakkan di hampir semua titik."
+        art: overhead-crane
+      - heading: "Lantai tetap bebas"
+        text: "Beban lewat di atas mesin dan jalur kerja, bukan di antaranya."
+      - heading: "Terikat pada bangunan"
+        text: "Kolom dan balok gedung ikut memikul beban crane, sehingga kekuatannya harus dihitung bersama."
+  - id: bagian
+    heading: "Apa saja bagian utamanya?"
+    paragraph: "Setiap bagian memikul atau menggerakkan beban dengan caranya sendiri. Mengenalinya membantu Anda membaca laporan pemeriksaan."
+    layout: zigzag
+    cards:
+      - heading: "Girder"
+        text: "Balok utama yang membentang di antara dua rel. Bagian ini melentur saat beban berada di tengah, dan karena itulah lendutannya diukur saat pengujian."
+        art: overhead-crane
+      - heading: "End carriage"
+        text: "Rangka beroda di kedua ujung girder yang berjalan di atas rel."
+      - heading: "Troli dan hoist"
+        text: "Troli membawa hoist di sepanjang girder. Hoist berisi motor, rem, tromol, dan tali baja."
+      - heading: "Runway beam dan rel"
+        text: "Jalur tempat crane berjalan. Rel yang tidak sejajar membuat roda cepat aus, bunyi berderit, dan crane berjalan miring."
+  - id: jenis
+    heading: "Apa beda single girder dan double girder?"
+    paragraph: "Perbedaannya ada pada jumlah balok utama. Pilihan ini memengaruhi kapasitas, tinggi angkat, dan cara perawatan."
+    layout: zigzag
+    cards:
+      - heading: "Single girder"
+        text: "Satu balok dengan hoist yang menggantung di bawahnya. Lebih ringan dan sederhana, biasa dipakai untuk kapasitas kecil sampai menengah."
+      - heading: "Double girder"
+        text: "Dua balok dengan troli di atasnya. Kait bisa naik lebih tinggi, dan jalur teknisi dapat dipasang di sepanjang jembatan. Permenaker 8/2020 mewajibkan jalur itu pada girder ganda, lebarnya paling sedikit 45 cm di kedua sisi."
+      - heading: "Top running"
+        text: "Roda berjalan di atas rel, cocok untuk beban berat."
+      - heading: "Under running"
+        text: "Crane menggantung pada sayap bawah balok rel. Cocok untuk bangunan yang struktur atapnya sanggup memikul beban dan ruang sampingnya sempit."
+  - id: spesifikasi
+    heading: "Spesifikasi apa yang perlu dibaca?"
+    paragraph: "Dua crane dengan kapasitas sama bisa sangat berbeda umur dan kemampuannya. Periksa empat data ini sebelum membeli, memindahkan, atau menguji."
+    layout: mosaic
+    cards:
+      - heading: "Kapasitas dan kelas kerja"
+        text: "Kapasitas menunjukkan beban terberat, sedangkan kelas kerja menunjukkan seberapa sering beban itu boleh diangkat. Crane produksi yang bekerja terus-menerus memerlukan kelas lebih tinggi."
+        art: laporan-sertifikasi
+      - heading: "Bentang"
+        text: "Jarak antara kedua rel."
+      - heading: "Tinggi angkat"
+        text: "Jarak kait dari posisi terendah ke tertinggi."
+      - heading: "Kecepatan dan kendali"
+        text: "Kendali dua kecepatan atau inverter membuat gerakan lebih halus dan ayunan beban lebih kecil."
+  - id: pemakaian
+    heading: "Di mana overhead crane digunakan?"
+    paragraph: "Alat ini dipilih saat beban berat berpindah berulang kali di area yang sama. Beberapa contoh pemakaiannya:"
+    layout: zigzag
+    cards:
+      - heading: "Fabrikasi baja"
+        text: "Memindahkan pelat, balok, dan rangka di antara meja potong dan area las."
+      - heading: "Perawatan mesin"
+        text: "Mengangkat motor, pompa, atau cetakan saat perbaikan."
+      - heading: "Gudang material"
+        text: "Menyusun gulungan baja dan material panjang yang sulit diangkat forklift."
+        action: { label: "Pelajari forklift", href: "/aplikasi/forklift/" }
+  - id: operasi
+    heading: "Bagaimana mengoperasikannya dengan aman?"
+    paragraph: "Sebagian besar kejadian berbahaya berawal dari beban yang ditarik miring, diayun, atau dibawa melintasi orang. Biasakan urutan berikut."
+    layout: zigzag
+    cards:
+      - heading: "Periksa sebelum giliran kerja"
+        text: "Coba semua gerakan tanpa beban. Pastikan rem menahan, limit switch menghentikan kait di batas atas, dan tombol darurat berfungsi."
+        art: overhead-crane
+      - heading: "Angkat tegak lurus"
+        text: "Tempatkan kait tepat di atas beban. Menarik miring merusak tali dan tromol."
+      - heading: "Jaga ruang bebas"
+        text: "Permenaker 8/2020 meminta ruang bebas paling sedikit 90 cm di kiri dan kanan lintasan bermuatan."
+      - heading: "Ikuti satu pemberi isyarat"
+        text: "Operator bekerja berdasarkan aba-aba juru ikat, terutama saat pandangannya terhalang. Juru ikat juga harus selalu terlihat oleh operator."
+        action: { label: "Baca tugas rigger", href: "/artikel/tugas-rigger-saat-uji-beban/" }
+  - id: kerusakan
+    heading: "Kerusakan apa yang sering muncul?"
+    paragraph: "Tanda kerusakan biasanya terlihat atau terdengar jauh sebelum alat berhenti. Catat gejalanya dan jadwalkan pemeriksaan."
+    layout: mosaic
+    cards:
+      - heading: "Tali baja berkurang diameternya"
+        text: "Tali tidak boleh dipakai bila diameternya berkurang lebih dari 5%. Pada tali 20 mm, batasnya sekitar 19 mm."
+        art: hoist-crane
+      - heading: "Roda dan rel aus"
+        text: "Penyebab umumnya rel tidak sejajar atau crane berjalan miring."
+      - heading: "Rem melemah"
+        text: "Beban masih turun sedikit setelah tombol dilepas."
+      - heading: "Kait terbuka"
+        text: "Ganti kait bila bukaan mulutnya berubah lebih dari 5% dari ukuran awal."
+      - heading: "Kontaktor panas"
+        text: "Gerakan tersendat atau terlambat berhenti."
+  - id: perawatan
+    heading: "Bagaimana jadwal perawatannya?"
+    paragraph: "Perawatan mengikuti buku manual dan seberapa sering crane dipakai. Pembagian ini bisa menjadi titik awal."
+    layout: zigzag
+    cards:
+      - heading: "Setiap hari"
+        text: "Operator memeriksa rem, limit switch, kait, dan tali."
+      - heading: "Setiap minggu"
+        text: "Periksa tali baja menyeluruh. Permenaker 8/2020 memang meminta pemeriksaan tali sekali seminggu."
+      - heading: "Berkala oleh teknisi"
+        text: "Periksa baut, sambungan las, gearbox, panel listrik, dan kelurusan rel."
+  - id: uji-beban
+    heading: "Bagaimana overhead crane diuji beban?"
+    paragraph: "Crane yang memakai girder diuji lebih berat daripada pesawat angkat pada umumnya. Pengujian dilakukan setelah pemeriksaan visual dan uji fungsi lulus."
+    layout: zigzag
+    cards:
+      - heading: "Uji dinamis sampai 100%"
+        text: "Beban dinaikkan bertahap, lalu semua gerakan dijalankan: angkat, turun, troli, dan jembatan. Penguji memperhatikan rem, suara, dan getaran."
+        art: uji-beban
+      - heading: "Uji statis minimal 125%"
+        text: "Beban ditahan di tengah bentang untuk mengukur lendutan dan memeriksa struktur."
+      - heading: "Batas lendutan"
+        text: "Girder tunggal 1/888 dan girder ganda 1/600 dari bentang."
+      - heading: "Contoh hitungan 3 sampai 50 ton"
+        text: "Susunan counterweight dan water bag untuk tiap kapasitas kami bahas dalam artikel tersendiri."
+        action: { label: "Lihat contoh hitungan", href: "/artikel/cara-menghitung-beban-uji-overhead-crane/" }
+  - id: permintaan
+    heading: "Apa yang perlu disiapkan untuk pengujian?"
+    paragraph: "Data yang lengkap membuat kebutuhan beban dan jadwal bisa ditinjau lebih cepat. Siapkan sebelum meminta penawaran."
+    layout: zigzag
+    cards:
+      - heading: "Data alat"
+        text: "Kapasitas, bentang, jumlah girder, tinggi kait, dan surat keterangan terakhir. Foto pelat nama sangat membantu."
+        action: { label: "Lihat layanan uji beban", href: "/services/uji-beban/" }
+      - heading: "Kondisi ruangan"
+        text: "Lebar pintu, kekuatan lantai, dan ruang di bawah kait."
+      - heading: "Waktu henti"
+        text: "Kapan area bisa dikosongkan dari pekerja dan produksi."
+      - heading: "Media beban"
+        text: "Counterweight cocok untuk ruang rendah, sedangkan water bag memerlukan ruang tinggi dan sumber air."
+        action: { label: "Bandingkan media beban", href: "/artikel/counterweight-atau-water-bag/" }

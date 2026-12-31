@@ -1,0 +1,159 @@
+schemaVersion: 1
+id: 4004
+slug: forklift
+draft: false
+publishedAt: "2026-12-31T08:32:29Z"
+updatedAt: "2026-12-31T08:32:29Z"
+title: "Uji Beban pada Forklift"
+lead: "Uji beban pada forklift adalah pengujian garpu, tiang, rantai, dan remnya dengan beban nyata pada load center yang benar. Kenali dulu cara kerja, kapasitas, dan perawatannya."
+facts:
+  - label: "Kelompok alat"
+    value: "Pesawat angkut, alat berat"
+  - label: "Uji statis minimal"
+    value: "110% beban kerja aman"
+seo:
+  title: "Uji Beban pada Forklift: 110% Beban Kerja"
+  description: "Uji beban pada forklift adalah pengujian garpu, tiang, rantai, dan rem dengan beban nyata, statis minimal 110%. Pelajari kapasitas, jenis, dan perawatannya."
+image:
+  src: /images/photos/aplikasi-forklift.webp
+  alt: Uji beban pada forklift adalah pengujian daya angkat garpu dan tiangnya
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: pengertian
+    heading: "Bagaimana forklift bekerja?"
+    paragraph: "Forklift bekerja seperti jungkat-jungkit dengan roda depan sebagai titik tumpu. Berat bodi di belakang mengimbangi barang di depan."
+    layout: mosaic
+    cards:
+      - heading: "Bobot imbang di belakang"
+        text: "Kendaraan sengaja dibuat berat di bagian belakang. Karena itu forklift kecil pun bisa merusak lantai yang tidak dirancang untuknya."
+        art: forklift
+      - heading: "Roda belakang yang membelok"
+        text: "Bagian belakang mengayun lebar saat berbelok."
+      - heading: "Segitiga stabilitas"
+        text: "Titik berat gabungan harus tetap di antara dua roda depan dan tengah poros belakang."
+  - id: bagian
+    heading: "Apa saja bagian yang menahan beban?"
+    paragraph: "Gaya dari barang mengalir lewat garpu, rantai, dan tiang sebelum sampai ke roda. Setiap bagian memiliki batasnya sendiri."
+    layout: zigzag
+    cards:
+      - heading: "Tiang atau mast"
+        text: "Menahan barang dan rantai penggerak garpu. Bagian ini wajib memiliki pembatas di titik angkat tertinggi."
+        art: forklift
+      - heading: "Garpu"
+        text: "Bagian yang menyentuh dan memikul barang."
+      - heading: "Backrest"
+        text: "Sandaran agar barang tidak jatuh ke arah operator."
+      - heading: "Overhead guard dan sabuk"
+        text: "Pelindung operator dari barang jatuh dan saat unit terguling. Sabuk menjaga operator tetap di dalam kabin."
+  - id: jenis
+    heading: "Jenis apa saja yang umum dipakai?"
+    paragraph: "Pilih menurut lorong, lantai, dan udara di tempat kerja, bukan hanya kapasitasnya."
+    layout: zigzag
+    cards:
+      - heading: "Counterbalance diesel"
+        text: "Bertenaga untuk area terbuka. Dilarang di ruang tertutup dan area bahan mudah meledak."
+      - heading: "Counterbalance listrik"
+        text: "Tanpa gas buang dan lebih senyap untuk dalam gudang."
+      - heading: "Reach truck"
+        text: "Garpu bisa menjulur, cocok untuk lorong sempit dan rak tinggi."
+      - heading: "Hand pallet dan stacker"
+        text: "Untuk jarak pendek dan beban ringan. Keduanya tetap termasuk peralatan yang perlu diperiksa dan dirawat."
+  - id: kapasitas
+    heading: "Bagaimana membaca pelat kapasitas?"
+    paragraph: "Forklift 3 ton belum tentu boleh mengangkat 3 ton. Pelat kapasitas menunjukkan syaratnya."
+    layout: mosaic
+    cards:
+      - heading: "Load center"
+        text: "Kapasitas dihitung pada jarak tertentu dari pangkal garpu ke titik berat barang, umumnya 500 mm. Barang panjang menggeser titik berat dan menurunkan kemampuan."
+        art: forklift
+      - heading: "Tinggi angkat"
+        text: "Kapasitas dapat turun pada posisi tinggi."
+      - heading: "Attachment"
+        text: "Clamp atau side shifter menambah berat dan menggeser titik beban."
+      - heading: "Pelat harus sesuai"
+        text: "Bila attachment diganti, mintalah pelat kapasitas baru dari pabrikan atau pihak yang berwenang."
+  - id: garpu
+    heading: "Kapan garpu harus diganti?"
+    paragraph: "Garpu terlihat kokoh, padahal terus menipis karena bergesek dengan lantai. Permenaker 8/2020 memberi batas yang bisa diukur."
+    layout: mosaic
+    cards:
+      - heading: "Menipis lebih dari 10%"
+        text: "Garpu setebal 40 mm tidak boleh dipakai bila tebalnya kurang dari 36 mm. Ukur di bagian tumit karena di sanalah gaya terbesar."
+        art: forklift
+      - heading: "Melentur berlebihan"
+        text: "Batasnya 1/33 panjang garpu, sekitar 36 mm untuk garpu 1,2 meter."
+      - heading: "Tinggi tidak sama"
+        text: "Selisih kedua ujung paling besar 3% dari panjang garpu."
+      - heading: "Jangan dilas"
+        text: "Garpu yang bengkok atau patah dilarang diluruskan atau dilas."
+      - heading: "Jangan disambung"
+        text: "Alat tambahan untuk memperpanjang garpu juga dilarang."
+  - id: aturan-jalan
+    heading: "Bagaimana aturan saat berjalan?"
+    paragraph: "Sebagian besar risiko forklift muncul saat berpindah, bukan saat mengangkat. Angka berikut berasal dari Permenaker 8/2020."
+    layout: zigzag
+    cards:
+      - heading: "Garpu rendah"
+        text: "Bagian bawah garpu atau muatan paling tinggi 15 cm dari lantai."
+      - heading: "Jarak 10 meter"
+        text: "Jarak paling dekat dengan bagian belakang kendaraan di depan."
+      - heading: "Ruang samping"
+        text: "Paling sedikit 60 cm untuk satu arah dan 90 cm untuk dua arah."
+  - id: lantai
+    heading: "Seperti apa jalur yang aman?"
+    paragraph: "Forklift tidak memiliki suspensi seperti mobil. Lubang kecil bisa mengguncang barang di atas garpu."
+    layout: zigzag
+    cards:
+      - heading: "Lantai kuat dan rata"
+        text: "Periksa sambungan beton, penutup saluran, dan ambang pintu. Hitung berat forklift ditambah muatannya."
+      - heading: "Jalur bertanda"
+        text: "Pisahkan jalur orang dan jalur forklift."
+      - heading: "Tanpa tikungan tajam"
+        text: "Beri cermin dan ruang di persimpangan."
+      - heading: "Tanpa tanjakan terjal"
+        text: "Di tanjakan, barang selalu berada di sisi atas. Saat bongkar muat, rem dipasang dan roda diberi penahan."
+  - id: perawatan
+    heading: "Apa yang diperiksa setiap hari?"
+    paragraph: "Lima menit sebelum giliran kerja cukup untuk menemukan sebagian besar masalah. Catat hasilnya agar perubahan terlihat."
+    layout: zigzag
+    cards:
+      - heading: "Rantai angkat"
+        text: "Periksa pelumasan, kedua sisi yang sama tegang, dan mata rantai yang memanjang. Ukur dengan alat, bukan dengan perkiraan."
+      - heading: "Hidraulik"
+        text: "Cari tetesan di silinder angkat dan tilt."
+      - heading: "Rem, klakson, dan lampu"
+        text: "Coba sebelum masuk area kerja."
+      - heading: "Ban dan baterai"
+        text: "Ban aus mengurangi kestabilan. Pada unit listrik, periksa juga kabel, cairan baterai, dan ventilasi area pengisian."
+  - id: uji-beban
+    heading: "Bagaimana forklift diuji beban?"
+    paragraph: "Forklift termasuk pesawat angkut yang wajib diperiksa dan diuji. Beban diletakkan di atas garpu pada load center yang benar."
+    layout: zigzag
+    cards:
+      - heading: "Contoh forklift 3 ton"
+        text: "Uji dinamis sampai 3 ton dan uji statis minimal 3,3 ton. Susunannya satu blok 3 ton dan tiga blok 100 kg."
+        art: counterweight
+        action: { label: "Lihat counterweight", href: "/services/counterweight/" }
+      - heading: "Uji angkat dan tilt"
+        text: "Naikkan sebagian, tahan, dan amati apakah garpu turun sendiri."
+      - heading: "Uji jalan dan rem"
+        text: "Dilakukan dengan beban sampai 100% di jalur yang aman."
+      - heading: "Ikat bebannya"
+        text: "Pemberat di atas garpu tidak digantung, jadi harus diikat dan disusun agar tidak bergeser saat pengereman. Letak titik beratnya juga perlu ditandai."
+  - id: operator
+    heading: "Siapa yang boleh mengemudikan?"
+    paragraph: "Bisa menyetir mobil tidak berarti boleh mengoperasikan forklift. Operatornya wajib memiliki Lisensi K3."
+    layout: zigzag
+    cards:
+      - heading: "Kelas II"
+        text: "Untuk kapasitas sampai 15 ton. Syaratnya antara lain berusia paling rendah 19 tahun, berpengalaman satu tahun, dan memiliki sertifikat kompetensi."
+      - heading: "Kelas I"
+        text: "Untuk kapasitas lebih dari 15 ton."
+      - heading: "Dokumen alat"
+        text: "Simpan surat keterangan K3 dan catatan perawatan."
+        action: { label: "Lihat layanan laporan", href: "/services/laporan-sertifikasi/" }
+      - heading: "Siap menjadwalkan pengujian"
+        text: "Kirimkan jumlah unit, kapasitas, load center, dan lokasi. Beberapa unit bisa dijadwalkan berurutan supaya beban uji cukup dikirim sekali."
+        action: { label: "Lihat layanan uji beban", href: "/services/uji-beban/" }

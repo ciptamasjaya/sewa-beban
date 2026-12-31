@@ -3,9 +3,10 @@ import { basename, extname, join, resolve } from 'node:path';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { findDateErrors, getContentDates } from '../src/lib/content-dates.mjs';
 import { loadYaml } from '../src/lib/load-yaml.mjs';
-import { getArticlePath } from '../src/lib/article-path.mjs';
-import { articleSchema, isSafeHref, navigationSchema, pageSchema, serviceSchema, siteSchema, themeSchema } from '../src/lib/schemas.mjs';
+import { getApplicationPath, getArticlePath } from '../src/lib/article-path.mjs';
+import { applicationSchema, articleSchema, isSafeHref, navigationSchema, pageSchema, serviceSchema, siteSchema, themeSchema } from '../src/lib/schemas.mjs';
 import { serviceVariantsContentSchema } from '../src/lib/service-variant-schema.mjs';
 import { indexesDataSchema, pricingDataSchema, servicesDataSchema, variantsDataSchema, vendorsDataSchema } from '../src/lib/data-schema.mjs';
 
@@ -69,6 +70,7 @@ export async function validateContent(root = projectRoot) {
   const pages = yamlFiles(join(contentRoot, 'pages')).map((file) => parseEntry(file, pageSchema));
   const serviceContents = yamlFiles(join(contentRoot, 'services')).map((file) => parseEntry(file, serviceSchema));
   const articles = yamlFiles(join(contentRoot, 'articles')).map((file) => parseEntry(file, articleSchema));
+  const applications = yamlFiles(join(contentRoot, 'applications')).map((file) => parseEntry(file, applicationSchema));
   const variantContentEntry = parseEntry(join(contentRoot, 'service-variants', 'variants.yml'), serviceVariantsContentSchema);
   const servicesData = servicesDataSchema.parse(readJson(join(root, 'src/data/services.json')));
   const variantsData = variantsDataSchema.parse(readJson(join(root, 'src/data/variants.json')));
@@ -124,21 +126,25 @@ export async function validateContent(root = projectRoot) {
   }
 
   if (!pages.some(({ data }) => data.slug === 'home' && data.path === '/' && !data.draft)) throw new Error('Beranda terbit wajib ada.');
-  const records = [...pages, ...serviceContents, ...articles];
+  const records = [...pages, ...serviceContents, ...articles, ...applications];
   const allIds = new Set();
   const allSlugs = new Set();
   for (const { data, file } of records) {
     if (allIds.has(data.id)) throw new Error(`${file}: ID duplikat: ${data.id}`);
-    if (allSlugs.has(data.slug)) throw new Error(`${file}: slug duplikat: ${data.slug}`);
+    // An equipment page may share its slug with a service: they live under different paths.
+    const slugKey = applications.some((record) => record.file === file) ? `aplikasi/${data.slug}` : data.slug;
+    if (allSlugs.has(slugKey)) throw new Error(`${file}: slug duplikat: ${data.slug}`);
     allIds.add(data.id);
-    allSlugs.add(data.slug);
+    allSlugs.add(slugKey);
   }
+  const dateErrors = findDateErrors(getContentDates(root));
+  if (dateErrors.length) throw new Error(dateErrors.join('\n'));
   const paths = new Map();
   const anchorIds = new Map();
   for (const record of records) {
     const { data, file } = record;
     if (basename(file, extname(file)) !== data.slug) throw new Error(`${file}: nama file harus cocok dengan slug.`);
-    const expected = pages.includes(record) ? (data.slug === 'home' ? '/' : `/${data.slug}/`) : articles.includes(record) ? getArticlePath(data.slug) : servicesBySlug.get(data.slug)?.path;
+    const expected = pages.includes(record) ? (data.slug === 'home' ? '/' : `/${data.slug}/`) : articles.includes(record) ? getArticlePath(data.slug) : applications.includes(record) ? getApplicationPath(data.slug) : servicesBySlug.get(data.slug)?.path;
     if (data.path && data.path !== expected) throw new Error(`${file}: path harus ${expected}`);
     if (pages.includes(record)) paths.set(data.path, record);
     anchorIds.set(expected, new Set((data.blocks ?? data.sections).map((block) => block.id)));
@@ -150,14 +156,14 @@ export async function validateContent(root = projectRoot) {
     for (const id of block.serviceIds) if (!services.some((service) => service.id === id && !service.draft)) throw new Error(`${record.file}: block ${block.id} tidak merujuk layanan terbit ${id}`);
   }
   for (const record of pages) if (!record.data.draft) await validateNested(record.data, record, publishedPaths, publicRoot, anchorIds);
-  const linkablePaths = new Map([...publishedPaths, ...services.filter((service) => !service.draft).map((service) => [service.path, service]), ...articles.filter(({ data }) => !data.draft).map((record) => [getArticlePath(record.data.slug), record])]);
-  for (const record of articles) if (!record.data.draft) await validateNested(record.data, record, linkablePaths, publicRoot, anchorIds);
+  const linkablePaths = new Map([...publishedPaths, ...services.filter((service) => !service.draft).map((service) => [service.path, service]), ...articles.filter(({ data }) => !data.draft).map((record) => [getArticlePath(record.data.slug), record]), ...applications.filter(({ data }) => !data.draft).map((record) => [getApplicationPath(record.data.slug), record])]);
+  for (const record of [...articles, ...applications]) if (!record.data.draft) await validateNested(record.data, record, linkablePaths, publicRoot, anchorIds);
   for (const variant of variants) await validateNested(variant, { file: join(root, 'src/data/variants.json') }, publishedPaths, publicRoot, anchorIds);
   for (const surface of ['background', 'tertiary']) if (contrastRatio(theme.colors.primary, theme.colors[surface]) < 4.5) throw new Error(`Kontras primary pada ${surface} kurang dari 4.5:1.`);
-  return { site, pages: pages.length, articles: articles.length, services: services.length, variants: variants.length, vendors: vendorsData.vendors.length, pricing: pricingData.pricing.length };
+  return { site, pages: pages.length, articles: articles.length, applications: applications.length, services: services.length, variants: variants.length, vendors: vendorsData.vendors.length, pricing: pricingData.pricing.length };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const result = await validateContent();
-  console.log(`Konten valid: ${result.pages} halaman, ${result.articles} artikel, ${result.services} layanan, ${result.variants} varian layanan, ${result.vendors} vendor, ${result.pricing} harga.`);
+  console.log(`Konten valid: ${result.pages} halaman, ${result.articles} artikel, ${result.applications} halaman alat, ${result.services} layanan, ${result.variants} varian layanan, ${result.vendors} vendor, ${result.pricing} harga.`);
 }

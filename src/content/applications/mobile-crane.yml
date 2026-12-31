@@ -1,0 +1,160 @@
+schemaVersion: 1
+id: 4002
+slug: mobile-crane
+draft: false
+publishedAt: "2026-12-31T08:32:26Z"
+updatedAt: "2026-12-31T08:32:26Z"
+title: "Uji Beban pada Mobile Crane"
+lead: "Uji beban pada mobile crane adalah pengujian daya angkat pada radius dan panjang boom tertentu sesuai load chart. Kenali dulu jenis, pijakan, bahaya, dan perawatan alatnya."
+facts:
+  - label: "Kelompok alat"
+    value: "Keran angkat berpindah"
+  - label: "Uji statis minimal"
+    value: "110% bila memiliki load chart"
+seo:
+  title: "Uji Beban pada Mobile Crane: Load Chart dan 110%"
+  description: "Uji beban pada mobile crane adalah pengujian daya angkat sesuai load chart, statis minimal 110%. Pelajari jenis, outrigger, bahaya, dan perawatannya."
+image:
+  src: /images/photos/aplikasi-mobile-crane.webp
+  alt: Uji beban pada mobile crane adalah pengujian daya angkat sesuai load chart
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: pengertian
+    heading: "Apa itu mobile crane?"
+    paragraph: "Mobile crane adalah keran dengan boom yang dipasang pada kendaraan beroda. Alat ini dipilih ketika pekerjaan angkat hanya berlangsung sebentar atau berpindah-pindah."
+    layout: mosaic
+    cards:
+      - heading: "Boom teleskopik"
+        text: "Lengan memanjang dengan mendorong bagian dalamnya memakai silinder hidraulik. Panjang dan sudutnya bisa diubah di tempat tanpa merakit ulang."
+        art: mobile-crane
+      - heading: "Bertumpu pada outrigger"
+        text: "Saat mengangkat, berat dipindahkan dari ban ke empat kaki penyangga."
+      - heading: "Cepat siap kerja"
+        text: "Persiapan utamanya adalah tempat berdiri, bukan fondasi."
+  - id: jenis
+    heading: "Apa saja jenisnya?"
+    paragraph: "Perbedaan utama ada pada kendaraannya. Pilih menurut jarak tempuh, kondisi tanah, dan ruang gerak di lokasi."
+    layout: zigzag
+    cards:
+      - heading: "Truck crane"
+        text: "Crane di atas sasis truk. Nyaman untuk jalan raya dan perpindahan antarkota, tetapi memerlukan permukaan yang rata."
+      - heading: "All terrain crane"
+        text: "Bisa melaju di jalan raya dan masih mampu masuk ke lokasi proyek."
+      - heading: "Rough terrain crane"
+        text: "Ban besar dan ukuran ringkas untuk tanah kasar. Biasanya dikirim dengan trailer."
+      - heading: "Crawler crane"
+        text: "Memakai rantai baja, bukan ban. Alat ini lebih stabil untuk pekerjaan lama di satu area, dan kami bahas di halaman tersendiri."
+        action: { label: "Pelajari crawler crane", href: "/aplikasi/crawler-crane/" }
+  - id: load-chart
+    heading: "Bagaimana membaca load chart?"
+    paragraph: "Angka kapasitas pada nama crane hanya berlaku di radius terdekat. Kemampuan sebenarnya selalu dibaca dari tabel beban."
+    layout: mosaic
+    cards:
+      - heading: "Mulai dari radius"
+        text: "Ukur jarak mendatar dari pusat putar crane ke titik beban. Semakin jauh radiusnya, semakin kecil beban yang boleh diangkat."
+        art: mobile-crane
+      - heading: "Cocokkan panjang boom"
+        text: "Gunakan kolom yang sesuai dengan panjang boom yang benar-benar dipakai."
+      - heading: "Cocokkan konfigurasi"
+        text: "Bobot imbang dan bukaan outrigger harus sama dengan syarat tabel."
+      - heading: "Kurangi alat bantu"
+        text: "Berat hook block, sling, dan spreader mengurangi kapasitas bersih."
+      - heading: "Jangan menebak di antara angka"
+        text: "Pakai nilai yang lebih kecil bila posisi berada di antara dua baris."
+  - id: pijakan
+    heading: "Mengapa pijakan outrigger begitu penting?"
+    paragraph: "Seluruh berat crane dan beban turun ke tanah lewat empat titik. Tanah yang amblas di satu titik saja bisa membuat crane miring."
+    layout: zigzag
+    cards:
+      - heading: "Hitung tekanan ke tanah"
+        text: "Bila satu kaki menerima 30 ton dan bertumpu pada alas 1,5 × 1,5 meter, tekanannya sekitar 13,3 ton per meter persegi. Bandingkan dengan daya dukung tanah."
+        art: counterweight
+      - heading: "Jauhi galian"
+        text: "Tepi galian, saluran, dan urukan baru bisa runtuh."
+      - heading: "Buka penuh"
+        text: "Bukaan sebagian hanya boleh bila ada tabelnya."
+      - heading: "Pastikan rata"
+        text: "Periksa waterpass setelah semua kaki menapak, lalu periksa lagi setelah pengangkatan pertama karena alas bisa turun."
+  - id: bagian
+    heading: "Bagian apa yang menjaga keselamatan?"
+    paragraph: "Crane modern membantu operator mengenali batasnya. Alat ini mendukung keputusan operator, bukan menggantikannya."
+    layout: zigzag
+    cards:
+      - heading: "Load moment indicator"
+        text: "Membandingkan beban dan radius dengan tabel, lalu memberi peringatan."
+      - heading: "Anti two-block"
+        text: "Mencegah hook block membentur ujung boom."
+      - heading: "Indikator sudut boom"
+        text: "Wajib mudah terlihat dan terbaca oleh operator menurut Permenaker 8/2020."
+  - id: bahaya
+    heading: "Apa bahaya terbesarnya?"
+    paragraph: "Kecelakaan mobile crane sering terjadi karena kondisi di sekitarnya, bukan karena mesinnya rusak. Waspadai empat hal ini."
+    layout: mosaic
+    cards:
+      - heading: "Terguling"
+        text: "Terjadi saat radius bertambah tanpa disadari, tanah turun, atau beban berayun. Turunkan beban begitu crane terasa miring."
+        art: mobile-crane
+      - heading: "Kabel listrik"
+        text: "Tentukan jarak aman dan pengawas sebelum boom dinaikkan."
+      - heading: "Angin"
+        text: "Hentikan operasi bila angin melebihi 38 km/jam, atau lebih rendah bila pabrikan mensyaratkan."
+      - heading: "Ekor berputar"
+        text: "Beri barikade di belakang bobot imbang agar tidak ada orang yang terjepit."
+  - id: operator
+    heading: "Siapa yang boleh mengoperasikan?"
+    paragraph: "Kewenangan operator dibedakan menurut kapasitas crane. Cocokkan kelas lisensinya sebelum alat dipesan."
+    layout: zigzag
+    cards:
+      - heading: "Kelas III"
+        text: "Sampai 25 ton."
+      - heading: "Kelas II"
+        text: "Lebih dari 25 sampai 100 ton."
+      - heading: "Kelas I"
+        text: "Lebih dari 100 ton, sekaligus mengawasi kelas di bawahnya."
+  - id: perawatan
+    heading: "Bagian mana yang cepat aus?"
+    paragraph: "Mobile crane menanggung dua beban sekaligus: perjalanan di jalan raya dan pekerjaan angkat. Keduanya meninggalkan jejak yang berbeda."
+    layout: zigzag
+    cards:
+      - heading: "Tali baja"
+        text: "Pada keran berpindah, tali tidak boleh dipakai bila ada 3 kawat putus dalam satu strand atau 6 kawat yang tersebar."
+        art: hoist-crane
+      - heading: "Sistem hidraulik"
+        text: "Cari rembesan di silinder boom dan outrigger."
+      - heading: "Bantalan geser boom"
+        text: "Boom yang bergetar saat memanjang perlu diperiksa."
+      - heading: "Slewing ring"
+        text: "Baut longgar dan celah berlebih di meja putar termasuk temuan serius, karena seluruh bagian atas crane bertumpu di sana."
+  - id: uji-beban
+    heading: "Bagaimana mobile crane diuji beban?"
+    paragraph: "Nilai uji mengikuti kapasitas pada konfigurasi yang diuji, bukan angka terbesar di nama crane. Penguji menetapkan radius dan panjang boomnya."
+    layout: zigzag
+    cards:
+      - heading: "Contoh hitungan"
+        text: "Bila tabel menunjukkan 12 ton pada radius yang dipilih, uji statis 110% menjadi 13,2 ton. Susunannya bisa 10 ton, 3 ton, dan dua blok 100 kg."
+        art: counterweight
+        action: { label: "Lihat counterweight", href: "/services/counterweight/" }
+      - heading: "Uji dinamis"
+        text: "Beban sampai 100% untuk gerakan angkat, putar, dan ubah sudut."
+      - heading: "Pantau dengan load cell"
+        text: "Hasilnya juga bisa dibandingkan dengan pembacaan indikator crane."
+        action: { label: "Lihat load cell", href: "/services/load-cell/" }
+      - heading: "Tanpa load chart"
+        text: "Crane yang tabel bebannya tidak tersedia diuji paling sedikit 125% dari beban kerja aman. Mintalah salinan tabel ke pabrikan lebih dulu."
+  - id: sewa
+    heading: "Apa yang diperiksa sebelum menyewa?"
+    paragraph: "Crane sewaan tetap menjadi tanggung jawab bersama di lokasi Anda. Minta dokumennya sebelum alat dikirim."
+    layout: zigzag
+    cards:
+      - heading: "Surat keterangan K3"
+        text: "Pastikan masih berlaku dan nomor serinya cocok dengan unit yang datang. Crane sewaan yang belum pernah diuji wajib menjalani pemeriksaan pertama."
+        action: { label: "Lihat layanan laporan", href: "/services/laporan-sertifikasi/" }
+      - heading: "Lisensi operator"
+        text: "Sesuai kelas kapasitasnya."
+      - heading: "Rencana angkat"
+        text: "Berisi berat, radius, posisi, dan pijakan."
+      - heading: "Kebutuhan armada"
+        text: "Untuk mobilisasi beban uji dengan crane, lihat kelas kapasitas dan rutenya di halaman layanan."
+        action: { label: "Lihat sewa mobile crane", href: "/services/mobile-crane/" }

@@ -3,6 +3,8 @@ id: 6
 slug: tentang
 path: /tentang/
 draft: false
+publishedAt: "2026-12-30T17:56:31Z"
+updatedAt: "2026-12-31T04:35:00Z"
 placeholder: true
 seo:
   title: "Tentang Kami"

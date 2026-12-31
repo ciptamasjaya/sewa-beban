@@ -12,10 +12,12 @@
     "check:content": "node scripts/check-content.mjs",
     "illustrations": "node scripts/illustrations.mjs",
     "photos": "node scripts/import-photos.mjs",
+    "stamp": "node scripts/stamp-content.mjs",
+    "check:dates": "node scripts/stamp-content.mjs --check",
     "og": "node scripts/og-images.mjs",
     "check:og": "node scripts/og-images.mjs --check",
     "audit:copy": "node scripts/audit-hardcoded.mjs",
-    "check": "npm run check:content && npm run check:og && npm run audit:copy && astro check",
+    "check": "npm run check:dates && npm run check:content && npm run check:og && npm run audit:copy && astro check",
     "build": "npm run check && astro build",
     "preview": "astro preview",
     "test": "node --test tests/*.test.mjs"

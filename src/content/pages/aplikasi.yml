@@ -3,13 +3,15 @@ id: 3
 slug: aplikasi
 path: /aplikasi/
 draft: false
-placeholder: true
+publishedAt: "2026-12-30T17:56:35Z"
+updatedAt: "2026-12-31T08:34:35Z"
+placeholder: false
 seo:
-  title: "Aplikasi"
-  description: "Informasi Aplikasi."
+  title: "Uji Beban per Jenis Alat Angkat"
+  description: "Cara kerja, bagian, perawatan, dan uji beban crane, forklift, serta alat angkat lain, dibahas satu per satu."
 hero:
   title: "Aplikasi"
-  description: "Informasi Aplikasi."
+  description: "Cara kerja, bagian, perawatan, dan uji beban crane, forklift, serta alat angkat lain, dibahas satu per satu."
   image:
     src: /images/photos/halaman-aplikasi.webp
     alt: Ilustrasi water bag tergantung pada crane di dermaga
@@ -17,4 +19,5 @@ hero:
     height: 1086
     placeholder: false
   imageBackdrop: true
+relatedServiceIds: [1001, 1002, 1003, 2001]
 blocks: []

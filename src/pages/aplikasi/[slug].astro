@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import ArticlePage from '../../components/articles/ArticlePage.astro';
+import { getApplicationPath } from '../../lib/article-path.mjs';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('applications', ({ data }) => !data.draft);
+  return entries.map(({ data }) => ({ params: { slug: data.slug }, props: { application: data } }));
+}
+
+const { application } = Astro.props;
+---
+<ArticlePage article={application} path={getApplicationPath(application.slug)} listingSlug="aplikasi" facts={application.facts} />

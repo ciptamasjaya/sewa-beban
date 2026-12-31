@@ -1,6 +1,8 @@
 schemaVersion: 1
 id: 2001
 slug: uji-beban
+publishedAt: "2026-12-31T02:01:11Z"
+updatedAt: "2026-12-31T04:19:50Z"
 title: Uji Beban
 summary: Pengujian beban membantu menilai respons peralatan atau struktur terhadap beban yang ditentukan dalam rencana
   pengujian.

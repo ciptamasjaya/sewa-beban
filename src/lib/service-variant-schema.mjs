@@ -1,5 +1,5 @@
 import { z } from 'astro/zod';
-import { imageSchema } from './schemas.mjs';
+import { imageSchema, utcSecond } from './schemas.mjs';
 
 const filled = z.string().trim().min(1);
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -31,6 +31,8 @@ export const serviceVariantsContentSchema = z.strictObject({
   variants: z.array(z.strictObject({
     sku: z.string().regex(/^SB-(CW|WB|LC|LB|MC)-\d{6}$/),
     slug,
+    publishedAt: utcSecond,
+    updatedAt: utcSecond,
     name: filled,
     description: filled,
     seo: z.strictObject({ title: filled, description: filled }),

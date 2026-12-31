@@ -33,7 +33,7 @@ export const imageSchema = z.strictObject({
 });
 
 /** Decorative schematic used when no real photo exists. */
-const artSchema = z.enum(['counterweight', 'water-bag', 'load-cell', 'los-bak', 'mobile-crane', 'uji-beban', 'rigger', 'laporan-sertifikasi']);
+const artSchema = z.enum(['counterweight', 'water-bag', 'load-cell', 'los-bak', 'mobile-crane', 'uji-beban', 'rigger', 'laporan-sertifikasi', 'overhead-crane', 'tower-crane', 'forklift', 'gantry-crane', 'hoist-crane', 'crawler-crane', 'container-crane']);
 
 const actionSchema = z.strictObject({
   label: filled,
@@ -139,6 +139,7 @@ export const navigationSchema = z.strictObject({
 export const siteSchema = z.strictObject({
   schemaVersion: z.literal(1),
   legalName: filled,
+  timeZone: filled.refine((zone) => { try { new Intl.DateTimeFormat('id', { timeZone: zone }); return true; } catch { return false; } }, 'Zona waktu tidak dikenal.'),
   language: z.literal('id'),
   address: filled,
   contact: z.strictObject({
@@ -158,6 +159,8 @@ export const siteSchema = z.strictObject({
     breadcrumbLabel: filled,
     articlesHeading: filled,
     articlesIntro: filled,
+    applicationsHeading: filled,
+    applicationsIntro: filled,
     footer: z.strictObject({
       navigationLabel: filled,
       servicesLabel: filled,
@@ -177,8 +180,13 @@ export const siteSchema = z.strictObject({
   }),
 });
 
+/** Publication time in UTC, to the second. Written by `npm run stamp`. */
+export const utcSecond = z.iso.datetime({ precision: 0, message: 'Waktu harus UTC sampai detik, misalnya 2026-12-31T05:08:36Z.' });
+
 export const pageSchema = z.strictObject({
   schemaVersion: z.literal(1),
+  publishedAt: utcSecond,
+  updatedAt: utcSecond,
   id: z.number().int().positive(),
   slug,
   path: rootPath,
@@ -205,6 +213,8 @@ export const pageSchema = z.strictObject({
 
 export const serviceSchema = z.strictObject({
   schemaVersion: z.literal(1),
+  publishedAt: utcSecond,
+  updatedAt: utcSecond,
   id: z.number().int().positive(),
   slug,
   title: filled,
@@ -242,12 +252,13 @@ export const themeSchema = z.strictObject({
 });
 
 /** Every section renders as one h2, one paragraph and one bento grid of h3 cards. */
-export const articleSchema = z.strictObject({
+const articleShape = {
   schemaVersion: z.literal(1),
   id: z.number().int().positive(),
   slug,
   draft: z.boolean(),
-  publishedAt: z.iso.date(),
+  publishedAt: utcSecond,
+  updatedAt: utcSecond,
   title: filled.max(80),
   lead: filled,
   seo: seoSchema,
@@ -259,4 +270,8 @@ export const articleSchema = z.strictObject({
     layout: z.enum(['zigzag', 'mosaic']).default('zigzag'),
     cards: z.array(z.strictObject({ heading: filled, text: filled, art: artSchema.optional(), action: actionSchema.optional() })).min(2),
   })).min(8, 'Artikel memerlukan sedikitnya delapan bagian.').refine((sections) => new Set(sections.map((section) => section.id)).size === sections.length, 'ID bagian artikel harus unik.'),
-});
+};
+export const articleSchema = z.strictObject(articleShape);
+
+/** Equipment pages share the article structure and add two key facts for the hero. */
+export const applicationSchema = z.strictObject({ ...articleShape, facts: z.array(z.strictObject({ label: filled, value: filled })).length(2) });

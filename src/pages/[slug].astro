@@ -7,7 +7,7 @@ import ServiceTiles from '../components/services/ServiceTiles.astro';
 import ServiceStorefront from '../components/services/ServiceStorefront.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getStartingPrice } from '../lib/price-text.mjs';
-import { getArticlePath } from '../lib/article-path.mjs';
+import { getApplicationPath, getArticlePath } from '../lib/article-path.mjs';
 import { dataRepository } from '../lib/data-repository.mjs';
 
 export async function getStaticPaths() {
@@ -41,6 +41,11 @@ const articles = page.slug === 'artikel'
     .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt) || b.data.id - a.data.id)
     .map(({ data }) => ({ title: data.title, summary: data.seo.description, path: getArticlePath(data.slug), slug: data.slug, image: data.image }))
   : [];
+const applications = page.slug === 'aplikasi'
+  ? (await getCollection('applications', ({ data }) => !data.draft))
+    .sort((a, b) => a.data.id - b.data.id)
+    .map(({ data }) => ({ title: data.title, summary: data.seo.description, path: getApplicationPath(data.slug), slug: data.slug, image: data.image }))
+  : [];
 const phone = site.contact.phone;
 const hero = page.hero ?? { title: page.seo?.title ?? site.legalName, description: page.seo?.description };
 const facts = [
@@ -54,6 +59,7 @@ const action = { label: navigation.quoteLabel, href: `https://wa.me/${phone.repl
   {page.blocks.length > 0 && <BlockRenderer blocks={page.blocks} site={site} />}
   {page.slug === 'layanan' && <ServiceStorefront variants={variants} services={publishedServices} vendors={vendors} pricing={pricingEntries} site={site} navigation={navigation} />}
   {articles.length > 0 && <ServiceTiles id="articles-heading" heading={site.ui.articlesHeading} description={site.ui.articlesIntro} items={articles} />}
+  {applications.length > 0 && <ServiceTiles id="applications-heading" heading={site.ui.applicationsHeading} description={site.ui.applicationsIntro} items={applications} />}
   {page.placeholder && <ContactBento site={site} navigation={navigation} message={site.ui.placeholderMessage} />}
   {serviceTiles.length > 0
     ? <ServiceTiles id="services-heading" heading={site.ui.footer.servicesLabel} items={serviceTiles} />

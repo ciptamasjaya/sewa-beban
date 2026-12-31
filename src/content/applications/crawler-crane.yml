@@ -1,0 +1,163 @@
+schemaVersion: 1
+id: 4007
+slug: crawler-crane
+draft: false
+publishedAt: "2026-12-31T08:32:30Z"
+updatedAt: "2026-12-31T08:32:30Z"
+title: "Uji Beban pada Crawler Crane"
+lead: "Uji beban pada crawler crane adalah pengujian daya angkat dalam susunan boom dan bobot imbang yang akan dipakai. Kenali dulu track, tanah, perakitan, dan perawatan alatnya."
+facts:
+  - label: "Kelompok alat"
+    value: "Keran angkat berpindah"
+  - label: "Uji statis minimal"
+    value: "110% bila memiliki load chart"
+seo:
+  title: "Uji Beban pada Crawler Crane: Boom, Track, dan 110%"
+  description: "Uji beban pada crawler crane adalah pengujian daya angkat setelah crane dirakit, sesuai load chart. Pelajari lattice boom, track, tanah, dan perawatannya."
+image:
+  src: /images/photos/aplikasi-crawler-crane.webp
+  alt: Uji beban pada crawler crane adalah pengujian daya angkat setelah crane dirakit
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: pengertian
+    heading: "Apa itu crawler crane?"
+    paragraph: "Crawler crane adalah keran di atas dua rantai baja lebar, mirip kaki ekskavator. Alat ini dipilih untuk pekerjaan angkat berat yang berlangsung lama di satu area."
+    layout: mosaic
+    cards:
+      - heading: "Rantai menyebarkan berat"
+        text: "Bidang sentuh yang luas membuat tekanan lebih merata daripada ban. Meski begitu, berat totalnya bisa mencapai ratusan ton, jadi tanah tetap harus dihitung."
+        art: crawler-crane
+      - heading: "Tanpa outrigger"
+        text: "Lebar track menjadi tumpuan kestabilannya."
+      - heading: "Berjalan pelan"
+        text: "Berpindah di dalam proyek bisa sendiri, tetapi antarlokasi harus diangkut."
+  - id: bagian
+    heading: "Apa saja susunan utamanya?"
+    paragraph: "Crawler crane dirakit dari modul besar. Setiap modul memiliki pasangan dan posisi yang tidak boleh tertukar."
+    layout: zigzag
+    cards:
+      - heading: "Carbody dan track"
+        text: "Rangka bawah yang menopang seluruh crane. Pada banyak tipe, jarak antar-track bisa dilebarkan sebelum bekerja."
+        art: crawler-crane
+      - heading: "Superstructure"
+        text: "Rumah mesin, kabin, dan winch yang berputar."
+      - heading: "Lattice boom"
+        text: "Lengan rangka baja yang disambung per segmen."
+      - heading: "Pendant dan mast"
+        text: "Tali atau batang penarik yang menahan boom dari belakang. Panjangnya harus sesuai dengan susunan boom."
+  - id: boom
+    heading: "Mengapa memakai lattice boom?"
+    paragraph: "Rangka baja jauh lebih ringan daripada boom teleskopik dengan panjang yang sama. Berat yang dihemat bisa dipakai untuk mengangkat beban."
+    layout: zigzag
+    cards:
+      - heading: "Unggul di radius jauh"
+        text: "Lengan yang ringan menyisakan lebih banyak kapasitas."
+      - heading: "Panjangnya tetap"
+        text: "Mengubah panjang berarti menurunkan dan merakit ulang boom."
+      - heading: "Peka terhadap benturan"
+        text: "Satu batang rangka yang penyok dapat melemahkan seluruh segmen."
+  - id: dibanding-mobile
+    heading: "Kapan lebih tepat daripada mobile crane?"
+    paragraph: "Pertanyaannya bukan mana yang lebih kuat, melainkan berapa lama dan seberapa sering alat dipakai."
+    layout: mosaic
+    cards:
+      - heading: "Pekerjaan berbulan-bulan"
+        text: "Biaya mengangkut dan merakit terbayar bila crane dipakai lama. Untuk satu atau dua pengangkatan, crane beroda biasanya lebih hemat."
+        art: crawler-crane
+      - heading: "Tanah lunak"
+        text: "Track dan alas baja membagi tekanan lebih baik."
+      - heading: "Perlu berpindah sambil membawa"
+        text: "Sebagian tipe mengizinkannya dengan syarat ketat."
+      - heading: "Butuh sekali angkat saja"
+        text: "Pertimbangkan crane beroda yang bisa datang dan bekerja di hari yang sama."
+        action: { label: "Pelajari mobile crane", href: "/aplikasi/mobile-crane/" }
+  - id: tanah
+    heading: "Bagaimana menyiapkan tanah?"
+    paragraph: "Crane setinggi ini sangat peka terhadap kemiringan. Turun beberapa sentimeter di satu sisi terasa sebagai pergeseran besar di ujung boom."
+    layout: zigzag
+    cards:
+      - heading: "Uji daya dukung"
+        text: "Bandingkan hasil penyelidikan tanah dengan tekanan di bawah track. Tekanan terbesar muncul di ujung track saat boom mengarah ke sana."
+        art: counterweight
+      - heading: "Padatkan dan ratakan"
+        text: "Batas kemiringan mengikuti buku manual."
+      - heading: "Pasang alas"
+        text: "Pelat baja atau mat kayu menyebarkan tekanan."
+      - heading: "Perhatikan air"
+        text: "Hujan dan genangan mengubah kekuatan tanah. Periksa ulang jalur sebelum bekerja lagi setelah hujan deras."
+  - id: perakitan
+    heading: "Bagaimana proses perakitannya?"
+    paragraph: "Perakitan adalah pekerjaan angkat tersendiri dan memerlukan rencana. Banyak bagian baru stabil setelah tersambung semuanya."
+    layout: mosaic
+    cards:
+      - heading: "Crane pembantu"
+        text: "Segmen boom dan bobot imbang diangkat crane lain. Siapkan tempat berdirinya di luar jalur perakitan."
+        art: mobile-crane
+      - heading: "Urutan pabrikan"
+        text: "Ikuti langkah manual, terutama saat memasang bobot imbang."
+      - heading: "Pin dan pengunci"
+        text: "Hitung dan foto setiap pin yang terpasang."
+      - heading: "Jangan di bawah boom"
+        text: "Boom bisa jatuh ketika pin dilepas pada urutan yang salah."
+  - id: berjalan
+    heading: "Amankah berjalan sambil membawa beban?"
+    paragraph: "Kemampuan ini adalah kelebihan sekaligus risiko terbesarnya. Lakukan hanya bila tabel beban mengizinkan."
+    layout: zigzag
+    cards:
+      - heading: "Beban rendah dan dekat"
+        text: "Bawa sedekat mungkin dengan tanah, kendalikan dengan tali pandu, dan jaga boom searah jalur."
+      - heading: "Jalur sudah diperiksa"
+        text: "Tidak ada tanjakan, lubang, atau pipa di bawah tanah."
+      - heading: "Gerakan halus"
+        text: "Berhenti mendadak membuat beban berayun ke depan."
+      - heading: "Satu komando"
+        text: "Pengawas berjalan bersama crane dan menjaga area tetap kosong. Rigger mengendalikan tali pandu dari sisi yang aman."
+        action: { label: "Lihat layanan rigger", href: "/services/rigger/" }
+  - id: perawatan
+    heading: "Apa yang perlu dirawat?"
+    paragraph: "Lumpur dan beban besar mempercepat keausan bagian bawah. Bagian atas menuntut ketelitian pada tali dan rangka."
+    layout: zigzag
+    cards:
+      - heading: "Track dan roller"
+        text: "Bersihkan lumpur, periksa ketegangan, dan cari baut sepatu track yang hilang. Track kendur bisa lepas saat berbelok."
+        art: crawler-crane
+      - heading: "Rangka boom"
+        text: "Periksa batang penyok, retak las, dan karat di sambungan."
+      - heading: "Tali dan winch"
+        text: "Gulungan harus rapi dan tidak saling menindih."
+      - heading: "Penghenti boom"
+        text: "Sistem yang menghentikan boom pada sudut maksimum harus bekerja otomatis. Uji setiap kali crane selesai dirakit."
+  - id: uji-beban
+    heading: "Bagaimana crawler crane diuji beban?"
+    paragraph: "Setelah dirakit di lokasi baru, crane diperiksa dalam susunan yang benar-benar akan dipakai. Nilai uji mengikuti tabel beban untuk susunan itu."
+    layout: zigzag
+    cards:
+      - heading: "Contoh hitungan"
+        text: "Bila tabel menunjukkan 40 ton pada radius uji, uji statis 110% menjadi 44 ton: empat blok 10 ton, satu blok 3 ton, dan satu blok 1 ton."
+        art: counterweight
+        action: { label: "Lihat counterweight", href: "/services/counterweight/" }
+      - heading: "Alternatif water bag"
+        text: "Kombinasi 25 dan 15 ton mengurangi jumlah truk pengangkut."
+        action: { label: "Lihat water bag", href: "/services/water-bag/" }
+      - heading: "Uji putar"
+        text: "Putar perlahan dan amati penurunan tanah di kedua track."
+      - heading: "Baca beban sebenarnya"
+        text: "Pasang load cell berkapasitas di atas nilai uji. Untuk 44 ton, kelas 50 ton masih memberi ruang."
+        action: { label: "Lihat load cell", href: "/services/load-cell/" }
+  - id: permintaan
+    heading: "Apa yang dikirim untuk meminta penawaran?"
+    paragraph: "Jadwal pengujian mengikuti selesainya perakitan. Beri tahu kami sejak rencana mobilisasi crane disusun."
+    layout: zigzag
+    cards:
+      - heading: "Susunan crane"
+        text: "Panjang boom, bobot imbang, radius uji, dan tabel bebannya. Sebutkan juga rencana pengangkatan terberat di proyek."
+        action: { label: "Lihat layanan uji beban", href: "/services/uji-beban/" }
+      - heading: "Data tanah"
+        text: "Hasil uji tanah dan jenis alas yang dipakai."
+      - heading: "Akses truk"
+        text: "Jalur sampai ke bawah boom."
+      - heading: "Jadwal"
+        text: "Tanggal selesai dirakit dan batas waktu mulai bekerja. Mobilisasi beban uji bisa disusun mundur dari sana."
+        action: { label: "Baca persiapan mobilisasi", href: "/artikel/persiapan-mobilisasi-beban-uji/" }

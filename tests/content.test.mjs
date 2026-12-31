@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { validateContent } from '../scripts/check-content.mjs';
+import { findDateErrors, getContentDates } from '../src/lib/content-dates.mjs';
 import YAML from 'yaml';
 
 const sourceRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -19,6 +20,7 @@ async function fixture(fn) {
     for (const file of await readdir(join(sourceRoot, 'src/content/pages'))) {
       if (file.endsWith('.yml')) await cp(join(sourceRoot, 'src/content/pages', file), join(root, 'src/content/pages', file));
     }
+    await cp(join(sourceRoot, 'src/content/applications'), join(root, 'src/content/applications'), { recursive: true });
     await cp(join(sourceRoot, 'src/content/articles'), join(root, 'src/content/articles'), { recursive: true });
     for (const file of await readdir(join(sourceRoot, 'src/content/services'))) {
       if (file.endsWith('.yml')) await cp(join(sourceRoot, 'src/content/services', file), join(root, 'src/content/services', file));
@@ -63,7 +65,7 @@ test('ID ganda ditolak sebelum rendering', async () => fixture(async (root) => {
   const data = JSON.parse(await readFile(dataFile, 'utf8'));
   data.services.push({ ...data.services[0], slug: 'contoh', path: '/services/contoh/' });
   await writeFile(dataFile, JSON.stringify(data));
-  await writeFile(join(root, 'src/content/services/contoh.yml'), `schemaVersion: 1\nid: ${data.services[0].id}\nslug: contoh\ntitle: "Contoh"\nsummary: "Ringkasan"\nseo:\n  title: "Contoh"\n  description: "Deskripsi"\nblocks:\n  - type: text\n    id: deskripsi\n    heading: "Contoh"\n    paragraphs: ["Uraian"]\n`);
+  await writeFile(join(root, 'src/content/services/contoh.yml'), `schemaVersion: 1\npublishedAt: "2026-12-01T00:00:01Z"\nupdatedAt: "2026-12-01T00:00:01Z"\nid: ${data.services[0].id}\nslug: contoh\ntitle: "Contoh"\nsummary: "Ringkasan"\nseo:\n  title: "Contoh"\n  description: "Deskripsi"\nblocks:\n  - type: text\n    id: deskripsi\n    heading: "Contoh"\n    paragraphs: ["Uraian"]\n`);
   await assert.rejects(validateContent(root), /ID .*duplikat/);
 }));
 
@@ -76,7 +78,7 @@ test('slug ganda ditolak lintas koleksi', async () => fixture(async (root) => {
   const indexes = JSON.parse(await readFile(indexesFile, 'utf8'));
   indexes.servicesBySlug.home = 999;
   await writeFile(indexesFile, JSON.stringify(indexes));
-  await writeFile(join(root, 'src/content/services/home.yml'), `schemaVersion: 1\nid: 999\nslug: home\ntitle: "Contoh"\nsummary: "Ringkasan"\nseo:\n  title: "Contoh"\n  description: "Deskripsi"\nblocks:\n  - type: text\n    id: deskripsi\n    heading: "Contoh"\n    paragraphs: ["Uraian"]\n`);
+  await writeFile(join(root, 'src/content/services/home.yml'), `schemaVersion: 1\npublishedAt: "2026-12-01T00:00:01Z"\nupdatedAt: "2026-12-01T00:00:01Z"\nid: 999\nslug: home\ntitle: "Contoh"\nsummary: "Ringkasan"\nseo:\n  title: "Contoh"\n  description: "Deskripsi"\nblocks:\n  - type: text\n    id: deskripsi\n    heading: "Contoh"\n    paragraphs: ["Uraian"]\n`);
   await assert.rejects(validateContent(root), /slug duplikat/);
 }));
 
@@ -169,3 +171,30 @@ test('artikel menuntut delapan bagian dan tautan yang ada', async () => fixture(
   await writeFile(file, YAML.stringify(broken));
   await assert.rejects(validateContent(root), /tautan internal tidak ditemukan/);
 }));
+
+test('halaman alat menuntut dua fakta dan slug yang unik', async () => fixture(async (root) => {
+  const file = join(root, 'src/content/applications/forklift.yml');
+  const application = YAML.parse(await readFile(file, 'utf8'));
+  await writeFile(file, YAML.stringify({ ...application, facts: application.facts.slice(0, 1) }));
+  await assert.rejects(validateContent(root), /facts/);
+  await writeFile(file, YAML.stringify({ ...application, slug: 'tower-crane' }));
+  await assert.rejects(validateContent(root), /slug duplikat|nama file harus cocok/);
+}));
+
+test('waktu terbit setiap halaman lengkap, UTC, unik, dan berurutan', async () => {
+  const entries = getContentDates(sourceRoot);
+  assert.deepEqual(findDateErrors(entries), []);
+  assert.ok(['/', '/layanan/', '/services/counterweight/', '/services/counterweight/25-kg/', '/aplikasi/forklift/'].every((path) => entries.some((entry) => entry.path === path)));
+  const now = Date.parse('2027-01-02T00:00:00Z');
+  const first = { path: '/a/', publishedAt: '2027-01-01T00:00:00Z', updatedAt: '2027-01-01T00:00:05Z' };
+  const second = { path: '/b/', publishedAt: '2027-01-01T00:00:01Z', updatedAt: '2027-01-01T00:00:06Z' };
+  const rejects = (change, pattern) => assert.match(findDateErrors([first, { ...second, ...change }], now).join('\n'), pattern);
+  assert.deepEqual(findDateErrors([first, second], now), []);
+  rejects({ publishedAt: undefined }, /belum ada/);
+  rejects({ publishedAt: '2027-01-01' }, /UTC sampai detik/);
+  rejects({ publishedAt: '2027-01-01T00:00:01+07:00' }, /UTC sampai detik/);
+  rejects({ updatedAt: '2027-02-30T00:00:00Z' }, /UTC sampai detik/);
+  rejects({ updatedAt: '2027-01-03T00:00:00Z' }, /masa depan/);
+  rejects({ publishedAt: first.publishedAt }, /publishedAt sama dengan \/a\//);
+  rejects({ updatedAt: '2026-12-31T00:00:00Z' }, /lebih awal/);
+});

@@ -2,6 +2,8 @@ schemaVersion: 1
 variants:
   - sku: SB-CW-000025
     slug: counterweight-25-kg
+    publishedAt: "2026-12-31T02:01:10Z"
+    updatedAt: "2026-12-31T04:19:48Z"
     name: Counterweight 25 kg
     description: Counterweight dengan berat nominal 25 kg.
     seo:
@@ -36,6 +38,8 @@ variants:
           value: Cat kuning industrial
   - sku: SB-CW-000100
     slug: counterweight-100-kg
+    publishedAt: "2026-12-31T02:01:09Z"
+    updatedAt: "2026-12-31T04:19:47Z"
     name: Counterweight 100 kg
     description: Counterweight dengan berat nominal 100 kg.
     seo:
@@ -74,6 +78,8 @@ variants:
           value: Abu-abu industrial
   - sku: SB-CW-000500
     slug: counterweight-500-kg
+    publishedAt: "2026-12-31T02:01:08Z"
+    updatedAt: "2026-12-31T04:19:46Z"
     name: Counterweight 500 kg
     description: Counterweight dengan berat nominal 500 kg.
     seo:
@@ -87,6 +93,8 @@ variants:
       placeholder: false
   - sku: SB-CW-001000
     slug: counterweight-1000-kg
+    publishedAt: "2026-12-31T02:01:07Z"
+    updatedAt: "2026-12-31T04:19:45Z"
     name: Counterweight 1 ton
     description: Counterweight dengan berat nominal 1 ton.
     seo:
@@ -100,6 +108,8 @@ variants:
       placeholder: false
   - sku: SB-CW-002000
     slug: counterweight-2000-kg
+    publishedAt: "2026-12-31T02:01:06Z"
+    updatedAt: "2026-12-31T04:19:44Z"
     name: Counterweight 2 ton
     description: Counterweight dengan berat nominal 2 ton.
     seo:
@@ -113,6 +123,8 @@ variants:
       placeholder: false
   - sku: SB-CW-003000
     slug: counterweight-3000-kg
+    publishedAt: "2026-12-31T02:01:05Z"
+    updatedAt: "2026-12-31T04:19:43Z"
     name: Counterweight 3 ton
     description: Counterweight dengan berat nominal 3 ton.
     seo:
@@ -126,6 +138,8 @@ variants:
       placeholder: false
   - sku: SB-CW-005000
     slug: counterweight-5000-kg
+    publishedAt: "2026-12-31T02:01:04Z"
+    updatedAt: "2026-12-31T04:19:42Z"
     name: Counterweight 5 ton
     description: Counterweight dengan berat nominal 5 ton.
     seo:
@@ -156,6 +170,8 @@ variants:
           value: Hijau industrial dengan marka kuning
   - sku: SB-CW-010000
     slug: counterweight-10000-kg
+    publishedAt: "2026-12-31T02:01:03Z"
+    updatedAt: "2026-12-31T04:19:41Z"
     name: Counterweight 10 ton
     description: Counterweight dengan berat nominal 10 ton.
     seo:
@@ -169,6 +185,8 @@ variants:
       placeholder: false
   - sku: SB-WB-010000
     slug: water-bag-10000-kg
+    publishedAt: "2026-12-31T02:01:02Z"
+    updatedAt: "2026-12-31T04:19:40Z"
     name: Water Bag 10 ton
     description: Water Bag dengan kapasitas nominal 10 ton.
     seo:
@@ -197,6 +215,8 @@ variants:
           value: PVC polyester
   - sku: SB-WB-015000
     slug: water-bag-15000-kg
+    publishedAt: "2026-12-31T02:01:01Z"
+    updatedAt: "2026-12-31T04:19:39Z"
     name: Water Bag 15 ton
     description: Water Bag dengan kapasitas nominal 15 ton.
     seo:
@@ -225,6 +245,8 @@ variants:
           value: PVC polyester
   - sku: SB-WB-025000
     slug: water-bag-25000-kg
+    publishedAt: "2026-12-31T02:01:00Z"
+    updatedAt: "2026-12-31T04:19:38Z"
     name: Water Bag 25 ton
     description: Water Bag dengan kapasitas nominal 25 ton.
     seo:
@@ -253,6 +275,8 @@ variants:
           value: PVC polyester
   - sku: SB-WB-050000
     slug: water-bag-50000-kg
+    publishedAt: "2026-12-31T02:00:59Z"
+    updatedAt: "2026-12-31T04:19:37Z"
     name: Water Bag 50 ton
     description: Water Bag dengan kapasitas nominal 50 ton.
     seo:
@@ -281,6 +305,8 @@ variants:
           value: PVC polyester
   - sku: SB-LC-003000
     slug: load-cell-3000-kg
+    publishedAt: "2026-12-31T02:00:58Z"
+    updatedAt: "2026-12-31T04:19:36Z"
     name: Load Cell 3 ton
     description: Load Cell dengan kapasitas nominal 3 ton.
     seo:
@@ -294,6 +320,8 @@ variants:
       placeholder: false
   - sku: SB-LC-015000
     slug: load-cell-15000-kg
+    publishedAt: "2026-12-31T02:00:57Z"
+    updatedAt: "2026-12-31T04:19:35Z"
     name: Load Cell 15 ton
     description: Load Cell dengan kapasitas nominal 15 ton.
     seo:
@@ -307,6 +335,8 @@ variants:
       placeholder: false
   - sku: SB-LC-050000
     slug: load-cell-50000-kg
+    publishedAt: "2026-12-31T02:00:56Z"
+    updatedAt: "2026-12-31T04:19:34Z"
     name: Load Cell 50 ton
     description: Load Cell dengan kapasitas nominal 50 ton.
     seo:
@@ -320,6 +350,8 @@ variants:
       placeholder: false
   - sku: SB-LC-075000
     slug: load-cell-75000-kg
+    publishedAt: "2026-12-31T02:00:55Z"
+    updatedAt: "2026-12-31T04:19:33Z"
     name: Load Cell 75 ton
     description: Load Cell dengan kapasitas nominal 75 ton.
     seo:
@@ -333,6 +365,8 @@ variants:
       placeholder: false
   - sku: SB-LC-100000
     slug: load-cell-100000-kg
+    publishedAt: "2026-12-31T02:00:54Z"
+    updatedAt: "2026-12-31T04:19:32Z"
     name: Load Cell 100 ton
     description: Load Cell dengan kapasitas nominal 100 ton.
     seo:
@@ -346,6 +380,8 @@ variants:
       placeholder: false
   - sku: SB-LB-005000
     slug: los-bak-5000-kg
+    publishedAt: "2026-12-31T02:00:53Z"
+    updatedAt: "2026-12-31T04:19:31Z"
     name: Los Bak Tanpa Crane 5 ton
     description: Los bak tanpa crane kelas nominal 5 ton untuk mobilisasi peralatan uji beban.
     seo:
@@ -359,6 +395,8 @@ variants:
       placeholder: false
   - sku: SB-LB-015000
     slug: los-bak-15000-kg
+    publishedAt: "2026-12-31T02:00:52Z"
+    updatedAt: "2026-12-31T04:19:30Z"
     name: Los Bak Tanpa Crane 15 ton
     description: Los bak tanpa crane kelas nominal 15 ton untuk mobilisasi peralatan uji beban.
     seo:
@@ -372,6 +410,8 @@ variants:
       placeholder: false
   - sku: SB-LB-025000
     slug: los-bak-25000-kg
+    publishedAt: "2026-12-31T02:00:51Z"
+    updatedAt: "2026-12-31T04:19:29Z"
     name: Los Bak Tanpa Crane 25 ton
     description: Los bak tanpa crane kelas nominal 25 ton untuk mobilisasi peralatan uji beban.
     seo:
@@ -385,6 +425,8 @@ variants:
       placeholder: false
   - sku: SB-LB-030000
     slug: los-bak-30000-kg
+    publishedAt: "2026-12-31T02:00:50Z"
+    updatedAt: "2026-12-31T04:19:28Z"
     name: Los Bak Tanpa Crane 30 ton
     description: Los bak tanpa crane kelas nominal 30 ton untuk mobilisasi peralatan uji beban.
     seo:
@@ -419,6 +461,8 @@ variants:
           value: Tanpa crane
   - sku: SB-MC-005000
     slug: mobile-crane-5000-kg
+    publishedAt: "2026-12-31T02:00:49Z"
+    updatedAt: "2026-12-31T04:19:27Z"
     name: Mobile Crane 5 ton
     description: Mobile crane kelas nominal 5 ton untuk mobilisasi peralatan uji beban.
     seo:
@@ -432,6 +476,8 @@ variants:
       placeholder: false
   - sku: SB-MC-015000
     slug: mobile-crane-15000-kg
+    publishedAt: "2026-12-31T02:00:48Z"
+    updatedAt: "2026-12-31T04:19:26Z"
     name: Mobile Crane 15 ton
     description: Mobile crane kelas nominal 15 ton untuk mobilisasi peralatan uji beban.
     seo:
@@ -445,6 +491,8 @@ variants:
       placeholder: false
   - sku: SB-MC-025000
     slug: mobile-crane-25000-kg
+    publishedAt: "2026-12-31T02:00:47Z"
+    updatedAt: "2026-12-31T04:19:25Z"
     name: Mobile Crane 25 ton
     description: Mobile crane kelas nominal 25 ton untuk mobilisasi peralatan uji beban.
     seo:

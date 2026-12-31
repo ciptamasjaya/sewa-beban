@@ -1,0 +1,169 @@
+schemaVersion: 1
+id: 4003
+slug: tower-crane
+draft: false
+publishedAt: "2026-12-31T08:32:24Z"
+updatedAt: "2026-12-31T08:32:24Z"
+title: "Uji Beban pada Tower Crane"
+lead: "Uji beban pada tower crane adalah pengujian menara, jib, dan pembatas bebannya setelah selesai dirakit. Kenali dulu susunan, kapasitas ujung, pengaruh angin, dan perawatannya."
+facts:
+  - label: "Kelompok alat"
+    value: "Keran angkat menara"
+  - label: "Uji statis minimal"
+    value: "110% bila memiliki load chart"
+seo:
+  title: "Uji Beban pada Tower Crane: Ujung Jib dan Momen"
+  description: "Uji beban pada tower crane adalah pengujian menara, jib, dan pembatas beban setelah crane dirakit. Pelajari bagian, jenis, pengaruh angin, dan perawatannya."
+image:
+  src: /images/photos/aplikasi-tower-crane.webp
+  alt: Uji beban pada tower crane adalah pengujian menara, jib, dan pembatas beban
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: pengertian
+    heading: "Apa itu tower crane?"
+    paragraph: "Tower crane adalah keran menara yang berdiri tetap selama pembangunan. Alat ini menjangkau seluruh tapak dari atas, sehingga material tidak perlu melewati lantai yang sedang dikerjakan."
+    layout: mosaic
+    cards:
+      - heading: "Menara dan lengan mendatar"
+        text: "Menara memberi tinggi, sedangkan lengan memberi jangkauan. Troli berjalan di sepanjang lengan untuk mendekatkan atau menjauhkan beban."
+        art: tower-crane
+      - heading: "Seimbang karena bobot"
+        text: "Blok beton di lengan belakang melawan momen dari beban di depan."
+      - heading: "Tumbuh bersama gedung"
+        text: "Mast dapat ditambah saat bangunan makin tinggi."
+  - id: bagian
+    heading: "Apa fungsi setiap bagiannya?"
+    paragraph: "Tower crane dirakit dari banyak segmen yang disambung pin dan baut. Satu sambungan yang salah memengaruhi seluruh menara."
+    layout: zigzag
+    cards:
+      - heading: "Mast"
+        text: "Rangka menara yang menyalurkan berat dan momen ke fondasi. Kelurusannya diperiksa saat pemasangan dan setiap kali tinggi ditambah."
+        art: tower-crane
+      - heading: "Slewing unit"
+        text: "Meja putar yang mengarahkan lengan."
+      - heading: "Jib dan troli"
+        text: "Lengan kerja beserta kereta yang membawa kait."
+      - heading: "Counter jib dan bobot imbang"
+        text: "Bobot imbang harus terpasang tegak dan mencantumkan beratnya, sesuai Permenaker 8/2020. Jangan mengganti blok dengan yang beratnya tidak diketahui."
+  - id: jenis
+    heading: "Jenis mana yang sesuai proyek?"
+    paragraph: "Bentuk lengan menentukan ruang yang dibutuhkan di sekelilingnya. Pertimbangkan gedung tetangga dan crane lain di proyek yang sama."
+    layout: zigzag
+    cards:
+      - heading: "Hammerhead"
+        text: "Lengan mendatar dengan puncak menara dan batang penarik."
+      - heading: "Flat top"
+        text: "Tanpa puncak menara, memudahkan beberapa crane bekerja berdekatan."
+      - heading: "Luffing jib"
+        text: "Lengan bisa dinaikkan, cocok untuk lahan sempit di tengah kota."
+  - id: kapasitas
+    heading: "Mengapa kapasitas di ujung lebih kecil?"
+    paragraph: "Yang membatasi tower crane adalah momen, yaitu berat dikali jarak. Beban ringan di ujung lengan bisa seberat beban besar di dekat menara."
+    layout: mosaic
+    cards:
+      - heading: "Contoh momen"
+        text: "Beban 1,5 ton pada jarak 50 meter menghasilkan 75 ton-meter. Momen yang sama muncul dari beban 3 ton pada jarak 25 meter."
+        art: tower-crane
+      - heading: "Beban maksimum"
+        text: "Hanya berlaku dalam jarak tertentu dari menara."
+      - heading: "Beban ujung"
+        text: "Angka terkecil pada tabel, berlaku di ujung jib."
+  - id: pondasi
+    heading: "Apa yang perlu disiapkan sebelum berdiri?"
+    paragraph: "Pekerjaan terpenting terjadi sebelum menara terlihat. Fondasi dan posisi yang salah sulit diperbaiki setelah crane berdiri."
+    layout: zigzag
+    cards:
+      - heading: "Fondasi"
+        text: "Dirancang menurut reaksi dari pabrikan dan hasil penyelidikan tanah. Beton harus mencapai kekuatan rencana sebelum menara dibebani."
+        art: counterweight
+      - heading: "Titik ikat ke gedung"
+        text: "Direncanakan bersama perancang struktur."
+      - heading: "Penyalur petir"
+        text: "Wajib ada, dan pembumiannya disatukan dengan pembumian crane."
+      - heading: "Rencana pembongkaran"
+        text: "Pikirkan sejak awal bagaimana crane diturunkan setelah gedung jadi, termasuk tempat berdiri mobile crane yang membantu."
+        action: { label: "Pelajari mobile crane", href: "/aplikasi/mobile-crane/" }
+  - id: angin
+    heading: "Bagaimana menghadapi angin?"
+    paragraph: "Semakin tinggi crane, semakin besar pengaruh angin. Keputusan berhenti harus jelas sebelum cuaca memburuk."
+    layout: zigzag
+    cards:
+      - heading: "Berhenti pada 38 km/jam"
+        text: "Batas ini berlaku untuk keran angkat menurut Permenaker 8/2020. Beban lebar seperti bekisting perlu dihentikan lebih awal."
+      - heading: "Bebaskan putaran"
+        text: "Setelah selesai bekerja, lengan dibiarkan berputar mengikuti angin sesuai petunjuk pabrikan."
+      - heading: "Pasang anemometer"
+        text: "Letakkan di titik tinggi, bukan di permukaan tanah."
+  - id: operasi
+    heading: "Apa tantangan operasinya?"
+    paragraph: "Operator berada jauh di atas dan sering tidak melihat titik turun beban. Komunikasi menjadi bagian dari alat kerja."
+    layout: mosaic
+    cards:
+      - heading: "Titik buta"
+        text: "Gunakan radio dan rigger di titik angkat serta titik turun. Beban tidak bergerak bila suara terputus."
+        art: rigger
+        action: { label: "Baca tugas rigger", href: "/artikel/tugas-rigger-saat-uji-beban/" }
+      - heading: "Beberapa crane"
+        text: "Atur tinggi dan zona agar lengan tidak bersilangan."
+      - heading: "Kerja malam"
+        text: "Penerangan sepanjang lengan harus cukup."
+      - heading: "Orang di bawah"
+        text: "Tentukan jalur beban yang tidak melewati area kerja, dan pindahkan orang sebelum beban lewat."
+  - id: operator
+    heading: "Lisensi operator mana yang diperlukan?"
+    paragraph: "Selain kapasitas, tinggi menara ikut menentukan kelas operator. Pastikan kelasnya masih sesuai setelah menara ditinggikan."
+    layout: zigzag
+    cards:
+      - heading: "Kelas III"
+        text: "Tinggi menara sampai 40 meter."
+      - heading: "Kelas II"
+        text: "Tinggi menara sampai 60 meter."
+      - heading: "Kelas I"
+        text: "Tanpa batas ketinggian."
+  - id: perawatan
+    heading: "Apa yang diperiksa selama proyek?"
+    paragraph: "Crane bekerja setiap hari di ruang terbuka dan jarang turun. Pemeriksaan harus dilakukan di ketinggian oleh teknisi yang terlatih."
+    layout: zigzag
+    cards:
+      - heading: "Baut dan pin mast"
+        text: "Periksa kekencangan setelah pemasangan dan secara berkala, karena getaran bisa melonggarkannya. Catat nomor segmen yang diperiksa."
+        art: tower-crane
+      - heading: "Tali angkat dan troli"
+        text: "Cari kawat putus dan gulungan tali yang tumpang tindih."
+      - heading: "Pembatas"
+        text: "Uji pembatas beban, momen, tinggi, dan putaran."
+      - heading: "Rem putar dan angkat"
+        text: "Dengarkan bunyi gesek dan perhatikan jarak berhentinya. Perubahan kecil dari hari ke hari adalah tanda awal keausan."
+  - id: uji-beban
+    heading: "Bagaimana tower crane diuji beban?"
+    paragraph: "Pengujian pertama dilakukan setelah perakitan selesai dan sebelum crane dipakai. Titik ujinya perlu mewakili beban ujung dan beban maksimum."
+    layout: zigzag
+    cards:
+      - heading: "Uji di ujung jib"
+        text: "Bila beban ujungnya 1,5 ton, uji statis 110% menjadi 1,65 ton. Susunannya bisa 1 ton, 500 kg, 100 kg, dan dua blok 25 kg."
+        art: counterweight
+        action: { label: "Lihat counterweight", href: "/services/counterweight/" }
+      - heading: "Uji beban maksimum"
+        text: "Untuk 6 ton, nilainya 6,6 ton: 5 ton, 1 ton, 500 kg, dan 100 kg."
+      - heading: "Uji pembatas"
+        text: "Pastikan pembatas beban dan momen bekerja pada nilainya."
+      - heading: "Ulangi bila konfigurasi berubah"
+        text: "Perubahan panjang jib atau perbaikan struktur perlu dibicarakan dengan penguji, karena dapat memerlukan pengujian lagi."
+        action: { label: "Baca panduan uji beban crane", href: "/artikel/panduan-uji-beban-crane/" }
+  - id: permintaan
+    heading: "Data apa yang diperlukan untuk penawaran?"
+    paragraph: "Pengujian tower crane sangat bergantung pada jadwal proyek. Hubungi kami sebelum tanggal perakitan selesai."
+    layout: zigzag
+    cards:
+      - heading: "Data crane"
+        text: "Merek, tipe, panjang jib, tinggi menara, dan tabel beban. Sertakan juga tanggal rencana selesai dirakit."
+        action: { label: "Lihat layanan uji beban", href: "/services/uji-beban/" }
+      - heading: "Akses beban uji"
+        text: "Tempat menurunkan pemberat di bawah jangkauan jib."
+      - heading: "Jadwal proyek"
+        text: "Waktu ketika area di bawah jib bisa dikosongkan."
+      - heading: "Pengiriman"
+        text: "Lokasi di tengah kota sering memiliki batas jam masuk truk, jadi rencanakan mobilisasinya lebih awal."
+        action: { label: "Baca persiapan mobilisasi", href: "/artikel/persiapan-mobilisasi-beban-uji/" }
