@@ -10,8 +10,10 @@
   "scripts": {
     "dev": "astro dev",
     "check:content": "node scripts/check-content.mjs",
+    "og": "node scripts/og-images.mjs",
+    "check:og": "node scripts/og-images.mjs --check",
     "audit:copy": "node scripts/audit-hardcoded.mjs",
-    "check": "npm run check:content && npm run audit:copy && astro check",
+    "check": "npm run check:content && npm run check:og && npm run audit:copy && astro check",
     "build": "npm run check && astro build",
     "preview": "astro preview",
     "test": "node --test tests/*.test.mjs"

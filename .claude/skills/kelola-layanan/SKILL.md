@@ -27,7 +27,7 @@ Aturan proyek ada di `docs/agents/DATA.md`, `docs/agents/CATALOG.md`, dan `docs/
 2. **Tentukan jenis perubahan** dan baca bagian yang sesuai di [references/resep.md](references/resep.md): layanan baru, varian baru, ubah tarif, ubah teks, sembunyikan/hapus, atau ganti slug.
 3. **Kumpulkan fakta yang kurang** (lihat bawah) dalam satu kali tanya.
 4. **Edit file sumber**, dengan entri sejenis yang sudah ada sebagai pola. Ubah hanya bagian yang perlu; jangan memformat ulang seluruh file.
-5. **Perbarui indeks:** `node .claude/skills/kelola-layanan/scripts/layanan.mjs sync`
+5. **Perbarui indeks:** `node .claude/skills/kelola-layanan/scripts/layanan.mjs sync`. Bila judul, nama, atau slug berubah atau ada layanan/varian baru, jalankan juga `npm run og`; build gagal kalau gambar pratinjau belum diperbarui.
 6. **Verifikasi:** jalankan `layanan.mjs check`, `npm test`, dan `npm run build`. Build sudah mencakup `check:content`, `audit:copy`, dan `astro check`. Setelah build, pastikan halaman terkait ada di `dist/services/...` dan isinya benar.
 7. **Laporkan** (format di bawah). Jangan commit kecuali diminta.
 
