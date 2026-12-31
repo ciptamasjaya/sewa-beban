@@ -38,7 +38,7 @@ Situs ini dipakai calon pelanggan untuk meminta penawaran, dan spesifikasi beban
 - Jangan menghitung harga baru dari kapasitas lain (interpolasi) kecuali pengguna memberi rumusnya.
 - Tarif belum ada: varian memakai `"pricingRef": null`; layanan tanpa `pricingRef`. Halaman tetap tampil dengan tombol minta penawaran, jadi ini bukan penghalang.
 - Spesifikasi belum ada: hilangkan `specifications`. Nilai perkiraan dari pengguna diberi label `(estimasi)`.
-- Foto belum ada: pakai placeholder dengan `alt: ""` dan `placeholder: true`. Jangan menyebutnya foto alat.
+- Foto belum ada: pakai ilustrasi layanan induknya, `src: /images/illustrations/<slug layanan>.webp` (1200 × 900, `placeholder: false`), dengan alt yang diawali "Ilustrasi". Untuk layanan baru, tambahkan gambarnya di `src/lib/equipment-shapes.mjs` lalu jalankan `npm run illustrations`. Jangan menyebutnya foto alat.
 - Teks deskripsi, SEO, dan pertanyaan FAQ boleh kamu susun, selama hanya memakai fakta yang diketahui. Tandai di laporan supaya bisa ditinjau.
 
 Tanyakan hanya yang benar-benar menghalangi. Biasanya: nama dan cakupan (layanan baru), atau kapasitas (varian baru). Selebihnya kerjakan dengan pilihan aman di atas lalu sebutkan apa yang masih kosong.

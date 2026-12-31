@@ -203,6 +203,7 @@ export const serviceSchema = z.strictObject({
   slug,
   title: filled,
   summary: filled,
+  image: imageSchema.optional(),
   seo: seoSchema,
   faq: z.strictObject({
     heading: filled,

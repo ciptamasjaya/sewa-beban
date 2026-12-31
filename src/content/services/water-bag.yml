@@ -3,6 +3,12 @@ id: 1002
 slug: water-bag
 title: Sewa Water Bag
 summary: Penyewaan water bag untuk kebutuhan pengujian beban sesuai kapasitas dan rencana pekerjaan.
+image:
+  src: /images/photos/water-bag.webp
+  alt: Ilustrasi water bag yang sedang diisi air melalui selang untuk uji beban
+  width: 1448
+  height: 1086
+  placeholder: false
 seo:
   title: Sewa Water Bag | Sewa Beban
   description: Penyewaan water bag untuk kebutuhan pengujian beban sesuai kapasitas dan rencana pekerjaan.

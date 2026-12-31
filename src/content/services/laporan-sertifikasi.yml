@@ -3,6 +3,12 @@ id: 2003
 slug: laporan-sertifikasi
 title: Laporan dan Sertifikasi
 summary: Laporan hasil pengujian dan sertifikasi uji beban menjadi bukti untuk kebutuhan inspeksi maupun serah terima proyek.
+image:
+  src: /images/photos/laporan-sertifikasi.webp
+  alt: Ilustrasi engineer menulis laporan inspeksi di lokasi proyek
+  width: 1448
+  height: 1086
+  placeholder: false
 seo:
   title: Laporan dan Sertifikasi Uji Beban | Sewa Beban
   description: Laporan hasil pengujian dan sertifikasi uji beban menjadi bukti untuk kebutuhan inspeksi maupun serah terima proyek.

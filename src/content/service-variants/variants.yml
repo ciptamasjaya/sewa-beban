@@ -8,11 +8,11 @@ variants:
       title: Sewa Counterweight 25 kg | Sewa Beban
       description: Counterweight dengan berat nominal 25 kg.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/counterweight-25-kg.webp
+      alt: Ilustrasi Counterweight 25 kg untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
     specifications:
       heading: Spesifikasi teknis
       rows:
@@ -42,11 +42,11 @@ variants:
       title: Sewa Counterweight 100 kg | Sewa Beban
       description: Counterweight dengan berat nominal 100 kg.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/counterweight-100-kg.webp
+      alt: Ilustrasi Counterweight 100 kg untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
     specifications:
       heading: Spesifikasi teknis
       rows:
@@ -80,11 +80,11 @@ variants:
       title: Sewa Counterweight 500 kg | Sewa Beban
       description: Counterweight dengan berat nominal 500 kg.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/counterweight-500-kg.webp
+      alt: Ilustrasi Counterweight 500 kg untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-CW-001000
     slug: counterweight-1000-kg
     name: Counterweight 1 ton
@@ -93,11 +93,11 @@ variants:
       title: Sewa Counterweight 1 ton | Sewa Beban
       description: Counterweight dengan berat nominal 1 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/counterweight-1000-kg.webp
+      alt: Ilustrasi Counterweight 1 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-CW-002000
     slug: counterweight-2000-kg
     name: Counterweight 2 ton
@@ -106,11 +106,11 @@ variants:
       title: Sewa Counterweight 2 ton | Sewa Beban
       description: Counterweight dengan berat nominal 2 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/counterweight-2000-kg.webp
+      alt: Ilustrasi Counterweight 2 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-CW-003000
     slug: counterweight-3000-kg
     name: Counterweight 3 ton
@@ -119,11 +119,11 @@ variants:
       title: Sewa Counterweight 3 ton | Sewa Beban
       description: Counterweight dengan berat nominal 3 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/counterweight-3000-kg.webp
+      alt: Ilustrasi Counterweight 3 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-CW-005000
     slug: counterweight-5000-kg
     name: Counterweight 5 ton
@@ -132,11 +132,11 @@ variants:
       title: Sewa Counterweight 5 ton | Sewa Beban
       description: Counterweight dengan berat nominal 5 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/counterweight-5000-kg.webp
+      alt: Ilustrasi Counterweight 5 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
     specifications:
       heading: Spesifikasi teknis
       rows:
@@ -162,11 +162,11 @@ variants:
       title: Sewa Counterweight 10 ton | Sewa Beban
       description: Counterweight dengan berat nominal 10 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/counterweight-10000-kg.webp
+      alt: Ilustrasi Counterweight 10 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-WB-010000
     slug: water-bag-10000-kg
     name: Water Bag 10 ton
@@ -175,11 +175,11 @@ variants:
       title: Sewa Water Bag 10 ton | Sewa Beban
       description: Water Bag dengan kapasitas nominal 10 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/water-bag-10000-kg.webp
+      alt: Ilustrasi Water Bag 10 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
     specifications:
       heading: Spesifikasi teknis
       rows:
@@ -203,11 +203,11 @@ variants:
       title: Sewa Water Bag 15 ton | Sewa Beban
       description: Water Bag dengan kapasitas nominal 15 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/water-bag-15000-kg.webp
+      alt: Ilustrasi Water Bag 15 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
     specifications:
       heading: Spesifikasi teknis
       rows:
@@ -231,11 +231,11 @@ variants:
       title: Sewa Water Bag 25 ton | Sewa Beban
       description: Water Bag dengan kapasitas nominal 25 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/water-bag-25000-kg.webp
+      alt: Ilustrasi Water Bag 25 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
     specifications:
       heading: Spesifikasi teknis
       rows:
@@ -259,11 +259,11 @@ variants:
       title: Sewa Water Bag 50 ton | Sewa Beban
       description: Water Bag dengan kapasitas nominal 50 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/water-bag-50000-kg.webp
+      alt: Ilustrasi Water Bag 50 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
     specifications:
       heading: Spesifikasi teknis
       rows:
@@ -287,11 +287,11 @@ variants:
       title: Sewa Load Cell 3 ton | Sewa Beban
       description: Load Cell dengan kapasitas nominal 3 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/load-cell-3000-kg.webp
+      alt: Ilustrasi Load Cell 3 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-LC-015000
     slug: load-cell-15000-kg
     name: Load Cell 15 ton
@@ -300,11 +300,11 @@ variants:
       title: Sewa Load Cell 15 ton | Sewa Beban
       description: Load Cell dengan kapasitas nominal 15 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/load-cell-15000-kg.webp
+      alt: Ilustrasi Load Cell 15 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-LC-050000
     slug: load-cell-50000-kg
     name: Load Cell 50 ton
@@ -313,11 +313,11 @@ variants:
       title: Sewa Load Cell 50 ton | Sewa Beban
       description: Load Cell dengan kapasitas nominal 50 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/load-cell-50000-kg.webp
+      alt: Ilustrasi Load Cell 50 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-LC-075000
     slug: load-cell-75000-kg
     name: Load Cell 75 ton
@@ -326,11 +326,11 @@ variants:
       title: Sewa Load Cell 75 ton | Sewa Beban
       description: Load Cell dengan kapasitas nominal 75 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/load-cell-75000-kg.webp
+      alt: Ilustrasi Load Cell 75 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-LC-100000
     slug: load-cell-100000-kg
     name: Load Cell 100 ton
@@ -339,11 +339,11 @@ variants:
       title: Sewa Load Cell 100 ton | Sewa Beban
       description: Load Cell dengan kapasitas nominal 100 ton.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/load-cell-100000-kg.webp
+      alt: Ilustrasi Load Cell 100 ton untuk uji beban
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-LB-005000
     slug: los-bak-5000-kg
     name: Los Bak Tanpa Crane 5 ton
@@ -352,11 +352,11 @@ variants:
       title: Sewa Los Bak Tanpa Crane 5 ton | Sewa Beban
       description: Los bak tanpa crane kelas nominal 5 ton untuk mobilisasi peralatan uji beban.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/los-bak-5000-kg.webp
+      alt: Ilustrasi Los Bak Tanpa Crane 5 ton
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-LB-015000
     slug: los-bak-15000-kg
     name: Los Bak Tanpa Crane 15 ton
@@ -365,11 +365,11 @@ variants:
       title: Sewa Los Bak Tanpa Crane 15 ton | Sewa Beban
       description: Los bak tanpa crane kelas nominal 15 ton untuk mobilisasi peralatan uji beban.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/los-bak-15000-kg.webp
+      alt: Ilustrasi Los Bak Tanpa Crane 15 ton
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-LB-025000
     slug: los-bak-25000-kg
     name: Los Bak Tanpa Crane 25 ton
@@ -378,11 +378,11 @@ variants:
       title: Sewa Los Bak Tanpa Crane 25 ton | Sewa Beban
       description: Los bak tanpa crane kelas nominal 25 ton untuk mobilisasi peralatan uji beban.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/los-bak-25000-kg.webp
+      alt: Ilustrasi Los Bak Tanpa Crane 25 ton
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-LB-030000
     slug: los-bak-30000-kg
     name: Los Bak Tanpa Crane 30 ton
@@ -391,11 +391,11 @@ variants:
       title: Sewa Los Bak Tanpa Crane 30 ton | Sewa Beban
       description: Los bak tanpa crane kelas nominal 30 ton untuk mobilisasi peralatan uji beban.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/los-bak-30000-kg.webp
+      alt: Ilustrasi Los Bak Tanpa Crane 30 ton
+      width: 1448
+      height: 1086
+      placeholder: false
     specifications:
       heading: Spesifikasi teknis
       rows:
@@ -425,11 +425,11 @@ variants:
       title: Sewa Mobile Crane 5 ton | Sewa Beban
       description: Mobile crane kelas nominal 5 ton untuk mobilisasi peralatan uji beban.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/mobile-crane-5000-kg.webp
+      alt: Ilustrasi Mobile Crane 5 ton
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-MC-015000
     slug: mobile-crane-15000-kg
     name: Mobile Crane 15 ton
@@ -438,11 +438,11 @@ variants:
       title: Sewa Mobile Crane 15 ton | Sewa Beban
       description: Mobile crane kelas nominal 15 ton untuk mobilisasi peralatan uji beban.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/mobile-crane-15000-kg.webp
+      alt: Ilustrasi Mobile Crane 15 ton
+      width: 1448
+      height: 1086
+      placeholder: false
   - sku: SB-MC-025000
     slug: mobile-crane-25000-kg
     name: Mobile Crane 25 ton
@@ -451,8 +451,8 @@ variants:
       title: Sewa Mobile Crane 25 ton | Sewa Beban
       description: Mobile crane kelas nominal 25 ton untuk mobilisasi peralatan uji beban.
     image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      src: /images/photos/mobile-crane-25000-kg.webp
+      alt: Ilustrasi Mobile Crane 25 ton
+      width: 1448
+      height: 1086
+      placeholder: false

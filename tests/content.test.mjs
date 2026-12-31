@@ -24,6 +24,8 @@ async function fixture(fn) {
     }
     await cp(join(sourceRoot, 'public/images/placeholders/ultrawide.webp'), join(root, 'public/images/placeholders/ultrawide.webp'));
     await cp(join(sourceRoot, 'public/images/placeholders/landscape.webp'), join(root, 'public/images/placeholders/landscape.webp'));
+    await cp(join(sourceRoot, 'public/images/photos'), join(root, 'public/images/photos'), { recursive: true });
+    await cp(join(sourceRoot, 'public/images/illustrations'), join(root, 'public/images/illustrations'), { recursive: true });
     await fn(root);
   } finally {
     await rm(root, { recursive: true, force: true });

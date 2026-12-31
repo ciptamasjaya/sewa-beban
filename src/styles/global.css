@@ -10,6 +10,8 @@
 }
 
 :root {
+  /* Must match the background drawn by scripts/illustrations.mjs. */
+  --illustration-surface: color-mix(in srgb, var(--color-tertiary) 55%, var(--color-background));
   --font-body: 'Archivo', system-ui, sans-serif;
   --font-heading-stretch: 112%;
   color-scheme: light;
@@ -80,6 +82,8 @@ a {
   --bento-gap: 1rem;
   --page-width: 80rem;
   --header-height: 4.75rem;
+  /* Shared by the home carousel and every page hero on wide screens. */
+  --hero-grid-height: 30rem;
   --glass-blur: 22px;
   --glass-edge: color-mix(in srgb, var(--color-background) 85%, transparent);
   --glass-shadow:
@@ -100,7 +104,7 @@ body::before {
   pointer-events: none;
   background:
     radial-gradient(circle at 92% 22%, color-mix(in srgb, var(--color-accent) 38%, var(--color-background)) 0 11rem, transparent 11.1rem),
-    radial-gradient(circle at 4% 78%, color-mix(in srgb, var(--color-secondary) 45%, var(--color-background)) 0 17rem, transparent 17.1rem),
+    radial-gradient(circle at 4% 78%, color-mix(in srgb, var(--color-secondary) 38%, var(--color-background)) 0 17rem, transparent 17.1rem),
     radial-gradient(circle at 58% 104%, var(--color-tertiary) 0 15rem, transparent 15.1rem),
     radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--color-tertiary) 80%, transparent), transparent 60%),
     linear-gradient(150deg, var(--color-background) 20%, color-mix(in srgb, var(--color-secondary) 24%, var(--color-background)));
@@ -197,3 +201,6 @@ body::before {
   .lift:hover { transform: translateY(-4px); }
 }
 @media (prefers-reduced-motion: reduce) { .lift, .button { transition: none; } }
+
+/* Illustrations stay whole on a matching surface; real photos fill the frame. */
+img[src^='/images/illustrations/'] { object-fit: contain !important; background: var(--illustration-surface); }

@@ -22,6 +22,7 @@ export default defineConfig({
   site,
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: site ? [sitemap()] : [],
+  // The /produk/ pages only redirect old links, so search engines should not index them.
+  integrations: site ? [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/produk/') })] : [],
   vite: { plugins: [tailwindcss()] },
 });

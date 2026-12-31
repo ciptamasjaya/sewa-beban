@@ -10,6 +10,8 @@
   "scripts": {
     "dev": "astro dev",
     "check:content": "node scripts/check-content.mjs",
+    "illustrations": "node scripts/illustrations.mjs",
+    "photos": "node scripts/import-photos.mjs",
     "og": "node scripts/og-images.mjs",
     "check:og": "node scripts/og-images.mjs --check",
     "audit:copy": "node scripts/audit-hardcoded.mjs",

@@ -48,12 +48,13 @@ const photo = image && !image.placeholder ? image : undefined;
   dt { color: var(--color-tertiary); font-size: .8125rem; font-weight: 700; }
   dd { display: flex; min-height: 44px; align-items: center; margin: .2rem 0 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
   dd a { display: inline-flex; min-height: 44px; align-items: center; }
+  @media (min-width: 40rem) and (max-width: 59.999rem) { .hero-media { height: 24rem; } }
   @media (min-width: 60rem) {
-    .hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: minmax(17rem, 1fr) auto; min-height: 30rem; }
+    .hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: minmax(17rem, 1fr) auto; min-height: var(--hero-grid-height); }
     .hero-copy { grid-row: 1 / -1; }
     .hero-media { height: auto; min-height: 0; }
     .hero-media :global(svg), .hero-media img { position: absolute; inset: 0; padding: 1.25rem; }
     .hero-media { position: relative; }
-    .hero-media.has-photo img { padding: .5rem; }
+    .hero-media.has-photo img { inset: .5rem; width: calc(100% - 1rem); height: calc(100% - 1rem); padding: 0; }
   }
 </style>

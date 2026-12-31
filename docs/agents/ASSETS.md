@@ -27,3 +27,9 @@ Use typed reusable image components. Reserve space with width/height or aspect-r
 
 ## Replacement and validation
 Replace YAML src, dimensions, alt and placeholder flag when genuine photos arrive; do not overwrite shared placeholder files with real photos. Store real images in appropriate company, products, services or projects folders as needed. Validate local paths, file existence, positive integer dimensions, actual image dimensions, and consistency of placeholder flag/path during build. Audit remaining placeholders before release; obtain owner approval for any visible empty image areas or omit optional sections. Never claim these checks exist until implemented and executed.
+
+## Indexable illustrations
+Content images must be rendered with `<img src>` and authored alt text so search engines can index them. Until real photos exist, use the schematic files in `public/images/illustrations/` (1200x900 WebP, `placeholder: false`). Their alt text starts with "Ilustrasi"; never describe them as photos. Edit `src/lib/equipment-shapes.mjs` and run `npm run illustrations` to redraw them; the build does not. Inline SVG (`EquipmentArt.astro`) is only for decoration.
+
+## Photo import
+Name photos after `docs/daftar-foto.md` and run `npm run photos -- /path/to/folder`, then build. The script crops to 4:3 (16:9 for `panorama`), compresses to WebP in `public/images/photos/`, and updates the matching YAML image. It keeps the authored alt text, so rewrite the "Ilustrasi" prefix by hand when a genuine company photo is installed.

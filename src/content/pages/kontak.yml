@@ -10,11 +10,10 @@ seo:
 hero:
   title: "Kontak"
   description: "Informasi kontak PT. Nariza Teknik Inspeksi."
-  art: load-cell
   image:
-    src: /images/placeholders/landscape.webp
-    alt: ""
-    width: 1200
-    height: 900
-    placeholder: true
+    src: /images/photos/halaman-kontak.webp
+    alt: Ilustrasi koordinator lapangan sedang menelepon
+    width: 1448
+    height: 1086
+    placeholder: false
 blocks: []

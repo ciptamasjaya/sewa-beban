@@ -46,11 +46,11 @@ blocks:
   - type: panorama
     id: panorama
     image:
-      src: "/images/placeholders/ultrawide.webp"
-      alt: ""
-      width: 1920
-      height: 640
-      placeholder: true
+      src: /images/photos/panorama.webp
+      alt: Ilustrasi area kerja industri dengan crane
+      width: 1672
+      height: 941
+      placeholder: false
   - type: bento-grid
     id: lingkup
     heading: "Sewa dan Uji Beban"
