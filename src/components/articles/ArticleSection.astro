@@ -3,25 +3,27 @@ import type { CollectionEntry } from 'astro:content';
 import EquipmentArt from '../EquipmentArt.astro';
 import { mosaicSpans, zigzagSpans } from '../../lib/bento-layout.mjs';
 
-interface Props { section: CollectionEntry<'articles'>['data']['sections'][number]; index: number }
+type Section = NonNullable<CollectionEntry<'pages'>['data']['sections']>[number];
+interface Props { section: Section; index: number }
 const { section, index } = Astro.props;
+const cards = section.cards ?? [];
 const mosaic = section.layout === 'mosaic';
 const spans = mosaic
-  ? mosaicSpans(section.cards.length)
-  : zigzagSpans(section.cards.length).map((columns) => ({ columns, rows: 1 }));
-const darkCard = index % 2 === 0 ? 0 : section.cards.length - 1;
+  ? mosaicSpans(cards.length)
+  : zigzagSpans(cards.length).map((columns) => ({ columns, rows: 1 }));
+const darkCard = index % 2 === 0 ? 0 : cards.length - 1;
 ---
 <section id={section.id} class="section-shell" aria-labelledby={`${section.id}-title`}>
   <h2 id={`${section.id}-title`}>{section.heading}</h2>
   <p class="intro">{section.paragraph}</p>
-  <div class:list={['cards', { mosaic }]}>
-    {section.cards.map((card, position) => (
+  {cards.length > 0 && <div class:list={['cards', { mosaic }]}>
+    {cards.map((card, position) => (
       <article
         class:list={['card', position === darkCard ? 'is-dark' : 'glass-surface', {
           'has-art': card.art,
           lead: spans[position].rows === 2,
           wide: !mosaic && spans[position].columns >= 4,
-          'tablet-wide': position === section.cards.length - 1 && section.cards.length % 2 === 1,
+          'tablet-wide': position === cards.length - 1 && cards.length % 2 === 1,
         }]}
         style={`--columns:${spans[position].columns};--rows:${spans[position].rows}`}
       >
@@ -33,7 +35,7 @@ const darkCard = index % 2 === 0 ? 0 : section.cards.length - 1;
         </div>
       </article>
     ))}
-  </div>
+  </div>}
 </section>
 
 <style>

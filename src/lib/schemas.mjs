@@ -186,13 +186,16 @@ export const siteSchema = z.strictObject({
 export const utcSecond = z.iso.datetime({ precision: 0, message: 'Waktu harus UTC sampai detik, misalnya 2026-12-31T05:08:36Z.' });
 
 /** Heading, intro and bento cards; shared by articles, equipment, industries and pages. */
-const sectionsSchema = z.array(z.strictObject({
+const sectionSchema = z.strictObject({
   id: anchor,
   heading: filled,
   paragraph: filled,
   layout: z.enum(['zigzag', 'mosaic']).default('zigzag'),
   cards: z.array(z.strictObject({ heading: filled, text: filled, art: artSchema.optional(), action: actionSchema.optional() })).min(2),
-}));
+});
+const sectionsSchema = z.array(sectionSchema);
+/** On pages a section may be a heading and paragraph only. */
+const pageSectionsSchema = z.array(sectionSchema.extend({ cards: sectionSchema.shape.cards.optional() }));
 /** @param {{ id: string }[]} sections */
 const hasUniqueIds = (sections) => new Set(sections.map((section) => section.id)).size === sections.length;
 
@@ -209,7 +212,7 @@ export const pageSchema = z.strictObject({
   hero: z.strictObject({ title: filled, description: filled.optional(), image: imageSchema, imageBackdrop: z.boolean().default(false), art: artSchema.optional() }).optional(),
   relatedServiceIds: z.array(z.number().int().positive()).default([]),
   blocks: blocksSchema,
-  sections: sectionsSchema.min(1).refine(hasUniqueIds, 'ID bagian halaman harus unik.').optional(),
+  sections: pageSectionsSchema.min(1).refine(hasUniqueIds, 'ID bagian halaman harus unik.').optional(),
 }).superRefine((page, ctx) => {
   if (page.placeholder && (page.path === '/' || page.blocks.length > 0 || page.sections)) ctx.addIssue({ code: 'custom', path: ['placeholder'], message: 'Placeholder hanya untuk halaman kosong selain beranda.' });
   if (!page.placeholder && page.blocks.length === 0 && !page.hero) ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Halaman terbit memerlukan hero atau block konten.' });
