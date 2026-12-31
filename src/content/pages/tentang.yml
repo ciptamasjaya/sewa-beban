@@ -4,7 +4,7 @@ slug: tentang
 path: /tentang/
 draft: false
 publishedAt: "2026-12-30T17:56:31Z"
-updatedAt: "2026-12-31T08:59:53Z"
+updatedAt: "2026-12-31T09:06:33Z"
 placeholder: false
 seo:
   title: "Tentang PT. Nariza Teknik Inspeksi, Perusahaan Jasa K3"
@@ -49,13 +49,13 @@ sections:
       - heading: "Lingkungan kerja yang aman"
         text: "Ketiganya bersama-sama membentuk budaya keselamatan kerja di Indonesia."
   - id: pjk3-adalah
-    heading: "PJK3 adalah?"
+    heading: "PJK3 Adalah"
     paragraph: "PJK3 (Perusahaan Jasa Keselamatan dan Kesehatan Kerja) adalah badan usaha berizin resmi di Indonesia yang ditunjuk pemerintah melalui Kementerian Ketenagakerjaan (Kemnaker) untuk membantu perusahaan memenuhi syarat dan standar K3 sesuai peraturan perundang-undangan."
-  - id: peran-pjk3
-    heading: "Apa peran PJK3?"
-    paragraph: "Peran PJK3 diatur dalam Permenaker PER.04/MEN/1995. Peraturan ini melibatkan pihak lain di bidang K3 untuk membantu mencegah kecelakaan kerja."
-    layout: zigzag
+    layout: mosaic
     cards:
+      - heading: "Apa peran PJK3?"
+        text: "Peran PJK3 diatur dalam Permenaker PER.04/MEN/1995. Peraturan ini melibatkan pihak lain di bidang K3 untuk membantu mencegah kecelakaan kerja."
+        art: laporan-sertifikasi
       - heading: "Sejak perencanaan"
         text: "Lingkup PJK3 menurut peraturan dimulai dari konsultasi dan penelitian, lalu berlanjut ke pabrikasi, pemeliharaan, dan reparasi."
       - heading: "Pemeriksaan dan pengujian"
