@@ -1,0 +1,170 @@
+schemaVersion: 1
+id: 3001
+slug: panduan-uji-beban-crane
+draft: false
+publishedAt: "2026-12-31"
+title: "Panduan Uji Beban Crane"
+lead: "Rangkuman jadwal, tahapan, cara menghitung beban uji, pilihan alat, dan dokumen hasil uji beban crane, dengan acuan Permenaker Nomor 8 Tahun 2020."
+seo:
+  title: "Panduan Uji Beban Crane: Tahapan, Hitungan, dan Dokumen"
+  description: "Panduan uji beban crane sesuai Permenaker 8/2020: jadwal pengujian, uji dinamis 100% dan statis 110% atau 125%, cara menghitung beban uji, serta dokumennya."
+image:
+  src: /images/photos/artikel-panduan-uji-beban-crane.webp
+  alt: Ilustrasi penguji membaca alat ukur saat overhead crane menahan beban uji
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: tujuan
+    heading: "Mengapa crane perlu diuji beban?"
+    paragraph: "Crane yang tampak baik belum tentu masih sanggup menahan beban penuh. Uji beban memberi bukti langsung tentang perilaku struktur, rem, dan sistem angkat saat bekerja di bawah kendali tim penguji."
+    layout: mosaic
+    cards:
+      - heading: "Membuktikan kemampuan alat"
+        text: "Beban uji diketahui besarnya, sehingga hasilnya bisa dibandingkan dengan beban kerja aman. Penguji melihat apakah alat mengangkat, menahan, dan menurunkan beban tanpa kelainan."
+        art: uji-beban
+      - heading: "Menemukan masalah lebih awal"
+        text: "Rem yang selip atau lendutan berlebih lebih aman ditemukan saat pengujian daripada saat pekerjaan berjalan."
+      - heading: "Memenuhi kewajiban K3"
+        text: "Pemeriksaan dan pengujian pesawat angkat diwajibkan oleh Pasal 173 Permenaker 8/2020."
+      - heading: "Menjadi dasar keputusan"
+        text: "Hasil uji menjadi dasar untuk menyatakan alat layak dipakai, perlu diperbaiki, atau harus dihentikan sementara."
+  - id: jadwal
+    heading: "Kapan crane harus diperiksa dan diuji?"
+    paragraph: "Pasal 174 membagi pemeriksaan dan pengujian menjadi empat jenis. Masing-masing dipicu oleh kondisi yang berbeda, jadi catat riwayat alat agar tidak ada yang terlewat."
+    layout: zigzag
+    cards:
+      - heading: "Pengujian pertama"
+        text: "Dilakukan saat pembuatan, pemasangan atau perakitan, serta setelah perbaikan atau modifikasi. Berlaku juga untuk alat baru, impor, atau sewaan yang belum pernah diperiksa dan diuji."
+      - heading: "Pengujian berkala"
+        text: "Paling lambat dua tahun setelah pengujian pertama, lalu setiap satu tahun sekali."
+      - heading: "Pengujian khusus"
+        text: "Dilakukan setelah terjadi kecelakaan kerja, kebakaran, atau peledakan."
+      - heading: "Pengujian ulang"
+        text: "Dilakukan jika hasil pemeriksaan dan pengujian sebelumnya meragukan. Ketentuan pengujian pertama dan berkala tetap berlaku, kecuali untuk uji beban statis."
+  - id: tahapan
+    heading: "Apa saja yang diperiksa sebelum beban diangkat?"
+    paragraph: "Beban uji baru dipasang setelah kondisi alat dipastikan. Lima pemeriksaan berikut tercantum dalam Pasal 175 dan 176, dan dilakukan sebelum masuk ke uji beban dinamis dan statis."
+    layout: mosaic
+    cards:
+      - heading: "Pemeriksaan dokumen"
+        text: "Kumpulkan spesifikasi alat, tabel beban, buku manual, riwayat perawatan, dan surat keterangan sebelumnya. Dokumen ini menentukan besar beban uji."
+        art: laporan-sertifikasi
+      - heading: "Pemeriksaan visual"
+        text: "Cari retak, karat, kebocoran, tali baja putus, dan baut longgar."
+      - heading: "Pengukuran dimensi"
+        text: "Ukur bagian yang bisa aus atau berubah bentuk, seperti kait dan tali baja."
+      - heading: "Uji tidak merusak"
+        text: "Periksa komponen utama dan bagian penerima beban tanpa merusaknya."
+      - heading: "Uji fungsi"
+        text: "Jalankan semua gerakan, rem, dan pembatas tanpa beban lebih dulu."
+  - id: dinamis-statis
+    heading: "Apa beda uji beban dinamis dan statis?"
+    paragraph: "Keduanya saling melengkapi. Uji dinamis menilai alat saat bergerak, sedangkan uji statis menilai kekuatan alat saat menahan beban yang lebih besar dari kapasitas kerjanya."
+    layout: zigzag
+    cards:
+      - heading: "Uji dinamis: sampai 100%"
+        text: "Beban diberikan bertahap hingga 100% beban kerja aman. Penguji mengamati gerakan angkat dan turun, putaran, perpindahan, serta kerja rem."
+      - heading: "Uji statis: paling sedikit 110%"
+        text: "Berlaku untuk pesawat angkat pada umumnya, termasuk crane yang memiliki tabel beban. Beban ditahan sambil struktur diamati."
+      - heading: "Uji statis: paling sedikit 125%"
+        text: "Berlaku untuk crane yang menggunakan girder, seperti overhead dan gantry crane, atau crane yang tidak memiliki tabel beban."
+  - id: hitungan
+    heading: "Bagaimana menghitung beban uji?"
+    paragraph: "Rumus dasarnya adalah beban kerja aman dikali persentase uji. Contoh berikut hanya untuk memahami hitungannya; angka akhir ditetapkan penguji berdasarkan data dan konfigurasi alat."
+    layout: zigzag
+    cards:
+      - heading: "Overhead crane 10 ton"
+        text: "Uji dinamis bertahap sampai 10 ton. Karena memakai girder, uji statisnya paling sedikit 10 × 125% = 12,5 ton."
+        art: uji-beban
+      - heading: "Mobile crane"
+        text: "Jika tabel beban menunjukkan 10 ton pada konfigurasi uji, beban statisnya paling sedikit 10 × 110% = 11 ton."
+      - heading: "Konfigurasi menentukan"
+        text: "Kapasitas mobile crane berubah menurut panjang boom, radius, dan posisi outrigger. Pakai angka pada konfigurasi uji."
+      - heading: "Hitung juga alat bantu angkat"
+        text: "Berat sling, shackle, dan spreader ikut membebani crane. Masukkan berat alat bantu ke dalam perhitungan, lalu cocokkan dengan ketentuan pada tabel beban, agar total beban tidak melebihi rencana uji."
+  - id: media-beban
+    heading: "Beban uji apa yang sebaiknya dipakai?"
+    paragraph: "Pilihan beban uji bergantung pada besar beban, ruang, dan akses di lokasi. Beberapa jenis juga bisa digabung agar nilainya mendekati kebutuhan."
+    layout: mosaic
+    cards:
+      - heading: "Counterweight"
+        text: "Blok pemberat dengan berat nominal yang pasti, sehingga mudah disusun sampai mencapai nilai uji. Contohnya, 12,5 ton dapat dicapai dengan 10 ton, 2 ton, dan 500 kg. Siapkan akses truk dan lantai yang kuat."
+        art: counterweight
+        action: { label: "Lihat counterweight", href: "/services/counterweight/" }
+      - heading: "Water bag"
+        text: "Kantong diisi air di lokasi, sehingga ringan saat dikirim dan bebannya bisa naik bertahap. Perlu sumber air dan saluran buang."
+        action: { label: "Lihat water bag", href: "/services/water-bag/" }
+      - heading: "Load cell"
+        text: "Alat ini mengukur beban, bukan menjadi beban. Berguna untuk memantau nilai sebenarnya selama uji."
+        action: { label: "Lihat load cell", href: "/services/load-cell/" }
+      - heading: "Kombinasi"
+        text: "Counterweight menjadi beban dasar, water bag menambah sisanya, dan load cell memantau total beban yang diterima crane."
+  - id: persiapan
+    heading: "Bagaimana menyiapkan lokasi pengujian?"
+    paragraph: "Sebagian besar risiko uji beban bisa ditekan sebelum hari pelaksanaan. Tinjau lokasi bersama tim angkat dan pastikan setiap hal berikut sudah siap."
+    layout: zigzag
+    cards:
+      - heading: "Daya dukung tanah dan lantai"
+        text: "Pastikan permukaan sanggup menahan crane, beban uji, dan kendaraan pengangkut. Gunakan alas outrigger bila diperlukan."
+        art: mobile-crane
+      - heading: "Area steril"
+        text: "Pasang barikade dan larang orang berada di bawah atau di dekat beban."
+      - heading: "Alat bantu angkat"
+        text: "Periksa sling, shackle, dan kait. Kapasitasnya harus melebihi beban uji."
+      - heading: "Cuaca dan ruang bebas"
+        text: "Tunda bila angin melewati batas pabrikan. Periksa jarak ke kabel listrik."
+      - heading: "Akses pengiriman"
+        text: "Sesuaikan ukuran truk, jam masuk, dan tempat bongkar beban uji."
+  - id: petugas
+    heading: "Siapa yang berwenang menguji?"
+    paragraph: "Uji beban bukan pekerjaan yang bisa dilakukan sembarang orang. Permenaker 8/2020 menetapkan siapa yang boleh memeriksa dan menguji, serta lisensi bagi orang yang mengoperasikan alat."
+    layout: zigzag
+    cards:
+      - heading: "Penguji"
+        text: "Pasal 173 menyebut tiga pihak: Pengawas Ketenagakerjaan Spesialis K3, Penguji K3 yang kompeten, dan Ahli K3 Bidang Pesawat Angkat dan Pesawat Angkut."
+      - heading: "Operator"
+        text: "Menjalankan crane sesuai aba-aba dan rencana uji. Pasal 171 melarang pengusaha mempekerjakan operator tanpa Lisensi K3."
+      - heading: "Rigger atau juru ikat"
+        text: "Mengikat dan mengarahkan beban. Rigger juga wajib memiliki Lisensi K3 sesuai Pasal 171."
+        action: { label: "Lihat layanan rigger", href: "/services/rigger/" }
+  - id: dokumen
+    heading: "Dokumen apa yang terbit setelah pengujian?"
+    paragraph: "Pengujian selesai setelah hasilnya tertulis dan dilaporkan. Simpan semua dokumen berikut karena akan diperlukan pada pemeriksaan berikutnya."
+    layout: mosaic
+    cards:
+      - heading: "Laporan pemeriksaan dan pengujian"
+        text: "Berisi data alat, langkah yang dilakukan, besar beban, dan temuan. Pasal 180 mewajibkan hasilnya dilaporkan kepada instansi pengawasan ketenagakerjaan."
+        art: laporan-sertifikasi
+        action: { label: "Lihat layanan laporan", href: "/services/laporan-sertifikasi/" }
+      - heading: "Surat keterangan K3"
+        text: "Menyatakan alat memenuhi atau tidak memenuhi syarat K3. Surat ini diterbitkan oleh pejabat pengawasan, bukan oleh penyedia beban uji."
+      - heading: "Stiker pada alat"
+        text: "Pasal 182 mengatur stiker memenuhi atau tidak memenuhi syarat K3 yang dipasang pada setiap alat."
+  - id: penawaran
+    heading: "Data apa yang perlu disiapkan untuk penawaran?"
+    paragraph: "Data yang lengkap membuat kebutuhan beban dan armada bisa ditinjau lebih cepat. Siapkan empat hal ini sebelum menghubungi kami."
+    layout: zigzag
+    cards:
+      - heading: "Data alat"
+        text: "Jenis crane, merek, kapasitas, tahun, dan tabel beban. Sertakan foto pelat nama bila ada."
+        art: mobile-crane
+      - heading: "Beban uji"
+        text: "Nilai uji dinamis dan statis dari penguji Anda, atau kapasitas alat bila belum dihitung."
+        action: { label: "Lihat layanan uji beban", href: "/services/uji-beban/" }
+      - heading: "Lokasi dan akses"
+        text: "Alamat, kondisi jalan, ruang bongkar, dan sumber air bila memakai water bag."
+      - heading: "Jadwal"
+        text: "Tanggal uji, lama sewa, dan jam kerja di lokasi. Sampaikan juga batas waktu surat keterangan yang lama agar pengujian tidak terlambat."
+        action: { label: "Lihat semua layanan dan tarif", href: "/layanan/" }
+  - id: dasar-aturan
+    heading: "Aturan apa yang menjadi acuan?"
+    paragraph: "Isi panduan ini merangkum aturan agar mudah dipahami dan tidak menggantikan naskah resminya. Untuk keputusan di lapangan, gunakan naskah peraturan dan arahan penguji yang berwenang."
+    layout: zigzag
+    cards:
+      - heading: "Permenaker Nomor 8 Tahun 2020"
+        text: "Mengatur keselamatan dan kesehatan kerja pesawat angkat dan pesawat angkut. Jadwal dan tahapan uji ada di Pasal 173 sampai 178."
+        art: laporan-sertifikasi
+        action: { label: "Buka naskah di peraturan.go.id", href: "https://peraturan.go.id/id/permenaker-no-8-tahun-2020" }
+      - heading: "Petunjuk pabrikan"
+        text: "Tabel beban dan buku manual tetap menjadi batas pemakaian setiap alat."

@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { loadYaml } from '../src/lib/load-yaml.mjs';
-import { isSafeHref, navigationSchema, pageSchema, serviceSchema, siteSchema, themeSchema } from '../src/lib/schemas.mjs';
+import { getArticlePath } from '../src/lib/article-path.mjs';
+import { articleSchema, isSafeHref, navigationSchema, pageSchema, serviceSchema, siteSchema, themeSchema } from '../src/lib/schemas.mjs';
 import { serviceVariantsContentSchema } from '../src/lib/service-variant-schema.mjs';
 import { indexesDataSchema, pricingDataSchema, servicesDataSchema, variantsDataSchema, vendorsDataSchema } from '../src/lib/data-schema.mjs';
 
@@ -67,6 +68,7 @@ export async function validateContent(root = projectRoot) {
   const navigation = navigationSchema.parse(loadYaml(join(contentRoot, 'navigation.yml')));
   const pages = yamlFiles(join(contentRoot, 'pages')).map((file) => parseEntry(file, pageSchema));
   const serviceContents = yamlFiles(join(contentRoot, 'services')).map((file) => parseEntry(file, serviceSchema));
+  const articles = yamlFiles(join(contentRoot, 'articles')).map((file) => parseEntry(file, articleSchema));
   const variantContentEntry = parseEntry(join(contentRoot, 'service-variants', 'variants.yml'), serviceVariantsContentSchema);
   const servicesData = servicesDataSchema.parse(readJson(join(root, 'src/data/services.json')));
   const variantsData = variantsDataSchema.parse(readJson(join(root, 'src/data/variants.json')));
@@ -122,7 +124,7 @@ export async function validateContent(root = projectRoot) {
   }
 
   if (!pages.some(({ data }) => data.slug === 'home' && data.path === '/' && !data.draft)) throw new Error('Beranda terbit wajib ada.');
-  const records = [...pages, ...serviceContents];
+  const records = [...pages, ...serviceContents, ...articles];
   const allIds = new Set();
   const allSlugs = new Set();
   for (const { data, file } of records) {
@@ -136,24 +138,26 @@ export async function validateContent(root = projectRoot) {
   for (const record of records) {
     const { data, file } = record;
     if (basename(file, extname(file)) !== data.slug) throw new Error(`${file}: nama file harus cocok dengan slug.`);
-    const expected = pages.includes(record) ? (data.slug === 'home' ? '/' : `/${data.slug}/`) : servicesBySlug.get(data.slug)?.path;
+    const expected = pages.includes(record) ? (data.slug === 'home' ? '/' : `/${data.slug}/`) : articles.includes(record) ? getArticlePath(data.slug) : servicesBySlug.get(data.slug)?.path;
     if (data.path && data.path !== expected) throw new Error(`${file}: path harus ${expected}`);
     if (pages.includes(record)) paths.set(data.path, record);
-    anchorIds.set(expected, new Set(data.blocks.map((block) => block.id)));
+    anchorIds.set(expected, new Set((data.blocks ?? data.sections).map((block) => block.id)));
   }
   const publishedPaths = new Map([...paths].filter(([, record]) => !record.data.draft));
   for (const item of navigation.items) if (!publishedPaths.has(item.href)) throw new Error(`Navigasi menuju halaman yang tidak terbit: ${item.href}`);
   for (const record of pages) for (const id of record.data.relatedServiceIds) if (!services.some((service) => service.id === id)) throw new Error(`${record.file}: relatedServiceIds tidak merujuk layanan ${id}`);
-  for (const record of records) for (const block of record.data.blocks) if (block.type === 'services-bento') {
+  for (const record of [...pages, ...serviceContents]) for (const block of record.data.blocks) if (block.type === 'services-bento') {
     for (const id of block.serviceIds) if (!services.some((service) => service.id === id && !service.draft)) throw new Error(`${record.file}: block ${block.id} tidak merujuk layanan terbit ${id}`);
   }
   for (const record of pages) if (!record.data.draft) await validateNested(record.data, record, publishedPaths, publicRoot, anchorIds);
+  const linkablePaths = new Map([...publishedPaths, ...services.filter((service) => !service.draft).map((service) => [service.path, service]), ...articles.filter(({ data }) => !data.draft).map((record) => [getArticlePath(record.data.slug), record])]);
+  for (const record of articles) if (!record.data.draft) await validateNested(record.data, record, linkablePaths, publicRoot, anchorIds);
   for (const variant of variants) await validateNested(variant, { file: join(root, 'src/data/variants.json') }, publishedPaths, publicRoot, anchorIds);
   for (const surface of ['background', 'tertiary']) if (contrastRatio(theme.colors.primary, theme.colors[surface]) < 4.5) throw new Error(`Kontras primary pada ${surface} kurang dari 4.5:1.`);
-  return { site, pages: pages.length, services: services.length, variants: variants.length, vendors: vendorsData.vendors.length, pricing: pricingData.pricing.length };
+  return { site, pages: pages.length, articles: articles.length, services: services.length, variants: variants.length, vendors: vendorsData.vendors.length, pricing: pricingData.pricing.length };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const result = await validateContent();
-  console.log(`Konten valid: ${result.pages} halaman, ${result.services} layanan, ${result.variants} varian layanan, ${result.vendors} vendor, ${result.pricing} harga.`);
+  console.log(`Konten valid: ${result.pages} halaman, ${result.articles} artikel, ${result.services} layanan, ${result.variants} varian layanan, ${result.vendors} vendor, ${result.pricing} harga.`);
 }

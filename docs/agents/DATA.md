@@ -21,6 +21,7 @@ Services, variants, vendors and rates are split between authored text (YAML) and
 | Data | File |
 |---|---|
 | Service text, SEO, FAQ, process, glossary, blocks | `src/content/services/<slug>.yml` |
+| Article: lead, sections and cards | `src/content/articles/<slug>.yml` |
 | Service record: path, draft, vendor, relations, pricing reference, footer | `src/data/services.json` |
 | Variant text, SEO, image, specifications | `src/content/service-variants/variants.yml` |
 | Variant record: service, vendor, offer mode, capacity, pricing reference | `src/data/variants.json` |
@@ -32,3 +33,6 @@ Pages read these records through `src/lib/data-repository.mjs`. For additions an
 
 ## Counterweight pricing
 The owner-confirmed rate is the `counterweight` entry in `src/data/pricing.json`, the canonical source for all rates. Compute rental cost as total weight in kg / 1000 × `rate_per_ton` × rental days. Enforce the configured minimum duration and do not duplicate derived capacity prices. Standard operator/technician cost is included; transport and applicable overnight charges are separate. Late return after 17:00 incurs one additional rental day. Tax treatment and overnight billing unit remain unconfirmed; do not assume them. The base calculation is implemented in `src/lib/rental-price.mjs` and is used to display rates on the site.
+
+## Articles
+One file per article in `src/content/articles/`, rendered at `/artikel/<slug>/` and listed on `/artikel/`. The owner's structure: an h1 followed by one paragraph, then at least eight sections; each section is one h2, one paragraph and one bento grid of h3 cards. Do not add other h2 blocks to the article template. Verify legal references against the regulation and link the official text. Run `npm run og` after adding an article.

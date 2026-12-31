@@ -1,6 +1,6 @@
 # Daftar foto unik
 
-40 foto berbeda: satu untuk tiap layanan, varian, halaman utama, dan panorama. Simpan dengan nama file di bawah (`.jpg`, `.png`, atau `.webp`).
+41 foto berbeda: satu untuk tiap layanan, varian, halaman utama, dan panorama. Simpan dengan nama file di bawah (`.jpg`, `.png`, atau `.webp`).
 
 - Ukuran: **1600 x 1200 (4:3)**, kecuali `panorama` **2400 x 1350**.
 - Objek di tengah; tepi foto bisa terpotong pada layar tertentu.
@@ -265,4 +265,12 @@ Latar hero beranda, 2400×1350. Versi potret untuk HP dibuat otomatis.
 
 ```text
 Ultra wide industrial yard at golden hour, a large crane lifting a heavy stack of olive green rectangular steel counterweight blocks with four steel wire slings and shackles attached to lifting lugs, the suspended counterweight stack is large, sharp and clearly the main subject, placed slightly right of center at mid height, more counterweight blocks neatly stacked on timber on the ground at the right, crane hook block fully visible above the load, lower left area calm open yard for text overlay, warm orange sunset sky, no people, no landmarks. Photorealistic commercial photography, natural warm light, muted olive green and terracotta tones, accurate mechanical proportions, all important elements inside the middle 60 percent of the image height, no text, no lettering, no logo, no watermark.
+```
+
+### `artikel-panduan-uji-beban-crane`
+
+Foto artikel. Pola nama: `artikel-<slug>`.
+
+```text
+Static load test inside a bright factory hall: a yellow double girder overhead crane holds a stack of dark grey rectangular steel test weights about half a meter above the floor with four wire rope slings, a steel tension load cell is fitted between the crane hook and the slings, in the foreground at a safe distance behind a red and white barrier one fictional Indonesian inspection engineer reads a blank handheld indicator, seen from the side, nobody near or under the load, eye level, 35mm lens. All people wear the same uniform: long-sleeve slate grey work shirt with a pointed collar, bright red yoke across the shoulders, chest and upper back, a horizontal silver reflective stripe along the lower edge of the red yoke on chest and back, red panels running down the outer sleeves, a silver reflective band around each sleeve near the elbow, two buttoned chest pockets, a small plain white patch without text on the left chest, a small red-over-white Indonesian flag patch on one upper sleeve, black trousers, black safety shoes, plain white safety helmet with chin strap. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, subject centered with margin on all sides, no text, no lettering, no logo, no watermark.
 ```

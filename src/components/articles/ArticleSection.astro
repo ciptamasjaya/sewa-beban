@@ -1,0 +1,67 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import EquipmentArt from '../EquipmentArt.astro';
+import { mosaicSpans, zigzagSpans } from '../../lib/bento-layout.mjs';
+
+interface Props { section: CollectionEntry<'articles'>['data']['sections'][number]; index: number }
+const { section, index } = Astro.props;
+const mosaic = section.layout === 'mosaic';
+const spans = mosaic
+  ? mosaicSpans(section.cards.length)
+  : zigzagSpans(section.cards.length).map((columns) => ({ columns, rows: 1 }));
+const darkCard = index % 2 === 0 ? 0 : section.cards.length - 1;
+---
+<section id={section.id} class="section-shell" aria-labelledby={`${section.id}-title`}>
+  <h2 id={`${section.id}-title`}>{section.heading}</h2>
+  <p class="intro">{section.paragraph}</p>
+  <div class:list={['cards', { mosaic }]}>
+    {section.cards.map((card, position) => (
+      <article
+        class:list={['card', position === darkCard ? 'is-dark' : 'glass-surface', {
+          'has-art': card.art,
+          lead: spans[position].rows === 2,
+          wide: !mosaic && spans[position].columns >= 4,
+          'tablet-wide': position === section.cards.length - 1 && section.cards.length % 2 === 1,
+        }]}
+        style={`--columns:${spans[position].columns};--rows:${spans[position].rows}`}
+      >
+        {card.art && <div class="art"><EquipmentArt kind={card.art} /></div>}
+        <div class="copy">
+          <h3>{card.heading}</h3>
+          <p>{card.text}</p>
+          {card.action && <a href={card.action.href}>{card.action.label}</a>}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { scroll-margin-top: calc(var(--header-height) + 1rem); }
+  h2 { font-size: clamp(1.6rem, 1.2rem + 1.7vw, 2.5rem); line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
+  .intro { max-width: 68ch; margin: 0 0 1.5rem; line-height: 1.65; }
+  .cards { display: grid; gap: var(--bento-gap); grid-template-columns: minmax(0, 1fr); }
+  .card { display: flex; min-width: 0; flex-direction: column; gap: 1.25rem; padding: clamp(1.25rem, 2.2vw, 1.75rem); }
+  .is-dark { border-radius: var(--surface-radius); background: linear-gradient(140deg, var(--color-primary) 55%, color-mix(in srgb, var(--color-secondary) 60%, var(--color-primary))); box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-primary) 60%, transparent); color: var(--color-background); }
+  .art { height: 8rem; }
+  .copy { margin-block-start: auto; overflow-wrap: break-word; }
+  h3 { margin: 0; font-size: clamp(1.15rem, 1.05rem + .4vw, 1.4rem); line-height: 1.2; }
+  .copy p { max-width: 58ch; margin: .6rem 0 0; line-height: 1.6; }
+  a { display: inline-flex; min-height: 44px; align-items: center; margin-block-start: .5rem; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
+  .is-dark a:focus-visible { outline-color: var(--color-background); }
+  @media (min-width: 40rem) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tablet-wide { grid-column: span 2; }
+  }
+  @media (min-width: 64rem) {
+    .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .cards.mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cards > .card { grid-column: span var(--columns); grid-row: span var(--rows); }
+    .lead .art { flex: 1; min-height: 11rem; }
+    .lead h3 { font-size: 1.75rem; }
+    .lead p { font-size: 1.0625rem; }
+    .wide.has-art { flex-direction: row-reverse; align-items: stretch; }
+    .wide.has-art .art { flex: 0 1 40%; height: auto; min-height: 11rem; }
+    .wide.has-art .copy { flex: 1; }
+  }
+</style>

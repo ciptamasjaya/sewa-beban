@@ -154,6 +154,10 @@ export const siteSchema = z.strictObject({
     emailLabel: filled,
     areaServedLabel: filled,
     placeholderMessage: filled,
+    publishedLabel: filled,
+    breadcrumbLabel: filled,
+    articlesHeading: filled,
+    articlesIntro: filled,
     footer: z.strictObject({
       navigationLabel: filled,
       servicesLabel: filled,
@@ -235,4 +239,24 @@ export const themeSchema = z.strictObject({
     accent: hex,
     background: hex,
   }),
+});
+
+/** Every section renders as one h2, one paragraph and one bento grid of h3 cards. */
+export const articleSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  id: z.number().int().positive(),
+  slug,
+  draft: z.boolean(),
+  publishedAt: z.iso.date(),
+  title: filled.max(80),
+  lead: filled,
+  seo: seoSchema,
+  image: imageSchema,
+  sections: z.array(z.strictObject({
+    id: anchor,
+    heading: filled,
+    paragraph: filled,
+    layout: z.enum(['zigzag', 'mosaic']).default('zigzag'),
+    cards: z.array(z.strictObject({ heading: filled, text: filled, art: artSchema.optional(), action: actionSchema.optional() })).min(2),
+  })).min(8, 'Artikel memerlukan sedikitnya delapan bagian.').refine((sections) => new Set(sections.map((section) => section.id)).size === sections.length, 'ID bagian artikel harus unik.'),
 });

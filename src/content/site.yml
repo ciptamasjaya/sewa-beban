@@ -14,6 +14,10 @@ ui:
   emailLabel: "Email"
   areaServedLabel: "Area layanan"
   placeholderMessage: "Konten halaman ini sedang disiapkan."
+  publishedLabel: "Diterbitkan"
+  breadcrumbLabel: "Jejak halaman"
+  articlesHeading: "Panduan terbaru"
+  articlesIntro: "Pelajari dulu dasarnya sebelum menentukan beban uji, alat, dan jadwal pekerjaan."
   footer:
     navigationLabel: "Menu"
     servicesLabel: "Layanan"

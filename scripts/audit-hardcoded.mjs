@@ -21,7 +21,7 @@ function authoredStrings(value, parentKey = '') {
   return [];
 }
 
-const contentFiles = [join(root, 'src/content/site.yml'), ...files(join(root, 'src/content/pages'), ['.yml']), ...files(join(root, 'src/content/services'), ['.yml'])]
+const contentFiles = [join(root, 'src/content/site.yml'), ...files(join(root, 'src/content/pages'), ['.yml']), ...files(join(root, 'src/content/services'), ['.yml']), ...files(join(root, 'src/content/articles'), ['.yml'])]
   .filter((file) => !file.split('/').at(-1).startsWith('_'));
 const copy = [...new Set(contentFiles.flatMap((file) => authoredStrings(loadYaml(file))))];
 const renderingFiles = files(join(root, 'src'), ['.astro', '.css', '.ts', '.js', '.mjs']);

@@ -12,13 +12,14 @@ const sourceRoot = fileURLToPath(new URL('../', import.meta.url));
 async function fixture(fn) {
   const root = await mkdtemp(join(tmpdir(), 'sewa-beban-content-'));
   try {
-    for (const dir of ['src/content/pages', 'src/content/services', 'src/content/service-variants', 'src/data', 'public/images/placeholders']) await mkdir(join(root, dir), { recursive: true });
+    for (const dir of ['src/content/pages', 'src/content/services', 'src/content/articles', 'src/content/service-variants', 'src/data', 'public/images/placeholders']) await mkdir(join(root, dir), { recursive: true });
     for (const file of ['src/content/site.yml', 'src/content/navigation.yml', 'src/data/theme.yml', 'src/data/services.json', 'src/data/variants.json', 'src/data/vendors.json', 'src/data/pricing.json', 'src/data/indexes.json', 'src/content/service-variants/variants.yml']) {
       await cp(join(sourceRoot, file), join(root, file));
     }
     for (const file of await readdir(join(sourceRoot, 'src/content/pages'))) {
       if (file.endsWith('.yml')) await cp(join(sourceRoot, 'src/content/pages', file), join(root, 'src/content/pages', file));
     }
+    await cp(join(sourceRoot, 'src/content/articles'), join(root, 'src/content/articles'), { recursive: true });
     for (const file of await readdir(join(sourceRoot, 'src/content/services'))) {
       if (file.endsWith('.yml')) await cp(join(sourceRoot, 'src/content/services', file), join(root, 'src/content/services', file));
     }
@@ -154,4 +155,17 @@ test('bento layanan hanya merujuk layanan terbit', async () => fixture(async (ro
   page.blocks.find((block) => block.type === 'services-bento').serviceIds.push(999);
   await writeFile(home, YAML.stringify(page));
   await assert.rejects(validateContent(root), /tidak merujuk layanan terbit 999/);
+}));
+
+test('artikel menuntut delapan bagian dan tautan yang ada', async () => fixture(async (root) => {
+  const file = join(root, 'src/content/articles/panduan-uji-beban-crane.yml');
+  const article = YAML.parse(await readFile(file, 'utf8'));
+  const short = structuredClone(article);
+  short.sections.length = 7;
+  await writeFile(file, YAML.stringify(short));
+  await assert.rejects(validateContent(root), /delapan bagian/);
+  const broken = structuredClone(article);
+  broken.sections[0].cards[0].action = { label: 'Buka', href: '/services/tidak-ada/' };
+  await writeFile(file, YAML.stringify(broken));
+  await assert.rejects(validateContent(root), /tautan internal tidak ditemukan/);
 }));

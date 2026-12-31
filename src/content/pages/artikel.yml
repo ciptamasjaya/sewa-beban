@@ -3,13 +3,13 @@ id: 5
 slug: artikel
 path: /artikel/
 draft: false
-placeholder: true
+placeholder: false
 seo:
-  title: "Artikel"
-  description: "Informasi Artikel."
+  title: "Artikel dan Panduan Uji Beban"
+  description: "Panduan praktis tentang uji beban, alat pengujian, dan persiapan pekerjaan angkat."
 hero:
   title: "Artikel"
-  description: "Informasi Artikel."
+  description: "Panduan praktis tentang uji beban, alat pengujian, dan persiapan pekerjaan angkat."
   image:
     src: /images/photos/halaman-artikel.webp
     alt: Ilustrasi meja kerja dengan buku catatan, helm, dan jangka sorong
