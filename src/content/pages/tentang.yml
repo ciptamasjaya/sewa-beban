@@ -4,14 +4,14 @@ slug: tentang
 path: /tentang/
 draft: false
 publishedAt: "2026-12-30T17:56:31Z"
-updatedAt: "2026-12-31T04:35:00Z"
-placeholder: true
+updatedAt: "2026-12-31T08:55:11Z"
+placeholder: false
 seo:
-  title: "Tentang Kami"
-  description: "Informasi tentang PT. Nariza Teknik Inspeksi."
+  title: "Tentang PT. Nariza Teknik Inspeksi, Perusahaan Jasa K3"
+  description: "PT. Nariza Teknik Inspeksi adalah perusahaan jasa K3 yang memeriksa dan menguji peralatan teknik secara berkala untuk mengurangi risiko kecelakaan kerja."
 hero:
   title: "Tentang Kami"
-  description: "Informasi tentang PT. Nariza Teknik Inspeksi."
+  description: "PT. Nariza Teknik Inspeksi memeriksa dan menguji peralatan teknik secara berkala, agar alat tetap andal dan orang yang bekerja di sekitarnya tetap selamat."
   image:
     src: /images/photos/halaman-tentang.webp
     alt: Ilustrasi tim inspeksi membahas gambar kerja di lapangan
@@ -19,4 +19,60 @@ hero:
     height: 1086
     placeholder: false
   imageBackdrop: true
+relatedServiceIds: [2001, 1001, 1002, 1003, 2003]
 blocks: []
+sections:
+  - id: siapa-kami
+    heading: "Siapa kami?"
+    paragraph: "Kami adalah Perusahaan Jasa Keselamatan dan Kesehatan Kerja, atau PJK3. Pekerjaan kami memeriksa dan menguji peralatan teknik di tempat kerja sesuai peraturan yang berlaku."
+    layout: mosaic
+    cards:
+      - heading: "Pemeriksaan dan pengujian berkala"
+        text: "Peralatan teknik berubah kondisinya selama dipakai. Pemeriksaan berkala membantu menemukan masalah sebelum menjadi kecelakaan."
+        art: uji-beban
+        action:
+          label: "Lihat layanan uji beban"
+          href: /services/uji-beban/
+      - heading: "Berangkat dari praktik"
+        text: "PJK3 lahir dari para praktisi dan ahli yang bekerja sesuai bidangnya."
+      - heading: "Mengikuti peraturan"
+        text: "Undang-undang dan peraturan keselamatan kerja menjadi acuan setiap pekerjaan."
+  - id: mengapa-k3
+    heading: "Mengapa keselamatan kerja penting?"
+    paragraph: "Industri terus berkembang, dan pemilik usaha ingin pekerjanya aman, sehat, dan selamat. Keinginan itu perlu didukung alat yang andal dan orang yang terampil."
+    layout: zigzag
+    cards:
+      - heading: "Peralatan yang andal"
+        text: "Alat yang diperiksa dan diuji lebih aman dioperasikan setiap hari."
+      - heading: "Pekerja yang terampil dan sehat"
+        text: "Keterampilan dan kesehatan pekerja sama pentingnya dengan kondisi alat."
+      - heading: "Lingkungan kerja yang aman"
+        text: "Ketiganya bersama-sama membentuk budaya keselamatan kerja di Indonesia."
+  - id: peran-pjk3
+    heading: "Apa peran PJK3?"
+    paragraph: "Peran PJK3 diatur dalam Permenaker PER.04/MEN/1995. Peraturan ini melibatkan pihak lain di bidang K3 untuk membantu mencegah kecelakaan kerja."
+    layout: zigzag
+    cards:
+      - heading: "Sejak perencanaan"
+        text: "Lingkup PJK3 menurut peraturan dimulai dari konsultasi dan penelitian, lalu berlanjut ke pabrikasi, pemeliharaan, dan reparasi."
+      - heading: "Pemeriksaan dan pengujian"
+        text: "Bagian inilah yang menjadi bidang kerja kami."
+      - heading: "Audit dan pembinaan"
+        text: "Membantu perusahaan menilai dan memperbaiki penerapan K3."
+      - heading: "Bersama pengawas dan Ahli K3"
+        text: "Ahli K3 bekerja sesuai bidangnya dan ikut mendorong perusahaan menaati Undang-Undang Keselamatan Kerja. Tujuannya sama dengan pengawas ketenagakerjaan: mencegah kecelakaan."
+  - id: bekerja-sama
+    heading: "Bagaimana memulai kerja sama?"
+    paragraph: "Ceritakan alat yang ingin diperiksa atau diuji. Kami bantu menentukan kebutuhan pekerjaannya."
+    layout: zigzag
+    cards:
+      - heading: "Lihat layanan kami"
+        text: "Sewa beban uji, alat ukur, pengujian, dan laporan tersedia dalam satu daftar."
+        action:
+          label: "Buka daftar layanan"
+          href: /layanan/
+      - heading: "Kenali alat Anda"
+        text: "Baca cara kerja, risiko, dan uji beban untuk setiap jenis alat."
+        action:
+          label: "Buka halaman aplikasi"
+          href: /aplikasi/

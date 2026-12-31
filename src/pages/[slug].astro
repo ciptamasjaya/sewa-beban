@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BlockRenderer from '../components/BlockRenderer.astro';
+import ArticleSection from '../components/articles/ArticleSection.astro';
 import PageHero from '../components/PageHero.astro';
 import ContactBento from '../components/blocks/ContactBento.astro';
 import ServiceTiles from '../components/services/ServiceTiles.astro';
@@ -63,6 +64,7 @@ const action = { label: navigation.quoteLabel, href: `https://wa.me/${phone.repl
 <BaseLayout site={site} title={page.seo?.title} description={page.seo?.description} relatedServiceIds={page.relatedServiceIds}>
   <PageHero {...hero} facts={facts} action={action} />
   {page.blocks.length > 0 && <BlockRenderer blocks={page.blocks} site={site} />}
+  {page.sections?.map((section, index) => <ArticleSection section={section} index={index} />)}
   {page.slug === 'layanan' && <ServiceStorefront variants={variants} services={publishedServices} vendors={vendors} pricing={pricingEntries} site={site} navigation={navigation} />}
   {articles.length > 0 && <ServiceTiles id="articles-heading" heading={site.ui.articlesHeading} description={site.ui.articlesIntro} items={articles} />}
   {applications.length > 0 && <ServiceTiles id="applications-heading" heading={site.ui.applicationsHeading} description={site.ui.applicationsIntro} items={applications} />}

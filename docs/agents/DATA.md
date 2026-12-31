@@ -44,5 +44,8 @@ One file per machine in `src/content/applications/`, rendered at `/aplikasi/<slu
 ## Industry pages
 One file per industry in `src/content/industries/`, rendered at `/industri/<slug>/` and listed on `/industri/` and `/aplikasi/`. They use the equipment page schema. Title: "Uji Beban di <industri>"; alt and SEO description start with "Uji beban di <industri> adalah". Photos are named `industri-<slug>`.
 
+## Page sections
+A page may carry optional `sections` in the article section format (heading, one paragraph, bento cards), rendered after `blocks`. Tentang Kami uses them.
+
 ## Publication times
 Every page carries `publishedAt` and `updatedAt` in UTC to the second, unique across the site: the home and menu pages, services, variants, articles and equipment pages. Leave both out of a new entry and run `npm run stamp`: it dates new entries and moves `updatedAt` only when the content changed (hashes in `src/data/content-hashes.json`). A price or record change counts for the service and variant that show it, and a listing page (`aplikasi`, `artikel`, `layanan`) counts its entries. The validator `npm run check:dates` (also part of `check` and `build`) rejects missing, non-UTC, future, duplicate or reversed times and content changed without a stamp; the build fails when an indexed page has no time. The times feed the sitemap `lastmod` and the article JSON-LD; visible dates use `timeZone` from `site.yml`. The sitemap is served at `/sitemap.xml` and announced in `/robots.txt`; both follow `SITE_URL`.

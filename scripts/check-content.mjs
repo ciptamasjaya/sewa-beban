@@ -148,7 +148,7 @@ export async function validateContent(root = projectRoot) {
     const expected = pages.includes(record) ? (data.slug === 'home' ? '/' : `/${data.slug}/`) : articles.includes(record) ? getArticlePath(data.slug) : applications.includes(record) ? getApplicationPath(data.slug) : industries.includes(record) ? getIndustryPath(data.slug) : servicesBySlug.get(data.slug)?.path;
     if (data.path && data.path !== expected) throw new Error(`${file}: path harus ${expected}`);
     if (pages.includes(record)) paths.set(data.path, record);
-    anchorIds.set(expected, new Set((data.blocks ?? data.sections).map((block) => block.id)));
+    anchorIds.set(expected, new Set([...(data.blocks ?? []), ...(data.sections ?? [])].map((block) => block.id)));
   }
   const publishedPaths = new Map([...paths].filter(([, record]) => !record.data.draft));
   for (const item of navigation.items) if (!publishedPaths.has(item.href)) throw new Error(`Navigasi menuju halaman yang tidak terbit: ${item.href}`);
@@ -156,9 +156,8 @@ export async function validateContent(root = projectRoot) {
   for (const record of [...pages, ...serviceContents]) for (const block of record.data.blocks) if (block.type === 'services-bento') {
     for (const id of block.serviceIds) if (!services.some((service) => service.id === id && !service.draft)) throw new Error(`${record.file}: block ${block.id} tidak merujuk layanan terbit ${id}`);
   }
-  for (const record of pages) if (!record.data.draft) await validateNested(record.data, record, publishedPaths, publicRoot, anchorIds);
   const linkablePaths = new Map([...publishedPaths, ...services.filter((service) => !service.draft).map((service) => [service.path, service]), ...articles.filter(({ data }) => !data.draft).map((record) => [getArticlePath(record.data.slug), record]), ...applications.filter(({ data }) => !data.draft).map((record) => [getApplicationPath(record.data.slug), record]), ...industries.filter(({ data }) => !data.draft).map((record) => [getIndustryPath(record.data.slug), record])]);
-  for (const record of [...articles, ...applications, ...industries]) if (!record.data.draft) await validateNested(record.data, record, linkablePaths, publicRoot, anchorIds);
+  for (const record of [...pages, ...articles, ...applications, ...industries]) if (!record.data.draft) await validateNested(record.data, record, linkablePaths, publicRoot, anchorIds);
   for (const variant of variants) await validateNested(variant, { file: join(root, 'src/data/variants.json') }, publishedPaths, publicRoot, anchorIds);
   for (const surface of ['background', 'tertiary']) if (contrastRatio(theme.colors.primary, theme.colors[surface]) < 4.5) throw new Error(`Kontras primary pada ${surface} kurang dari 4.5:1.`);
   return { site, pages: pages.length, articles: articles.length, applications: applications.length, industries: industries.length, services: services.length, variants: variants.length, vendors: vendorsData.vendors.length, pricing: pricingData.pricing.length };
