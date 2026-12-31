@@ -43,3 +43,6 @@ Owner request: Bento and glass were barely noticeable; every page needs a hero. 
 The home page places two `services-bento` blocks between the hero and `#panorama`. Each lists `serviceIds`; titles, summaries and starting rates come from the service and pricing data. `layout` is `zigzag` (6 columns) or `mosaic` (4 columns, large lead card).
 
 To use a real parallax photo, save it under `public/images/projects/`, then set `src`, `alt`, the exact `width` and `height`, and `placeholder: false` on the `panorama` block in `home.yml`. Use a landscape photo of about 2400x1350 with the subject away from the lower-left panel; edges are cropped to leave room for movement.
+
+## Typography (2026-12-31)
+Owner feedback: the serif headings did not fit the theme. Georgia was missing on many devices and fell back to a Times-like face. The site now uses Archivo (SIL OFL 1.1) for all text, self-hosted at `src/assets/fonts/`; headings use its wide cut through `--font-heading-stretch`. This supersedes the serif/sans pairing in `docs/revisi-tipografi-visual.md`. Barlow and Space Grotesk were compared on the live home page and rejected as too light and too tech-oriented. Social preview images use the static files in `scripts/fonts/`.

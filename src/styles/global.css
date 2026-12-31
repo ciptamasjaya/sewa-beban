@@ -1,6 +1,17 @@
 @import "tailwindcss";
 
+/* Archivo, SIL Open Font License 1.1, self-hosted. Variable weight and width. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('../assets/fonts/archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
 :root {
+  --font-body: 'Archivo', system-ui, sans-serif;
+  --font-heading-stretch: 112%;
   color-scheme: light;
 }
 
@@ -13,28 +24,28 @@ html {
 body {
   margin: 0;
   min-width: 320px;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.65;
 }
 
 /* Typography scale: Tailwind preflight resets heading size and weight,
    so hierarchy is re-established here for components without their own scale.
-   Headings pair a serif stack against the sans body for clear contrast. */
+   Headings use the wide cut of the body family, like lettering on a rating plate. */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif;
-  font-weight: 700;
+  font-stretch: var(--font-heading-stretch);
+  font-weight: 750;
   line-height: 1.15;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem); }
-h2 { font-size: clamp(1.5rem, 1.15rem + 1.6vw, 2.5rem); }
-h3 { font-size: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem); }
+h1 { font-size: clamp(1.9rem, 1.3rem + 2.6vw, 3.25rem); }
+h2 { font-size: clamp(1.4rem, 1.1rem + 1.3vw, 2.15rem); }
+h3 { font-size: clamp(1.15rem, 1.05rem + 0.6vw, 1.5rem); }
 h4 { font-size: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem); }
 
 p {

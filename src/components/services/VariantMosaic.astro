@@ -55,11 +55,12 @@ const cards = items.map((item, index) => {
   .copy p { margin: .35rem 0 0; }
   .copy .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; margin: 0; font-size: .8125rem; font-variant-numeric: tabular-nums; }
   .mode { padding: .1rem .6rem; border-radius: 99px; background: var(--color-primary); color: var(--color-background); font-weight: 700; }
-  h3 { margin: .6rem 0 0; font-size: 1.3rem; }
+  h3 { margin: .6rem 0 0; font-size: 1.15rem; }
   .description { font-size: .9375rem; line-height: 1.5; }
   .vendor { font-size: .8125rem; }
   .copy .price { margin-block-start: .6rem; font-size: 1.0625rem; font-weight: 750; line-height: 1.35; }
   .card > .button { margin: .4rem; }
+  @media (max-width: 22.5rem) { .detail { grid-template-columns: 5rem minmax(0, 1fr); } .media { padding: .4rem; } .copy { padding: .6rem; } h3 { font-size: 1.05rem; } }
   @media (min-width: 40rem) {
     .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tablet-wide { grid-column: span 2; }
@@ -74,7 +75,7 @@ const cards = items.map((item, index) => {
     .mosaic > .lead .detail { grid-template-rows: minmax(16rem, 1fr) auto; }
     .lead .media { padding: 2rem; }
     .lead .media :global(svg) { max-height: 24rem; align-self: center; }
-    .lead h3 { font-size: 2.25rem; }
+    .lead h3 { font-size: 1.9rem; }
     .lead .copy .price { font-size: 1.375rem; }
   }
 </style>

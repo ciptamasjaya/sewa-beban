@@ -8,6 +8,7 @@ import MobileHeader from '../components/navigation/MobileHeader.astro';
 import DesktopHeader from '../components/navigation/DesktopHeader.astro';
 import BottomNav from '../components/navigation/BottomNav.astro';
 import LargeBrandFooter from '../components/navigation/LargeBrandFooter.astro';
+import fontUrl from '../assets/fonts/archivo.woff2?url';
 import '../styles/global.css';
 
 interface Props {
@@ -42,6 +43,7 @@ const themeStyle = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" sizes="64x64" href="/images/sewa-beban-64x64.png" />
     <link rel="apple-touch-icon" sizes="64x64" href="/images/sewa-beban-64x64.png" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {canonical && <link rel="canonical" href={canonical} />}

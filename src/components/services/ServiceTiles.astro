@@ -36,7 +36,7 @@ const isWide = (columns: number) => layout === 'mosaic' ? columns >= 2 : columns
   .tile { position: relative; display: grid; min-width: 0; grid-template-columns: 6rem minmax(0, 1fr); padding: .6rem; }
   .art { display: grid; overflow: hidden; padding: .75rem; border-radius: calc(var(--surface-radius) - .5rem); background: linear-gradient(145deg, color-mix(in srgb, var(--color-secondary) 38%, transparent), color-mix(in srgb, var(--color-tertiary) 70%, transparent)); }
   .copy { padding: .9rem; overflow-wrap: break-word; }
-  h3 { margin: 0; font-size: clamp(1.2rem, 1.05rem + .6vw, 1.6rem); }
+  h3 { margin: 0; font-size: clamp(1.1rem, 1rem + .4vw, 1.35rem); }
   h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--surface-radius); }
   h3 a:focus-visible { outline: none; }
   .tile:focus-within { outline: 3px solid var(--color-primary); outline-offset: 3px; }
@@ -55,9 +55,9 @@ const isWide = (columns: number) => layout === 'mosaic' ? columns >= 2 : columns
     .tiles > .lead { grid-template-rows: minmax(18rem, 1fr) auto; }
     .lead .art { padding: 2rem; }
     .lead .copy { padding: 1.5rem; }
-    .lead h3 { font-size: 2.25rem; }
+    .lead h3 { font-size: 1.9rem; }
     .tiles > .wide { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: minmax(15rem, 1fr); }
     .wide .copy { align-self: end; padding: 1.5rem; }
-    .wide h3 { font-size: 2rem; }
+    .wide h3 { font-size: 1.6rem; }
   }
 </style>
