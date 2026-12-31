@@ -33,7 +33,7 @@ export const imageSchema = z.strictObject({
 });
 
 /** Decorative schematic used when no real photo exists. */
-const artSchema = z.enum(['counterweight', 'water-bag', 'load-cell', 'los-bak', 'mobile-crane', 'uji-beban', 'rigger', 'laporan-sertifikasi', 'overhead-crane', 'tower-crane', 'forklift', 'gantry-crane', 'hoist-crane', 'crawler-crane', 'container-crane']);
+const artSchema = z.enum(['counterweight', 'water-bag', 'load-cell', 'los-bak', 'mobile-crane', 'uji-beban', 'rigger', 'laporan-sertifikasi', 'overhead-crane', 'tower-crane', 'forklift', 'gantry-crane', 'hoist-crane', 'jib-crane', 'crawler-crane', 'container-crane']);
 
 const actionSchema = z.strictObject({
   label: filled,
@@ -161,6 +161,8 @@ export const siteSchema = z.strictObject({
     articlesIntro: filled,
     applicationsHeading: filled,
     applicationsIntro: filled,
+    industriesHeading: filled,
+    industriesIntro: filled,
     footer: z.strictObject({
       navigationLabel: filled,
       servicesLabel: filled,
@@ -273,5 +275,5 @@ const articleShape = {
 };
 export const articleSchema = z.strictObject(articleShape);
 
-/** Equipment pages share the article structure and add two key facts for the hero. */
+/** Equipment and industry pages share the article structure and add two key facts for the hero. */
 export const applicationSchema = z.strictObject({ ...articleShape, facts: z.array(z.strictObject({ label: filled, value: filled })).length(2) });

@@ -1,0 +1,170 @@
+schemaVersion: 1
+id: 4009
+slug: jib-crane
+draft: false
+publishedAt: "2026-12-31T08:45:44Z"
+updatedAt: "2026-12-31T08:45:44Z"
+title: "Uji Beban pada Jib Crane"
+lead: "Uji beban pada jib crane adalah pengujian lengan, tiang, angkur, dan hoistnya saat menahan beban di berbagai posisi. Kenali dulu bentuk, momen, fondasi, dan perawatan alatnya."
+facts:
+  - label: "Kelompok alat"
+    value: "Keran angkat tetap"
+  - label: "Uji statis minimal"
+    value: "125% bila tanpa load chart"
+seo:
+  title: "Uji Beban pada Jib Crane: Lengan, Angkur, dan 125%"
+  description: "Uji beban pada jib crane adalah pengujian lengan, tiang, angkur, dan hoist di ujung jangkauan. Pelajari jenis, momen, fondasi, dan perawatannya."
+image:
+  src: /images/photos/aplikasi-jib-crane.webp
+  alt: Uji beban pada jib crane adalah pengujian lengan, tiang, dan angkurnya
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: pengertian
+    heading: "Apa itu jib crane?"
+    paragraph: "Jib crane adalah keran dengan satu lengan mendatar yang berputar pada tiang atau dinding. Alat ini melayani satu titik kerja, misalnya satu mesin atau satu meja perakitan."
+    layout: mosaic
+    cards:
+      - heading: "Jangkauan berbentuk lingkaran"
+        text: "Lengan berputar dan hoist bergerak di sepanjang lengan. Area kerjanya berupa lingkaran atau sebagian lingkaran di sekitar tiang."
+        art: jib-crane
+      - heading: "Pelengkap crane besar"
+        text: "Pekerjaan kecil tidak perlu menunggu overhead crane."
+        action: { label: "Pelajari overhead crane", href: "/aplikasi/overhead-crane/" }
+      - heading: "Selalu siap di tempat"
+        text: "Operator di mesin bisa mengangkat sendiri tanpa memindahkan alat."
+  - id: jenis
+    heading: "Jenis mana yang cocok untuk ruang Anda?"
+    paragraph: "Pilihannya bergantung pada apa yang tersedia: lantai yang kuat, dinding yang kuat, atau keduanya terbatas."
+    layout: zigzag
+    cards:
+      - heading: "Pillar jib crane"
+        text: "Berdiri di tiang sendiri di atas fondasi beton. Bisa berputar penuh dan tidak membebani bangunan, tetapi memerlukan ruang lantai untuk tiangnya."
+      - heading: "Wall jib crane"
+        text: "Menempel pada kolom atau dinding, dengan putaran sekitar setengah lingkaran."
+      - heading: "Articulating jib"
+        text: "Lengannya bersendi, sehingga bisa melewati halangan."
+      - heading: "Wall travelling jib"
+        text: "Berjalan di rel sepanjang dinding dan melayani beberapa stasiun kerja. Struktur bangunannya harus dihitung untuk beban yang berpindah."
+  - id: momen
+    heading: "Mengapa panjang lengan sangat menentukan?"
+    paragraph: "Beban di ujung lengan menarik tiang agar roboh. Besarnya gaya itu disebut momen, yaitu berat dikali jarak."
+    layout: mosaic
+    cards:
+      - heading: "Contoh hitungan"
+        text: "Beban 1 ton pada jarak 4 meter menghasilkan momen 4 ton-meter. Dengan lengan 6 meter, beban yang sama menghasilkan 6 ton-meter."
+        art: jib-crane
+      - heading: "Lengan ikut dihitung"
+        text: "Berat lengan dan hoist menambah momen di tiang."
+      - heading: "Jangan memperpanjang lengan"
+        text: "Tambahan satu meter mengubah gaya pada tiang, angkur, dan fondasi sekaligus."
+  - id: fondasi
+    heading: "Apa yang menahan crane agar tidak roboh?"
+    paragraph: "Pada jib crane, bagian yang paling kritis justru tersembunyi di lantai atau dinding. Permenaker 8/2020 mewajibkan pemasangannya ditambatkan kuat pada fondasi."
+    layout: zigzag
+    cards:
+      - heading: "Fondasi beton"
+        text: "Ukurannya dirancang dari momen, bukan dari berat beban saja. Lantai pabrik biasa belum tentu cukup tebal untuk menahan tiang."
+        art: counterweight
+      - heading: "Baut angkur"
+        text: "Dikencangkan sesuai petunjuk dan diperiksa secara berkala."
+      - heading: "Kolom bangunan"
+        text: "Wall jib menarik kolom ke samping, dan gaya itu harus disetujui perancang struktur."
+      - heading: "Tiang tetap tegak"
+        text: "Tiang yang miring membuat lengan berputar sendiri ke sisi rendah. Gejala ini mudah diuji dengan lengan kosong."
+  - id: memilih
+    heading: "Data apa yang menentukan pilihan?"
+    paragraph: "Ukur tempat kerja lebih dulu, lalu cari crane yang sesuai. Kapasitas yang terlalu besar membuat lengan berat didorong."
+    layout: zigzag
+    cards:
+      - heading: "Radius kerja"
+        text: "Jarak dari tiang ke titik angkat terjauh."
+      - heading: "Tinggi di bawah lengan"
+        text: "Sisakan ruang untuk hoist, sling, dan beban."
+      - heading: "Sudut putar"
+        text: "Periksa pipa, lampu, dan mesin di jalur lengan."
+  - id: pemakaian
+    heading: "Di mana jib crane banyak dipakai?"
+    paragraph: "Alat ini unggul pada pekerjaan pendek yang berulang puluhan kali sehari."
+    layout: zigzag
+    cards:
+      - heading: "Mesin bubut dan milling"
+        text: "Menaruh benda kerja ke cekam tanpa mengangkat dengan tangan. Operator bisa mengatur posisi dengan teliti."
+      - heading: "Perakitan"
+        text: "Memegang motor atau gearbox saat dipasang."
+      - heading: "Bongkar muat kecil"
+        text: "Memindahkan barang dari truk ke meja terima."
+      - heading: "Gudang dan area kirim"
+        text: "Membantu mengangkat barang yang bentuknya tidak cocok untuk garpu forklift, misalnya gulungan atau mesin tanpa palet."
+        action: { label: "Lihat uji beban di gudang", href: "/industri/gudang-logistik/" }
+  - id: operasi
+    heading: "Bagaimana cara memakainya dengan aman?"
+    paragraph: "Lengan sering digerakkan dengan tangan, sehingga operator berdiri dekat dengan beban. Posisi badan menjadi bagian dari keselamatan."
+    layout: mosaic
+    cards:
+      - heading: "Dorong, jangan tarik"
+        text: "Dorong beban dari samping dengan tangan di atas pusatnya. Jangan berdiri di antara beban dan mesin."
+        art: jib-crane
+      - heading: "Mulai dan berhenti pelan"
+        text: "Lengan memiliki momentum walaupun beban kecil."
+      - heading: "Angkat secukupnya"
+        text: "Beban rendah lebih mudah dikendalikan."
+      - heading: "Kunci setelah selesai"
+        text: "Putar lengan ke posisi parkir, naikkan kait, dan pastikan lengan tidak menghalangi jalur crane lain."
+  - id: kerusakan
+    heading: "Tanda kerusakan apa yang perlu dicari?"
+    paragraph: "Kerusakan jib crane sering terlihat dari cara lengannya bergerak. Uji tanpa beban sudah memberi banyak petunjuk."
+    layout: zigzag
+    cards:
+      - heading: "Lengan bergeser sendiri"
+        text: "Tiang tidak tegak, angkur kendur, atau bantalan aus. Hentikan pemakaian sampai penyebabnya diketahui."
+        art: jib-crane
+      - heading: "Putaran berat"
+        text: "Bantalan kering atau kotor."
+      - heading: "Retak di pangkal lengan"
+        text: "Periksa las di sambungan lengan dan tiang."
+      - heading: "Beton retak di sekitar angkur"
+        text: "Retak yang melebar menandakan fondasi menerima gaya lebih besar dari rencana. Tandai ujung retak agar perubahannya terlihat."
+  - id: perawatan
+    heading: "Bagaimana jadwal perawatannya?"
+    paragraph: "Alatnya sederhana, jadi sering terlupakan. Masukkan jib crane ke jadwal yang sama dengan crane utama."
+    layout: zigzag
+    cards:
+      - heading: "Sebelum dipakai"
+        text: "Coba putaran, rem hoist, limit switch, dan kunci kait."
+      - heading: "Berkala"
+        text: "Lumasi bantalan dan periksa kekencangan angkur."
+      - heading: "Hoist"
+        text: "Ikuti jadwal tali atau rantainya."
+        action: { label: "Pelajari hoist crane", href: "/aplikasi/hoist-crane/" }
+  - id: uji-beban
+    heading: "Bagaimana jib crane diuji beban?"
+    paragraph: "Titik uji terberat berada di ujung lengan. Lengan juga diputar agar setiap arah angkur ikut menerima beban."
+    layout: zigzag
+    cards:
+      - heading: "Contoh jib 1 ton"
+        text: "Uji dinamis sampai 1 ton. Uji statis 125% menjadi 1,25 ton: satu blok 1 ton, dua blok 100 kg, dan dua blok 25 kg."
+        art: counterweight
+        action: { label: "Lihat counterweight", href: "/services/counterweight/" }
+      - heading: "Contoh jib 500 kg"
+        text: "Nilainya 625 kg: 500 kg, 100 kg, dan 25 kg."
+      - heading: "Uji beberapa arah"
+        text: "Tahan beban di kiri, tengah, dan kanan putaran."
+      - heading: "Ukur lendutan ujung"
+        text: "Catat posisi ujung lengan sebelum, saat, dan setelah dibebani. Bandingkan dengan batas pabrikan, dan pastikan lengan kembali ke posisi semula."
+  - id: permintaan
+    heading: "Apa yang perlu disiapkan untuk penawaran?"
+    paragraph: "Jib crane biasanya berada di antara mesin, jadi akses beban uji perlu dipikirkan. Pengujiannya juga mudah digabung dengan crane lain di lokasi."
+    layout: zigzag
+    cards:
+      - heading: "Data alat"
+        text: "Kapasitas, panjang lengan, sudut putar, dan jenis pemasangan. Lampirkan foto tiang, angkur, dan pelat nama."
+        action: { label: "Lihat layanan uji beban", href: "/services/uji-beban/" }
+      - heading: "Jalan masuk"
+        text: "Lebar gang dan alat yang bisa membawa pemberat."
+      - heading: "Gambar fondasi"
+        text: "Sertakan bila masih ada."
+      - heading: "Jumlah unit"
+        text: "Blok kecil mudah dipindahkan dari satu stasiun ke stasiun berikutnya, sehingga beberapa jib bisa dijadwalkan pada hari yang sama."
+        action: { label: "Lihat counterweight", href: "/services/counterweight/" }

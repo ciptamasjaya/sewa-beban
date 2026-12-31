@@ -1,0 +1,177 @@
+schemaVersion: 1
+id: 5001
+slug: gudang-logistik
+draft: false
+publishedAt: "2026-12-31T08:45:43Z"
+updatedAt: "2026-12-31T08:45:43Z"
+title: "Uji Beban di Gudang dan Logistik"
+lead: "Uji beban di gudang dan logistik adalah pengujian forklift, stacker crane, hoist, dan alat angkat lain yang memindahkan barang setiap hari. Kenali alat, risiko, dan cara menjadwalkannya."
+facts:
+  - label: "Alat utama"
+    value: "Forklift dan stacker crane"
+  - label: "Uji berkala"
+    value: "Setiap tahun setelah uji berkala pertama"
+seo:
+  title: "Uji Beban di Gudang dan Logistik: Alat dan Jadwalnya"
+  description: "Uji beban di gudang dan logistik adalah pengujian forklift, stacker crane, dan hoist dengan beban nyata. Pelajari alat, risiko, dan jadwalnya."
+image:
+  src: /images/photos/industri-gudang-logistik.webp
+  alt: Uji beban di gudang dan logistik adalah pengujian forklift, stacker, dan hoist
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: alat
+    heading: "Alat angkat apa saja yang ada di gudang?"
+    paragraph: "Satu gudang bisa memiliki puluhan alat dengan cara kerja berbeda. Mulailah dengan mendata semuanya, termasuk yang jarang dipakai."
+    layout: mosaic
+    cards:
+      - heading: "Forklift"
+        text: "Alat paling umum untuk bongkar muat dan menyusun palet. Jenis dan kapasitasnya beragam, sehingga setiap unit perlu dicatat dengan nomor serinya."
+        art: forklift
+        action: { label: "Pelajari forklift", href: "/aplikasi/forklift/" }
+      - heading: "Reach truck"
+        text: "Bekerja di lorong sempit dan rak tinggi."
+      - heading: "Stacker crane"
+        text: "Berjalan di dalam lorong rak otomatis."
+      - heading: "Hand pallet"
+        text: "Kecil, tetapi tetap mengangkut beban berat."
+      - heading: "Hoist dan jib"
+        text: "Mengangkat barang tanpa palet di area khusus."
+        action: { label: "Pelajari jib crane", href: "/aplikasi/jib-crane/" }
+  - id: mengapa
+    heading: "Mengapa alat gudang perlu diuji?"
+    paragraph: "Alat gudang jarang mengangkat beban sangat berat, tetapi bekerja ribuan kali. Keausan datang perlahan dan mudah dianggap biasa."
+    layout: zigzag
+    cards:
+      - heading: "Orang bekerja sangat dekat"
+        text: "Pejalan kaki, pengemudi, dan petugas muat berada di area yang sama. Rem atau rantai yang lemah langsung membahayakan mereka."
+      - heading: "Barang berada di ketinggian"
+        text: "Kegagalan di rak atas menjatuhkan barang ke lorong."
+      - heading: "Operasi sulit berhenti"
+        text: "Satu alat rusak dapat menahan antrean truk."
+      - heading: "Kewajiban hukum"
+        text: "Permenaker 8/2020 mewajibkan pemeriksaan dan pengujian pesawat angkat dan angkut, termasuk unit sewaan yang belum pernah diuji."
+        action: { label: "Buka naskah Permenaker 8/2020", href: "https://peraturan.go.id/id/permenaker-no-8-tahun-2020" }
+  - id: jadwal
+    heading: "Kapan setiap alat harus diuji?"
+    paragraph: "Jadwalnya mengikuti umur dan riwayat alat, bukan tanggal pembukuan. Buat satu daftar jatuh tempo untuk seluruh gudang."
+    layout: zigzag
+    cards:
+      - heading: "Uji pertama"
+        text: "Saat alat baru dipasang, diperbaiki besar, dimodifikasi, atau belum pernah diuji."
+      - heading: "Uji berkala"
+        text: "Paling lambat dua tahun setelah uji pertama, lalu setiap tahun."
+      - heading: "Uji khusus"
+        text: "Setelah kecelakaan kerja, kebakaran, atau peledakan."
+  - id: nilai-uji
+    heading: "Berapa beban uji yang diperlukan?"
+    paragraph: "Nilai uji dihitung dari beban kerja aman setiap alat. Satu susunan beban sering bisa dipakai untuk beberapa unit."
+    layout: mosaic
+    cards:
+      - heading: "Forklift 2,5 ton"
+        text: "Uji statis minimal 110%, yaitu 2,75 ton. Susunannya 2 ton, 500 kg, dua blok 100 kg, dan dua blok 25 kg."
+        art: counterweight
+        action: { label: "Lihat counterweight", href: "/services/counterweight/" }
+      - heading: "Stacker crane 1 ton"
+        text: "Bila tidak memiliki load chart, 125% menjadi 1,25 ton."
+      - heading: "Hoist 2 ton"
+        text: "Dengan dasar 125%, nilainya 2,5 ton."
+        action: { label: "Pelajari hoist crane", href: "/aplikasi/hoist-crane/" }
+      - heading: "Kapasitas sesuai pelat"
+        text: "Forklift dengan attachment memakai angka pada pelat yang sesuai, bukan angka di brosur."
+  - id: armada
+    heading: "Bagaimana menguji banyak forklift sekaligus?"
+    paragraph: "Biaya terbesar sering berasal dari mengirim beban, bukan dari menguji satu unit. Kelompokkan alat agar satu pengiriman cukup."
+    layout: zigzag
+    cards:
+      - heading: "Kelompokkan menurut kapasitas"
+        text: "Mulai dari kelas terbesar, lalu kurangi blok untuk kelas berikutnya. Beban tidak perlu disusun ulang dari awal."
+        art: forklift
+      - heading: "Bagi menjadi gelombang"
+        text: "Sebagian unit tetap bekerja saat yang lain diuji."
+      - heading: "Siapkan unit lebih dulu"
+        text: "Perbaiki kebocoran dan ban aus sebelum hari uji."
+      - heading: "Tentukan satu area uji"
+        text: "Pilih lantai rata yang jauh dari dermaga muat. Beri barikade dan sediakan jalur pendek untuk uji rem."
+  - id: jalur
+    heading: "Bagaimana mengatur jalur di dalam gudang?"
+    paragraph: "Alat yang lulus uji tetap berbahaya di jalur yang buruk. Angka berikut berasal dari Permenaker 8/2020."
+    layout: zigzag
+    cards:
+      - heading: "Ruang samping"
+        text: "Paling sedikit 60 cm untuk satu arah dan 90 cm untuk dua arah."
+      - heading: "Garpu saat berjalan"
+        text: "Paling tinggi 15 cm dari lantai."
+      - heading: "Jarak antarkendaraan"
+        text: "Paling dekat 10 meter dari kendaraan di depan."
+  - id: lantai-rak
+    heading: "Apa hubungan lantai dan rak dengan alat?"
+    paragraph: "Forklift, lantai, dan rak bekerja sebagai satu sistem. Masalah pada salah satunya cepat merusak yang lain."
+    layout: mosaic
+    cards:
+      - heading: "Lantai rata"
+        text: "Pada rak tinggi, kemiringan kecil di lantai menjadi ayunan besar di ujung tiang. Periksa sambungan beton di lorong yang paling sering dilewati."
+        art: forklift
+      - heading: "Kaki rak"
+        text: "Pasang pelindung dan laporkan setiap benturan."
+      - heading: "Tanda beban rak"
+        text: "Kapasitas tiap tingkat harus terlihat dari kabin."
+      - heading: "Beban lantai"
+        text: "Hitung berat forklift, muatan, dan counterweight sebelum pengujian, terutama di lantai atas atau di atas ruang bawah tanah."
+  - id: dermaga-muat
+    heading: "Mengapa area bongkar muat paling berisiko?"
+    paragraph: "Truk, forklift, dan orang bertemu di tepi lantai yang tinggi. Sebagian besar kejadian di sini berawal dari komunikasi yang terputus."
+    layout: zigzag
+    cards:
+      - heading: "Truk bergerak terlalu cepat"
+        text: "Ganjal roda dan simpan kunci truk sampai pemuatan selesai. Pengemudi menunggu di tempat yang ditentukan."
+      - heading: "Pelat jembatan"
+        text: "Periksa kapasitas dan pengait dock leveler."
+      - heading: "Tepi dermaga"
+        text: "Tandai jelas dan beri penerangan."
+      - heading: "Gas buang"
+        text: "Forklift bermesin bakar dilarang bekerja di ruangan tertutup. Gunakan unit listrik untuk memuat di dalam kontainer dan gudang tertutup."
+  - id: personel
+    heading: "Siapa yang bertanggung jawab?"
+    paragraph: "Pengujian berjalan lancar bila setiap orang tahu bagiannya. Tunjuk satu penanggung jawab dari pihak gudang."
+    layout: zigzag
+    cards:
+      - heading: "Operator"
+        text: "Wajib memiliki Lisensi K3. Kelas II sampai 15 ton, kelas I di atasnya."
+      - heading: "Teknisi"
+        text: "Menyiapkan alat dan memperbaiki temuan."
+      - heading: "Penguji"
+        text: "Pengawas, Penguji K3, atau Ahli K3 bidang pesawat angkat dan angkut."
+  - id: media-beban
+    heading: "Beban uji apa yang cocok di dalam gudang?"
+    paragraph: "Ruang gudang kering, penuh barang, dan sering memiliki pintu terbatas. Kondisi ini membuat pemberat padat lebih praktis."
+    layout: zigzag
+    cards:
+      - heading: "Counterweight"
+        text: "Bisa diletakkan di garpu, disusun bertahap, dan tidak membasahi barang. Blok 25 sampai 500 kg memudahkan penyesuaian nilai."
+        art: counterweight
+        action: { label: "Lihat counterweight", href: "/services/counterweight/" }
+      - heading: "Jangan memakai barang gudang"
+        text: "Beratnya tidak pasti dan bisa rusak."
+      - heading: "Water bag"
+        text: "Lebih cocok untuk crane tinggi di luar ruangan."
+        action: { label: "Lihat water bag", href: "/services/water-bag/" }
+      - heading: "Load cell"
+        text: "Membantu memastikan nilai saat menguji hoist dan crane. Hasil bacanya bisa dimasukkan ke dalam laporan."
+        action: { label: "Lihat load cell", href: "/services/load-cell/" }
+  - id: permintaan
+    heading: "Apa yang dikirim untuk meminta penawaran?"
+    paragraph: "Daftar alat yang rapi membuat kebutuhan beban dan jumlah hari kerja bisa dihitung sejak awal."
+    layout: zigzag
+    cards:
+      - heading: "Daftar alat"
+        text: "Jenis, merek, kapasitas, load center, jumlah unit, dan tanggal uji terakhir. Satu lembar daftar sudah cukup untuk memulai."
+        action: { label: "Lihat layanan uji beban", href: "/services/uji-beban/" }
+      - heading: "Jam operasional"
+        text: "Sebutkan waktu paling sepi."
+      - heading: "Akses truk"
+        text: "Tinggi pintu, dermaga muat, dan batas jam masuk."
+      - heading: "Dokumen yang diinginkan"
+        text: "Sampaikan format laporan dan daftar unit agar hasil tiap alat mudah dicocokkan dengan nomor serinya."
+        action: { label: "Lihat layanan laporan", href: "/services/laporan-sertifikasi/" }

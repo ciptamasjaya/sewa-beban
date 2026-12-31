@@ -21,6 +21,8 @@ ui:
   articlesIntro: "Pelajari dulu dasarnya sebelum menentukan beban uji, alat, dan jadwal pekerjaan."
   applicationsHeading: "Kenali alatnya sebelum diuji"
   applicationsIntro: "Pilih jenis alat untuk mempelajari cara kerja, bagian, pemakaian, perawatan, dan uji bebannya."
+  industriesHeading: "Uji beban menurut industri"
+  industriesIntro: "Lihat alat angkat yang dipakai di bidang Anda, risikonya, dan cara menyiapkan pengujiannya."
   footer:
     navigationLabel: "Menu"
     servicesLabel: "Layanan"

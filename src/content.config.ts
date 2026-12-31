@@ -27,9 +27,13 @@ const applications = defineCollection({
   loader: glob({ pattern: ['**/*.yml', '!**/_*.yml'], base: './src/content/applications' }),
   schema: applicationSchema,
 });
+const industries = defineCollection({
+  loader: glob({ pattern: ['**/*.yml', '!**/_*.yml'], base: './src/content/industries' }),
+  schema: applicationSchema,
+});
 const serviceVariants = defineCollection({
   loader: glob({ pattern: 'variants.yml', base: './src/content/service-variants' }),
   schema: serviceVariantsContentSchema,
 });
 
-export const collections = { navigation, site, pages, services, articles, applications, serviceVariants };
+export const collections = { navigation, site, pages, services, articles, applications, industries, serviceVariants };

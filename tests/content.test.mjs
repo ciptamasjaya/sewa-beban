@@ -21,6 +21,7 @@ async function fixture(fn) {
       if (file.endsWith('.yml')) await cp(join(sourceRoot, 'src/content/pages', file), join(root, 'src/content/pages', file));
     }
     await cp(join(sourceRoot, 'src/content/applications'), join(root, 'src/content/applications'), { recursive: true });
+    await cp(join(sourceRoot, 'src/content/industries'), join(root, 'src/content/industries'), { recursive: true });
     await cp(join(sourceRoot, 'src/content/articles'), join(root, 'src/content/articles'), { recursive: true });
     for (const file of await readdir(join(sourceRoot, 'src/content/services'))) {
       if (file.endsWith('.yml')) await cp(join(sourceRoot, 'src/content/services', file), join(root, 'src/content/services', file));
@@ -184,7 +185,7 @@ test('halaman alat menuntut dua fakta dan slug yang unik', async () => fixture(a
 test('waktu terbit setiap halaman lengkap, UTC, unik, dan berurutan', async () => {
   const entries = getContentDates(sourceRoot);
   assert.deepEqual(findDateErrors(entries), []);
-  assert.ok(['/', '/layanan/', '/services/counterweight/', '/services/counterweight/25-kg/', '/aplikasi/forklift/'].every((path) => entries.some((entry) => entry.path === path)));
+  assert.ok(['/', '/layanan/', '/services/counterweight/', '/services/counterweight/25-kg/', '/aplikasi/forklift/', '/industri/gudang-logistik/'].every((path) => entries.some((entry) => entry.path === path)));
   const now = Date.parse('2027-01-02T00:00:00Z');
   const first = { path: '/a/', publishedAt: '2027-01-01T00:00:00Z', updatedAt: '2027-01-01T00:00:05Z' };
   const second = { path: '/b/', publishedAt: '2027-01-01T00:00:01Z', updatedAt: '2027-01-01T00:00:06Z' };

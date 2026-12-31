@@ -1,0 +1,13 @@
+---
+import { getCollection } from 'astro:content';
+import ArticlePage from '../../components/articles/ArticlePage.astro';
+import { getIndustryPath } from '../../lib/article-path.mjs';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('industries', ({ data }) => !data.draft);
+  return entries.map(({ data }) => ({ params: { slug: data.slug }, props: { industry: data } }));
+}
+
+const { industry } = Astro.props;
+---
+<ArticlePage article={industry} path={getIndustryPath(industry.slug)} listingSlug="industri" facts={industry.facts} />

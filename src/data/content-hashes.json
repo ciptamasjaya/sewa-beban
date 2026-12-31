@@ -1,8 +1,8 @@
 {
-  "pages/aplikasi": "19105591ff276576",
+  "pages/aplikasi": "20532f4791874157",
   "pages/artikel": "a5201140b633f7c6",
   "pages/home": "7c898ed1c106f005",
-  "pages/industri": "9287a08c23503367",
+  "pages/industri": "8bf063375d4c9212",
   "pages/kontak": "da4f7a67920bbb64",
   "pages/layanan": "2aedae78e038c462",
   "pages/tentang": "4c9b93c5b4776268",
@@ -48,7 +48,9 @@
   "applications/forklift": "902faf6891028a6b",
   "applications/gantry-crane": "180aa8c659562724",
   "applications/hoist-crane": "4ca507f6e7e97da0",
+  "applications/jib-crane": "ad8cdf31eacae8a2",
   "applications/mobile-crane": "f11cf194848e1f2a",
   "applications/overhead-crane": "22c8a93011343590",
-  "applications/tower-crane": "3ba9d05a65bfea57"
+  "applications/tower-crane": "3ba9d05a65bfea57",
+  "industries/gudang-logistik": "3001b1053a4b2fe0"
 }

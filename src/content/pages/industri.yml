@@ -4,18 +4,19 @@ slug: industri
 path: /industri/
 draft: false
 publishedAt: "2026-12-30T17:56:33Z"
-updatedAt: "2026-12-31T04:19:57Z"
-placeholder: true
+updatedAt: "2026-12-31T08:45:45Z"
+placeholder: false
 seo:
-  title: "Industri"
-  description: "Informasi Industri."
+  title: "Uji Beban Alat Angkat per Industri"
+  description: "Alat angkat di setiap bidang usaha, risiko di lapangan, dan cara menyiapkan uji bebannya."
 hero:
   title: "Industri"
-  description: "Informasi Industri."
+  description: "Alat angkat di setiap bidang usaha, risiko di lapangan, dan cara menyiapkan uji bebannya."
   image:
     src: /images/photos/halaman-industri.webp
     alt: Ilustrasi overhead crane di dalam pabrik baja
     width: 1448
     height: 1086
     placeholder: false
+  imageBackdrop: true
 blocks: []

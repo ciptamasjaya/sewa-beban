@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadYaml } from '../src/lib/load-yaml.mjs';
 import { getOgImagePath, getOgKey } from '../src/lib/og-path.mjs';
-import { getApplicationPath, getArticlePath } from '../src/lib/article-path.mjs';
+import { getApplicationPath, getArticlePath, getIndustryPath } from '../src/lib/article-path.mjs';
 import { getVariantDetailPath } from '../src/lib/variant-route.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -22,11 +22,13 @@ const pages = readdirSync(join(root, 'src/content/pages')).filter((file) => file
 
 const articles = readdirSync(join(root, 'src/content/articles')).filter((file) => file.endsWith('.yml') && !file.startsWith('_')).map((file) => content(`articles/${file}`)).filter((article) => !article.draft);
 const applications = readdirSync(join(root, 'src/content/applications')).filter((file) => file.endsWith('.yml') && !file.startsWith('_')).map((file) => content(`applications/${file}`)).filter((application) => !application.draft);
+const industries = readdirSync(join(root, 'src/content/industries')).filter((file) => file.endsWith('.yml') && !file.startsWith('_')).map((file) => content(`industries/${file}`)).filter((industry) => !industry.draft);
 
 const entries = [
   ...pages.map((page) => ({ path: page.path, title: page.hero?.title ?? page.seo?.title ?? site.legalName })),
   ...articles.map((article) => ({ path: getArticlePath(article.slug), title: article.title })),
   ...applications.map((application) => ({ path: getApplicationPath(application.slug), title: application.title })),
+  ...industries.map((industry) => ({ path: getIndustryPath(industry.slug), title: industry.title })),
   ...services.map((service) => ({ path: service.path, title: content(`services/${service.slug}.yml`).title })),
   ...variants.filter((variant) => services.some((service) => service.slug === variant.serviceSlug)).map((variant) => ({
     path: getVariantDetailPath(variant.serviceSlug, variant.slug),

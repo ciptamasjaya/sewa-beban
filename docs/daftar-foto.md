@@ -1,6 +1,6 @@
 # Daftar foto unik
 
-53 foto berbeda: satu untuk tiap layanan, varian, halaman utama, dan panorama. Simpan dengan nama file di bawah (`.jpg`, `.png`, atau `.webp`).
+55 foto berbeda: satu untuk tiap layanan, varian, halaman utama, dan panorama. Simpan dengan nama file di bawah (`.jpg`, `.png`, atau `.webp`).
 
 - Ukuran: **1600 x 1200 (4:3)**, kecuali `panorama` **2400 x 1350**.
 - Objek di tengah; tepi foto bisa terpotong pada layar tertentu.
@@ -345,4 +345,16 @@ A large olive green crawler crane with wide steel tracks, lattice boom, pendant 
 
 ```text
 A ship-to-shore container gantry crane on quay rails, tall portal legs, long boom over a moored container ship, trolley with spreader holding one plain unmarked terracotta container, plain unmarked containers on the deck, calm harbour in the morning, view from the quay at a safe distance, whole crane in frame, 28mm lens. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, the machine is the clear main subject, centered with margin on all sides, no text, no lettering, no numbers, no logo, no landmarks, no watermark.
+```
+
+### `industri-gudang-logistik`
+
+```text
+Wide view of a modern distribution warehouse: tall terracotta and green pallet racks on both sides, an automated single-mast stacker crane inside one aisle, an olive green reach truck parked at the aisle end, a clearly marked pedestrian lane, one fictional Indonesian supervisor walking in the pedestrian lane with a tablet, elevated three-quarter view, 24mm lens. All people wear the same uniform: long-sleeve slate grey work shirt with a pointed collar, bright red yoke across the shoulders, chest and upper back, a horizontal silver reflective stripe along the lower edge of the red yoke on chest and back, red panels running down the outer sleeves, a silver reflective band around each sleeve near the elbow, two buttoned chest pockets, a small plain white patch without text on the left chest, a small red-over-white Indonesian flag patch on one upper sleeve, black trousers, black safety shoes, plain white safety helmet with chin strap. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, clear main subject, centered with margin on all sides, no text, no lettering, no numbers, no logo, no landmarks, no watermark.
+```
+
+### `aplikasi-jib-crane`
+
+```text
+A pillar-mounted jib crane in a clean machine workshop: olive green steel column bolted to a concrete base with visible anchor bolts, long yellow horizontal boom, electric chain hoist on a trolley with hook and hanging push-button pendant, next to a lathe, no load, nobody present, eye level, whole crane in frame, 28mm lens. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, clear main subject, centered with margin on all sides, no text, no lettering, no numbers, no logo, no landmarks, no watermark.
 ```

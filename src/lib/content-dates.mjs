@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { getApplicationPath, getArticlePath } from './article-path.mjs';
+import { getApplicationPath, getArticlePath, getIndustryPath } from './article-path.mjs';
 import { loadYaml } from './load-yaml.mjs';
 import { getVariantDetailPath } from './variant-route.mjs';
 
@@ -23,6 +23,7 @@ export function getContentDates(root) {
     ...load('service-variants').flatMap(({ variants }) => variants).map((data) => entry(getVariantDetailPath(variantServices.get(data.sku), data.slug), data)),
     ...load('articles').map((data) => entry(getArticlePath(data.slug), data)),
     ...load('applications').map((data) => entry(getApplicationPath(data.slug), data)),
+    ...load('industries').map((data) => entry(getIndustryPath(data.slug), data)),
   ];
 }
 

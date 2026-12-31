@@ -34,15 +34,16 @@ const load = (directory, related = () => '') => readdirSync(join(root, 'src/cont
 
 const articles = load('articles');
 const applications = load('applications');
+const industries = load('industries');
 const serviceEntries = load('services', (slug) => recordText(services.find((service) => service.slug === slug)));
 const variantEntries = readFileSync(variantsFile, 'utf8').split(/^(?=  - sku: )/m).slice(1).map((text) => {
   const sku = text.match(/sku: (\S+)/)[1];
   return entry(`variants/${sku}`, variantsFile, text, recordText(variants.find((variant) => variant.sku === sku)));
 });
 // A listing page changes whenever the entries it lists change.
-const listed = { aplikasi: applications, artikel: articles, layanan: [...serviceEntries, ...variantEntries] };
+const listed = { aplikasi: [...applications, ...industries], industri: industries, artikel: articles, layanan: [...serviceEntries, ...variantEntries] };
 const pages = load('pages', (slug) => (listed[slug] ?? []).map(({ key, hash }) => key + hash).join());
-const entries = [...pages, ...serviceEntries, ...variantEntries, ...articles, ...applications];
+const entries = [...pages, ...serviceEntries, ...variantEntries, ...articles, ...applications, ...industries];
 
 const stale = entries.filter(({ key, hash, text }) => manifest[key] !== hash || !read(text, 'publishedAt') || !read(text, 'updatedAt'));
 const orphans = Object.keys(manifest).filter((key) => !entries.some((item) => item.key === key));

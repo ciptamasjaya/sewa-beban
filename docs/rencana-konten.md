@@ -6,9 +6,9 @@ Daftar halaman yang akan dibuat bertahap supaya selalu ada konten baru secara be
 
 | Jenis halaman | Rencana | Terbit |
 |---|---|---|
-| Alat | 50 | 8 |
-| Industri | 10 | 0 |
-| **Total** | **60** | **8** |
+| Alat | 50 | 9 |
+| Industri | 10 | 1 |
+| **Total** | **60** | **10** |
 
 Artikel panduan yang sudah terbit (di luar hitungan di atas): 5, tersimpan di `src/content/articles/`.
 
@@ -45,65 +45,66 @@ Kerjakan dari atas ke bawah. Urutan ini usulan awal berdasarkan perkiraan alat y
 | 3 | Alat | Tower crane | Konstruksi gedung | `/aplikasi/tower-crane/` | Uji Beban pada Tower Crane | terbit | 2026-12-31 |
 | 4 | Alat | Forklift | Gudang dan logistik | `/aplikasi/forklift/` | Uji Beban pada Forklift | terbit | 2026-12-31 |
 | 5 | Alat | Gantry crane | Jalan, jembatan, dan infrastruktur | `/aplikasi/gantry-crane/` | Uji Beban pada Gantry Crane | terbit | 2026-12-31 |
-| 6 | Industri | Gudang dan logistik | - | `/industri/gudang-logistik/` | Uji Beban Alat Angkat: Gudang dan logistik | rencana | - |
+| 6 | Industri | Gudang dan logistik | - | `/industri/gudang-logistik/` | Uji Beban di Gudang dan Logistik | terbit | 2026-12-31 |
 | 7 | Alat | Hoist crane | Pabrik dan manufaktur | `/aplikasi/hoist-crane/` | Uji Beban pada Hoist Crane | terbit | 2026-12-31 |
 | 8 | Alat | Crawler crane | Jalan, jembatan, dan infrastruktur | `/aplikasi/crawler-crane/` | Uji Beban pada Crawler Crane | terbit | 2026-12-31 |
 | 9 | Alat | Container crane | Pelabuhan dan terminal peti kemas | `/aplikasi/container-crane/` | Uji Beban pada Container Crane | terbit | 2026-12-31 |
-| 10 | Alat | Jib crane | Pabrik dan manufaktur | `/aplikasi/jib-crane/` | Uji Beban pada Jib Crane | rencana | - |
+| 10 | Alat | Jib crane | Pabrik dan manufaktur | `/aplikasi/jib-crane/` | Uji Beban pada Jib Crane | terbit | 2026-12-31 |
 | 11 | Alat | Truck crane | Konstruksi gedung | `/aplikasi/truck-crane/` | Uji Beban pada Truck Crane | rencana | - |
-| 12 | Industri | Konstruksi gedung | - | `/industri/konstruksi-gedung/` | Uji Beban Alat Angkat: Konstruksi gedung | rencana | - |
+| 12 | Industri | Konstruksi gedung | - | `/industri/konstruksi-gedung/` | Uji Beban di Konstruksi gedung | rencana | - |
 | 13 | Alat | Floating crane | Perkapalan, galangan, dan pekerjaan laut | `/aplikasi/floating-crane/` | Uji Beban pada Floating Crane | rencana | - |
 | 14 | Alat | Pedestal crane | Migas dan jaringan pipa | `/aplikasi/pedestal-crane/` | Uji Beban pada Pedestal Crane | rencana | - |
 | 15 | Alat | Monorail crane | Pabrik dan manufaktur | `/aplikasi/monorail-crane/` | Uji Beban pada Monorail Crane | rencana | - |
 | 16 | Alat | Rubber tire gantry crane | Pelabuhan dan terminal peti kemas | `/aplikasi/rubber-tire-gantry-crane/` | Uji Beban pada Rubber Tire Gantry Crane | rencana | - |
 | 17 | Alat | Gondola | Pengelolaan dan perawatan gedung | `/aplikasi/gondola/` | Uji Beban pada Gondola | rencana | - |
-| 18 | Industri | Pabrik dan manufaktur | - | `/industri/pabrik-manufaktur/` | Uji Beban Alat Angkat: Pabrik dan manufaktur | rencana | - |
+| 18 | Industri | Pabrik dan manufaktur | - | `/industri/pabrik-manufaktur/` | Uji Beban di Pabrik dan manufaktur | rencana | - |
 | 19 | Alat | Boomlift | Pengelolaan dan perawatan gedung | `/aplikasi/boomlift/` | Uji Beban pada Boomlift | rencana | - |
 | 20 | Alat | Overhead travelling crane | Pabrik dan manufaktur | `/aplikasi/overhead-travelling-crane/` | Uji Beban pada Overhead Travelling Crane | rencana | - |
 | 21 | Alat | Stacker crane | Gudang dan logistik | `/aplikasi/stacker-crane/` | Uji Beban pada Stacker Crane | rencana | - |
 | 22 | Alat | Hydraulic crane | Konstruksi gedung | `/aplikasi/hydraulic-crane/` | Uji Beban pada Hydraulic Crane | rencana | - |
 | 23 | Alat | Launcher gantry crane | Jalan, jembatan, dan infrastruktur | `/aplikasi/launcher-gantry-crane/` | Uji Beban pada Launcher Gantry Crane | rencana | - |
-| 24 | Industri | Pengelolaan dan perawatan gedung | - | `/industri/perawatan-gedung/` | Uji Beban Alat Angkat: Pengelolaan dan perawatan gedung | rencana | - |
+| 24 | Industri | Pengelolaan dan perawatan gedung | - | `/industri/perawatan-gedung/` | Uji Beban di Pengelolaan dan perawatan gedung | rencana | - |
 | 25 | Alat | Rail mounted gantry crane | Pelabuhan dan terminal peti kemas | `/aplikasi/rail-mounted-gantry-crane/` | Uji Beban pada Rail Mounted Gantry Crane | rencana | - |
 | 26 | Alat | Ship crane | Perkapalan, galangan, dan pekerjaan laut | `/aplikasi/ship-crane/` | Uji Beban pada Ship Crane | rencana | - |
 | 27 | Alat | Side boom crane | Migas dan jaringan pipa | `/aplikasi/side-boom-crane/` | Uji Beban pada Side Boom Crane | rencana | - |
 | 28 | Alat | Lokomotif crane | Perkeretaapian | `/aplikasi/lokomotif-crane/` | Uji Beban pada Lokomotif Crane | rencana | - |
 | 29 | Alat | Scissor lift | Pengelolaan dan perawatan gedung | `/aplikasi/scissor-lift/` | Uji Beban pada Scissor Lift | rencana | - |
-| 30 | Industri | Perkeretaapian | - | `/industri/perkeretaapian/` | Uji Beban Alat Angkat: Perkeretaapian | rencana | - |
+| 30 | Industri | Perkeretaapian | - | `/industri/perkeretaapian/` | Uji Beban di Perkeretaapian | rencana | - |
 | 31 | Alat | Car lift | Bengkel dan otomotif | `/aplikasi/car-lift/` | Uji Beban pada Car Lift | rencana | - |
 | 32 | Alat | Semi gantry crane | Pabrik dan manufaktur | `/aplikasi/semi-gantry-crane/` | Uji Beban pada Semi Gantry Crane | rencana | - |
 | 33 | Alat | Spider crane | Konstruksi gedung | `/aplikasi/spider-crane/` | Uji Beban pada Spider Crane | rencana | - |
 | 34 | Alat | Roller gantry crane | Jalan, jembatan, dan infrastruktur | `/aplikasi/roller-gantry-crane/` | Uji Beban pada Roller Gantry Crane | rencana | - |
 | 35 | Alat | Ship unloader crane | Pelabuhan dan terminal peti kemas | `/aplikasi/ship-unloader-crane/` | Uji Beban pada Ship Unloader Crane | rencana | - |
-| 36 | Industri | Migas dan jaringan pipa | - | `/industri/migas-pipa/` | Uji Beban Alat Angkat: Migas dan jaringan pipa | rencana | - |
+| 36 | Industri | Migas dan jaringan pipa | - | `/industri/migas-pipa/` | Uji Beban di Migas dan jaringan pipa | rencana | - |
 | 37 | Alat | Barge crane | Perkapalan, galangan, dan pekerjaan laut | `/aplikasi/barge-crane/` | Uji Beban pada Barge Crane | rencana | - |
 | 38 | Alat | Tractor crane | Migas dan jaringan pipa | `/aplikasi/tractor-crane/` | Uji Beban pada Tractor Crane | rencana | - |
 | 39 | Alat | Dongkrak hidraulik | Bengkel dan otomotif | `/aplikasi/dongkrak-hidraulik/` | Uji Beban pada Dongkrak Hidraulik | rencana | - |
 | 40 | Alat | Wall crane | Pabrik dan manufaktur | `/aplikasi/wall-crane/` | Uji Beban pada Wall Crane | rencana | - |
 | 41 | Alat | Passenger hoist | Konstruksi gedung | `/aplikasi/passenger-hoist/` | Uji Beban pada Passenger Hoist | rencana | - |
-| 42 | Industri | Bengkel dan otomotif | - | `/industri/bengkel-otomotif/` | Uji Beban Alat Angkat: Bengkel dan otomotif | rencana | - |
+| 42 | Industri | Bengkel dan otomotif | - | `/industri/bengkel-otomotif/` | Uji Beban di Bengkel dan otomotif | rencana | - |
 | 43 | Alat | Derrick crane | Jalan, jembatan, dan infrastruktur | `/aplikasi/derrick-crane/` | Uji Beban pada Derrick Crane | rencana | - |
 | 44 | Alat | Gantry luffing crane | Pelabuhan dan terminal peti kemas | `/aplikasi/gantry-luffing-crane/` | Uji Beban pada Gantry Luffing Crane | rencana | - |
 | 45 | Alat | Ponton crane | Perkapalan, galangan, dan pekerjaan laut | `/aplikasi/ponton-crane/` | Uji Beban pada Ponton Crane | rencana | - |
 | 46 | Alat | Chain block | Pabrik dan manufaktur | `/aplikasi/chain-block/` | Uji Beban pada Chain Block | rencana | - |
 | 47 | Alat | Telehandler | Konstruksi gedung | `/aplikasi/telehandler/` | Uji Beban pada Telehandler | rencana | - |
-| 48 | Industri | Jalan, jembatan, dan infrastruktur | - | `/industri/infrastruktur/` | Uji Beban Alat Angkat: Jalan, jembatan, dan infrastruktur | rencana | - |
+| 48 | Industri | Jalan, jembatan, dan infrastruktur | - | `/industri/infrastruktur/` | Uji Beban di Jalan, jembatan, dan infrastruktur | rencana | - |
 | 49 | Alat | Mesin pancang | Jalan, jembatan, dan infrastruktur | `/aplikasi/mesin-pancang/` | Uji Beban pada Mesin Pancang | rencana | - |
 | 50 | Alat | Portal crane | Pelabuhan dan terminal peti kemas | `/aplikasi/portal-crane/` | Uji Beban pada Portal Crane | rencana | - |
 | 51 | Alat | Floating ship crane | Perkapalan, galangan, dan pekerjaan laut | `/aplikasi/floating-ship-crane/` | Uji Beban pada Floating Ship Crane | rencana | - |
 | 52 | Alat | Robotik | Pabrik dan manufaktur | `/aplikasi/robotik/` | Uji Beban pada Robotik | rencana | - |
 | 53 | Alat | Cargo crane | Pelabuhan dan terminal peti kemas | `/aplikasi/cargo-crane/` | Uji Beban pada Cargo Crane | rencana | - |
-| 54 | Industri | Pelabuhan dan terminal peti kemas | - | `/industri/pelabuhan/` | Uji Beban Alat Angkat: Pelabuhan dan terminal peti kemas | rencana | - |
+| 54 | Industri | Pelabuhan dan terminal peti kemas | - | `/industri/pelabuhan/` | Uji Beban di Pelabuhan dan terminal peti kemas | rencana | - |
 | 55 | Alat | Floating derricks crane | Perkapalan, galangan, dan pekerjaan laut | `/aplikasi/floating-derricks-crane/` | Uji Beban pada Floating Derricks Crane | rencana | - |
 | 56 | Alat | Reach stacker | Pelabuhan dan terminal peti kemas | `/aplikasi/reach-stacker/` | Uji Beban pada Reach Stacker | rencana | - |
 | 57 | Alat | Derrick ship crane | Perkapalan, galangan, dan pekerjaan laut | `/aplikasi/derrick-ship-crane/` | Uji Beban pada Derrick Ship Crane | rencana | - |
 | 58 | Alat | Dredging crane | Perkapalan, galangan, dan pekerjaan laut | `/aplikasi/dredging-crane/` | Uji Beban pada Dredging Crane | rencana | - |
 | 59 | Alat | Lier | Perkapalan, galangan, dan pekerjaan laut | `/aplikasi/lier/` | Uji Beban pada Lier | rencana | - |
-| 60 | Industri | Perkapalan, galangan, dan pekerjaan laut | - | `/industri/perkapalan-galangan/` | Uji Beban Alat Angkat: Perkapalan, galangan, dan pekerjaan laut | rencana | - |
+| 60 | Industri | Perkapalan, galangan, dan pekerjaan laut | - | `/industri/perkapalan-galangan/` | Uji Beban di Perkapalan, galangan, dan pekerjaan laut | rencana | - |
 
 ## Syarat setiap halaman
 
 - Judul (h1): "Uji Beban pada <nama alat>".
+- Halaman industri memakai "Uji Beban di <nama industri>", dengan pola alt dan deskripsi yang sama.
 - Alt gambar: "Uji beban pada <nama alat> adalah ..." versi pendek.
 - Deskripsi SEO dan paragraf pembuka: "Uji beban pada <nama alat> adalah ..." versi panjang; deskripsi SEO paling panjang 160 karakter.
 - Bahas alatnya secara rinci (cara kerja, bagian, jenis, spesifikasi, pemakaian, kerusakan, perawatan), bukan hanya uji bebannya.
