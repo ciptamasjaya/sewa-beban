@@ -1,0 +1,145 @@
+schemaVersion: 1
+id: 3003
+slug: cara-menghitung-beban-uji-overhead-crane
+draft: false
+publishedAt: "2026-12-31"
+title: "Menghitung Beban Uji Overhead Crane"
+lead: "Langkah menghitung beban uji dinamis dan statis overhead crane, lengkap dengan contoh kapasitas 3 sampai 50 ton dan susunan bebannya."
+seo:
+  title: "Cara Menghitung Beban Uji Overhead Crane dan Contohnya"
+  description: "Cara menghitung beban uji overhead crane: dinamis 100% dan statis 125% sesuai Permenaker 8/2020, dengan contoh 3, 5, 10, 20, dan 50 ton."
+image:
+  src: /images/photos/artikel-cara-menghitung-beban-uji-overhead-crane.webp
+  alt: Ilustrasi engineer menghitung beban uji dengan latar overhead crane di pabrik
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: data-awal
+    heading: "Data apa yang diperlukan?"
+    paragraph: "Hitungan yang benar dimulai dari data alat yang benar. Kumpulkan data berikut dari pelat nama, buku manual, dan surat keterangan terakhir."
+    layout: mosaic
+    cards:
+      - heading: "Beban kerja aman"
+        text: "Biasanya tertulis sebagai SWL atau WLL pada girder dan pelat nama. Inilah angka dasar untuk semua hitungan berikutnya."
+        art: laporan-sertifikasi
+      - heading: "Jenis dan jumlah hoist"
+        text: "Satu crane bisa memiliki lebih dari satu hoist dengan kapasitas berbeda."
+      - heading: "Panjang bentang"
+        text: "Diperlukan untuk menilai lendutan girder."
+      - heading: "Riwayat perubahan"
+        text: "Perbaikan atau modifikasi dapat mengubah kapasitas alat dan mewajibkan pengujian lagi sebelum dipakai."
+  - id: rumus
+    heading: "Apa rumus dasarnya?"
+    paragraph: "Permenaker 8/2020 menetapkan persentase uji terhadap beban kerja aman. Untuk overhead crane, dua angka inilah yang dipakai."
+    layout: zigzag
+    cards:
+      - heading: "Uji dinamis: sampai 100%"
+        text: "Beban kerja aman dikali 100%. Beban diberikan bertahap sambil semua gerakan crane dijalankan."
+        art: uji-beban
+      - heading: "Uji statis: minimal 125%"
+        text: "Beban kerja aman dikali 125%, karena overhead crane menggunakan girder."
+  - id: contoh-kecil
+    heading: "Contoh untuk crane 3 dan 5 ton"
+    paragraph: "Pada kapasitas kecil, selisih beberapa ratus kilogram sudah berarti. Blok kecil membantu mencapai nilai yang tepat."
+    layout: zigzag
+    cards:
+      - heading: "Crane 3 ton"
+        text: "Uji dinamis sampai 3 ton dan uji statis minimal 3,75 ton. Contoh susunan: satu blok 3 ton, satu blok 500 kg, dua blok 100 kg, dan dua blok 25 kg."
+        art: counterweight
+      - heading: "Crane 5 ton"
+        text: "Uji dinamis sampai 5 ton dan uji statis minimal 6,25 ton. Contoh: 5 ton, 1 ton, dua blok 100 kg, dan dua blok 25 kg."
+  - id: contoh-besar
+    heading: "Contoh untuk crane 10 sampai 50 ton"
+    paragraph: "Pada kapasitas besar, jumlah pengangkutan menjadi pertimbangan utama. Bandingkan pemberat padat dengan water bag."
+    layout: mosaic
+    cards:
+      - heading: "Crane 10 ton"
+        text: "Uji dinamis sampai 10 ton dan uji statis minimal 12,5 ton. Contoh susunan: satu blok 10 ton, satu blok 2 ton, dan satu blok 500 kg."
+        art: counterweight
+        action: { label: "Lihat counterweight", href: "/services/counterweight/" }
+      - heading: "Crane 20 ton"
+        text: "Uji statis minimal 25 ton. Contoh: dua blok 10 ton dan satu blok 5 ton, atau satu water bag 25 ton bila ruang angkatnya cukup."
+      - heading: "Crane 50 ton"
+        text: "Uji statis minimal 62,5 ton. Contoh: water bag 50 ton ditambah pemberat 10 ton, 2 ton, dan 500 kg."
+        action: { label: "Lihat water bag", href: "/services/water-bag/" }
+  - id: alat-bantu
+    heading: "Apakah alat bantu angkat ikut dihitung?"
+    paragraph: "Ya. Semua yang tergantung di bawah kait ikut membebani crane, jadi beratnya harus masuk ke dalam total."
+    layout: zigzag
+    cards:
+      - heading: "Sling dan shackle"
+        text: "Lihat berat pada katalog pabrikan atau timbang langsung."
+      - heading: "Spreader beam"
+        text: "Bobotnya bisa ratusan kilogram, sehingga pengaruhnya besar pada crane kecil."
+      - heading: "Kantong water bag"
+        text: "Bobot kosong menurut data referensi berkisar 110 sampai 450 kg."
+  - id: berat-aktual
+    heading: "Mengapa berat nominal saja tidak cukup?"
+    paragraph: "Angka nominal memudahkan pemilihan, tetapi laporan memerlukan nilai sebenarnya. Selisih kecil pada tiap blok bisa terkumpul menjadi besar."
+    layout: zigzag
+    cards:
+      - heading: "Mintalah data unit"
+        text: "Gunakan berat aktual setiap blok yang akan dikirim, bukan hanya kelas kapasitasnya. Bila total kurang dari nilai uji, tambahkan blok kecil."
+      - heading: "Ukur dengan load cell"
+        text: "Pembacaan langsung menjadi bukti beban yang diterima crane."
+        art: load-cell
+        action: { label: "Lihat load cell", href: "/services/load-cell/" }
+  - id: tahap-beban
+    heading: "Bagaimana membagi tahap pembebanan?"
+    paragraph: "Permenaker meminta uji dinamis dilakukan bertahap, dan pembagiannya ditetapkan penguji. Berikut contoh untuk crane 10 ton."
+    layout: mosaic
+    cards:
+      - heading: "Tahap 1: 2,5 ton"
+        text: "Seperempat beban kerja. Periksa gerakan dasar, rem, dan suara yang tidak wajar sebelum beban ditambah."
+        art: uji-beban
+      - heading: "Tahap 2: 5 ton"
+        text: "Ulangi semua gerakan pada kecepatan normal."
+      - heading: "Tahap 3: 7,5 ton"
+        text: "Perhatikan panas motor dan jarak pengereman."
+      - heading: "Tahap 4: 10 ton"
+        text: "Beban kerja penuh untuk semua gerakan."
+      - heading: "Uji statis: 12,5 ton"
+        text: "Beban ditahan sambil lendutan girder diukur."
+  - id: lendutan
+    heading: "Bagaimana menilai lendutan girder?"
+    paragraph: "Lendutan menunjukkan kekakuan girder saat menerima beban. Permenaker 8/2020 memberi batas pada beban kerja maksimum di tengah bentang."
+    layout: zigzag
+    cards:
+      - heading: "Girder tunggal"
+        text: "Tidak boleh melebihi 1/888 dari panjang bentang. Pada bentang 20 meter, batasnya sekitar 22,5 mm."
+      - heading: "Girder ganda"
+        text: "Tidak boleh melebihi 1/600 dari panjang bentang. Pada bentang 20 meter, batasnya sekitar 33,3 mm."
+      - heading: "Setelah beban dilepas"
+        text: "Ukur lagi posisi girder. Lendutan yang tidak kembali perlu diperiksa lebih lanjut."
+  - id: kesalahan
+    heading: "Kesalahan apa yang sering terjadi?"
+    paragraph: "Sebagian besar kesalahan muncul sebelum beban diangkat. Periksa kembali empat hal ini saat menyusun rencana."
+    layout: zigzag
+    cards:
+      - heading: "Memakai 110% untuk overhead crane"
+        text: "Angka 110% berlaku untuk pesawat angkat pada umumnya. Crane dengan girder memerlukan sedikitnya 125%."
+      - heading: "Lupa alat bantu angkat"
+        text: "Total beban menjadi lebih besar dari rencana."
+      - heading: "Ruang angkat tidak diukur"
+        text: "Beban sudah tiba, tetapi tidak bisa digantung."
+      - heading: "Alat bantu kurang kuat"
+        text: "Sling dan shackle harus dipilih menurut beban uji statis, bukan menurut kapasitas crane."
+        action: { label: "Baca tugas rigger", href: "/artikel/tugas-rigger-saat-uji-beban/" }
+  - id: langkah-berikutnya
+    heading: "Apa langkah setelah menghitung?"
+    paragraph: "Hasil hitungan ini adalah bahan perencanaan. Nilai akhir ditetapkan penguji yang berwenang berdasarkan kondisi alat."
+    layout: zigzag
+    cards:
+      - heading: "Konfirmasi ke penguji"
+        text: "Kirimkan data alat dan rencana beban kepada penguji untuk disetujui. Baca juga siapa saja yang berwenang menguji."
+        action: { label: "Baca panduan uji beban crane", href: "/artikel/panduan-uji-beban-crane/" }
+      - heading: "Pilih media beban"
+        text: "Sesuaikan dengan ruang dan akses."
+        action: { label: "Bandingkan counterweight dan water bag", href: "/artikel/counterweight-atau-water-bag/" }
+      - heading: "Siapkan pengiriman"
+        text: "Tentukan armada dan jadwal."
+        action: { label: "Baca persiapan mobilisasi", href: "/artikel/persiapan-mobilisasi-beban-uji/" }
+      - heading: "Periksa naskah aturan"
+        text: "Persentase uji ada di Pasal 175 dan 176 Permenaker 8/2020. Gunakan naskah resminya untuk keputusan di lapangan."
+        action: { label: "Buka naskah di peraturan.go.id", href: "https://peraturan.go.id/id/permenaker-no-8-tahun-2020" }

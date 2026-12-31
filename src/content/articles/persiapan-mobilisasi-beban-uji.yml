@@ -1,0 +1,151 @@
+schemaVersion: 1
+id: 3004
+slug: persiapan-mobilisasi-beban-uji
+draft: false
+publishedAt: "2026-12-31"
+title: "Persiapan Mobilisasi Beban Uji"
+lead: "Hal yang perlu disiapkan agar beban uji tiba tepat waktu dan aman, mulai dari pilihan armada, akses lokasi, pengikatan, sampai pengembalian."
+seo:
+  title: "Persiapan Mobilisasi Beban Uji ke Lokasi Proyek"
+  description: "Panduan mobilisasi beban uji: memilih armada, survei akses, bongkar muat, pengikatan muatan, jadwal, dokumen, dan demobilisasi setelah pengujian."
+image:
+  src: /images/photos/artikel-persiapan-mobilisasi-beban-uji.webp
+  alt: Ilustrasi forklift memuat counterweight ke truk los bak di area penyimpanan
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: mengapa
+    heading: "Mengapa mobilisasi perlu direncanakan?"
+    paragraph: "Beban uji adalah muatan berat yang tidak bisa menunggu di jalan. Satu kendala akses dapat menggeser jadwal penguji, operator, dan area kerja sekaligus."
+    layout: zigzag
+    cards:
+      - heading: "Menjaga jadwal pengujian"
+        text: "Penguji dan operator sudah dijadwalkan. Beban yang terlambat membuat semua pihak menunggu, dan area kerja tertutup lebih lama."
+        art: los-bak
+      - heading: "Mengendalikan biaya"
+        text: "Armada yang tepat mengurangi perjalanan ulang dan waktu tunggu."
+  - id: data-muatan
+    heading: "Data muatan apa yang harus dicatat?"
+    paragraph: "Armada dipilih dari muatan, bukan sebaliknya. Buat daftar lengkap sebelum meminta jadwal pengiriman."
+    layout: mosaic
+    cards:
+      - heading: "Berat total"
+        text: "Jumlahkan beban uji, sling, spreader, dan alas kayu. Berat inilah yang menentukan kelas armada dan alat bongkar."
+        art: counterweight
+      - heading: "Ukuran setiap unit"
+        text: "Catat panjang, lebar, dan tinggi agar susunan muatan bisa direncanakan."
+      - heading: "Titik angkat"
+        text: "Tandai letak lubang atau mata angkat untuk bongkar muat."
+      - heading: "Jumlah unit"
+        text: "Cocokkan dengan daftar kirim saat muat, tiba, dan kembali."
+  - id: armada
+    heading: "Bagaimana memilih armada?"
+    paragraph: "Kapasitas armada pada katalog adalah kelas nominal. Muatan yang diizinkan tetap mengikuti data kendaraan dan batas jalan yang dilalui."
+    layout: zigzag
+    cards:
+      - heading: "Los bak tanpa crane"
+        text: "Tersedia kelas 5, 15, 25, dan 30 ton. Cocok bila di lokasi sudah ada forklift atau crane untuk menurunkan muatan."
+        art: los-bak
+        action: { label: "Lihat los bak", href: "/services/los-bak/" }
+      - heading: "Mobile crane"
+        text: "Tersedia kelas 5, 15, dan 25 ton untuk mendukung pengangkatan."
+        action: { label: "Lihat mobile crane", href: "/services/mobile-crane/" }
+      - heading: "Sisakan cadangan"
+        text: "Jangan memilih armada yang pas-pasan dengan berat muatan."
+      - heading: "Pertimbangkan water bag"
+        text: "Bila akses hanya cukup untuk kendaraan ringan, beban air bisa mengurangi berat yang harus dikirim secara berarti."
+        action: { label: "Bandingkan counterweight dan water bag", href: "/artikel/counterweight-atau-water-bag/" }
+  - id: survei-akses
+    heading: "Apa yang disurvei di jalur dan lokasi?"
+    paragraph: "Survei singkat sering menemukan hambatan yang tidak tampak di peta. Minta foto atau kunjungi lokasi bila memungkinkan."
+    layout: mosaic
+    cards:
+      - heading: "Jalan masuk"
+        text: "Periksa lebar, tikungan, tanjakan, dan batas berat jembatan. Pastikan truk bisa berputar atau mundur dengan aman."
+        art: mobile-crane
+      - heading: "Tinggi bebas"
+        text: "Ukur gerbang, kanopi, pipa, dan kabel."
+      - heading: "Kekuatan lantai"
+        text: "Tanyakan batas beban lantai, terutama di atas saluran atau ruang bawah tanah."
+      - heading: "Tempat parkir truk"
+        text: "Sediakan ruang yang tidak menghalangi jalur darurat."
+      - heading: "Jam operasional"
+        text: "Sebagian kawasan membatasi jam masuk truk."
+  - id: bongkar-muat
+    heading: "Bagaimana menyiapkan bongkar muat?"
+    paragraph: "Los bak tanpa crane tidak bisa menurunkan muatannya sendiri. Pastikan alat dan orangnya siap sebelum truk tiba."
+    layout: zigzag
+    cards:
+      - heading: "Alat angkat"
+        text: "Siapkan forklift atau crane dengan kapasitas yang cukup pada jarak jangkauannya, bukan hanya pada kapasitas maksimumnya."
+      - heading: "Petugas berlisensi"
+        text: "Operator dan rigger wajib memiliki Lisensi K3."
+        action: { label: "Lihat layanan rigger", href: "/services/rigger/" }
+      - heading: "Area bongkar"
+        text: "Beri barikade dan alas kayu untuk menaruh beban."
+      - heading: "Urutan penurunan"
+        text: "Susun muatan agar unit yang dipakai lebih dulu juga turun lebih dulu. Cara ini mengurangi pemindahan berulang di lokasi."
+  - id: pengikatan
+    heading: "Bagaimana mengamankan muatan di perjalanan?"
+    paragraph: "Muatan padat berpusat berat rendah, tetapi tetap bisa bergeser saat pengereman. Pengikatan diperiksa sebelum berangkat dan setiap kali berhenti."
+    layout: zigzag
+    cards:
+      - heading: "Sebarkan berat"
+        text: "Letakkan muatan mengikuti sumbu kendaraan."
+      - heading: "Ikat setiap unit"
+        text: "Gunakan sabuk atau rantai sesuai berat muatan."
+      - heading: "Cegah geser"
+        text: "Pakai alas kayu, penahan, dan pelindung sudut."
+  - id: jadwal
+    heading: "Bagaimana menyusun jadwalnya?"
+    paragraph: "Susun jadwal mundur dari jam mulai pengujian. Beri waktu cadangan untuk pemeriksaan dan kemacetan."
+    layout: mosaic
+    cards:
+      - heading: "Sebelum hari pengiriman"
+        text: "Pastikan izin masuk, nama petugas penerima, alat bongkar, dan rute. Kirim data kendaraan dan pengemudi ke pengelola lokasi."
+        art: laporan-sertifikasi
+      - heading: "Hari pengiriman"
+        text: "Periksa jumlah dan kondisi unit saat muat dan saat tiba."
+      - heading: "Hari pengujian"
+        text: "Beban sudah berada di dekat titik angkat dan area sudah dibatasi."
+  - id: dokumen
+    heading: "Dokumen apa yang dibawa?"
+    paragraph: "Dokumen yang rapi mempercepat pemeriksaan di gerbang dan memudahkan pencocokan saat unit kembali."
+    layout: zigzag
+    cards:
+      - heading: "Surat jalan dan daftar muatan"
+        text: "Memuat jumlah unit, berat, tujuan, dan penerima."
+      - heading: "Data kendaraan dan pengemudi"
+        text: "Siapkan salinannya untuk pengelola lokasi."
+      - heading: "Lisensi petugas angkat"
+        text: "Bawa Lisensi K3 operator dan rigger yang bertugas."
+  - id: demobilisasi
+    heading: "Bagaimana dengan pengembalian unit?"
+    paragraph: "Demobilisasi perlu direncanakan sejak awal karena memengaruhi lama sewa. Pastikan jam selesai dan armada kembalinya jelas."
+    layout: zigzag
+    cards:
+      - heading: "Kosongkan dan bersihkan"
+        text: "Water bag dikuras sampai habis, lalu dilipat. Bersihkan lumpur dari counterweight dan alat bantu angkat sebelum dimuat."
+      - heading: "Cocokkan jumlah unit"
+        text: "Catat kerusakan bersama petugas lokasi."
+      - heading: "Perhatikan jam kembali"
+        text: "Keterlambatan dapat menambah masa sewa."
+      - heading: "Baca ketentuan sewa"
+        text: "Ketentuan durasi, transportasi, dan pengembalian tercantum di halaman layanan masing-masing. Tarif armada berlaku untuk rute pulang-pergi yang tertera."
+        action: { label: "Lihat layanan dan tarif", href: "/layanan/" }
+  - id: permintaan
+    heading: "Data apa yang kami perlukan dari Anda?"
+    paragraph: "Semakin lengkap datanya, semakin tepat armada yang bisa kami usulkan. Siapkan empat hal ini saat meminta penawaran."
+    layout: zigzag
+    cards:
+      - heading: "Beban uji dan media beban"
+        text: "Sebutkan nilai uji dan pilihan counterweight atau water bag. Bila belum dihitung, kirimkan kapasitas dan jenis crane."
+        action: { label: "Baca cara menghitung beban uji", href: "/artikel/cara-menghitung-beban-uji-overhead-crane/" }
+      - heading: "Alamat dan titik bongkar"
+        text: "Sertakan koordinat dan foto."
+      - heading: "Tanggal dan jam"
+        text: "Cantumkan jam masuk yang diizinkan."
+      - heading: "Alat yang sudah tersedia"
+        text: "Informasikan bila di lokasi ada forklift, crane, atau rigger, sehingga kami tidak menawarkan alat yang tidak diperlukan."
+        action: { label: "Lihat layanan uji beban", href: "/services/uji-beban/" }

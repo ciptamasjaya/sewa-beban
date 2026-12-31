@@ -1,0 +1,148 @@
+schemaVersion: 1
+id: 3002
+slug: counterweight-atau-water-bag
+draft: false
+publishedAt: "2026-12-31"
+title: "Counterweight atau Water Bag?"
+lead: "Perbandingan dua media beban uji dari sisi ruang, pengiriman, waktu, dan ketelitian, supaya Anda bisa memilih yang sesuai dengan kondisi lokasi."
+seo:
+  title: "Counterweight atau Water Bag untuk Uji Beban? Ini Bedanya"
+  description: "Bandingkan counterweight dan water bag untuk uji beban: cara kerja, kebutuhan ruang, pengiriman, waktu persiapan, dan kapan sebaiknya digabung."
+image:
+  src: /images/photos/artikel-counterweight-atau-water-bag.webp
+  alt: Ilustrasi tumpukan counterweight di samping water bag yang tergantung pada crane
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: cara-kerja
+    heading: "Apa beda cara kerjanya?"
+    paragraph: "Keduanya memberi beban nyata pada crane, tetapi dengan cara yang berbeda. Perbedaan ini memengaruhi pengiriman, persiapan, dan jalannya pengujian."
+    layout: zigzag
+    cards:
+      - heading: "Counterweight: beban padat"
+        text: "Blok pemberat sudah memiliki berat nominal sejak dikirim. Beban uji disusun dengan menggabungkan beberapa blok sampai mencapai nilai yang direncanakan."
+        art: counterweight
+        action: { label: "Lihat counterweight", href: "/services/counterweight/" }
+      - heading: "Water bag: beban air"
+        text: "Kantong digantung dalam keadaan kosong, lalu diisi air di lokasi. Satu meter kubik air setara kira-kira satu ton."
+        action: { label: "Lihat water bag", href: "/services/water-bag/" }
+  - id: pilih-counterweight
+    heading: "Kapan counterweight lebih cocok?"
+    paragraph: "Counterweight unggul bila ruang angkat terbatas atau air sulit didapat. Pertimbangkan pilihan ini pada kondisi berikut."
+    layout: mosaic
+    cards:
+      - heading: "Ruang di bawah kait rendah"
+        text: "Blok pemberat lebih pendek daripada water bag dengan beban yang sama. Ini membantu di bangunan dengan jarak kait ke lantai yang terbatas."
+        art: counterweight
+      - heading: "Tidak ada sumber air"
+        text: "Pengujian tetap berjalan tanpa selang, pompa, dan saluran buang."
+      - heading: "Area harus tetap kering"
+        text: "Cocok untuk ruang produksi atau gudang yang peka terhadap air."
+      - heading: "Nilai uji kecil"
+        text: "Tersedia mulai 25 kg, sehingga mudah disesuaikan untuk alat berkapasitas kecil."
+  - id: pilih-water-bag
+    heading: "Kapan water bag lebih cocok?"
+    paragraph: "Water bag unggul bila beban besar harus dibawa ke lokasi yang sulit dijangkau truk berat. Empat kondisi ini biasanya mengarah ke water bag."
+    layout: mosaic
+    cards:
+      - heading: "Akses kendaraan terbatas"
+        text: "Water bag 10 ton hanya berbobot sekitar 110 kg saat kosong, menurut data referensi. Pengirimannya jauh lebih ringan daripada mengangkut pemberat 10 ton."
+        art: water-bag
+      - heading: "Beban perlu naik perlahan"
+        text: "Air ditambah sedikit demi sedikit, sehingga penguji bisa berhenti dan memeriksa di setiap tahap."
+      - heading: "Lokasi di dekat air"
+        text: "Dermaga, kapal, dan galangan biasanya memiliki sumber air yang memadai."
+      - heading: "Kapasitas uji besar"
+        text: "Satu kantong dapat mencapai 50 ton, sehingga jumlah pemberat yang harus dikirim jauh berkurang."
+  - id: ruang
+    heading: "Berapa ruang yang dibutuhkan?"
+    paragraph: "Ukur jarak dari kait ke lantai sebelum memilih. Angka berikut adalah data referensi katalog, belum termasuk sling dan alat bantu angkat."
+    layout: zigzag
+    cards:
+      - heading: "Water bag 10 ton"
+        text: "Diameter sekitar 2,6 meter dan tinggi sekitar 3,85 meter."
+      - heading: "Water bag 25 ton"
+        text: "Diameter sekitar 3,9 meter dan tinggi sekitar 6,1 meter."
+      - heading: "Water bag 50 ton"
+        text: "Diameter sekitar 5,1 meter dan tinggi sekitar 7,62 meter."
+  - id: pengiriman
+    heading: "Bagaimana dengan pengiriman dan akses?"
+    paragraph: "Biaya dan waktu mobilisasi sering lebih menentukan daripada alatnya sendiri. Hitung kebutuhan armada sejak awal."
+    layout: zigzag
+    cards:
+      - heading: "Counterweight"
+        text: "Berat kirim sama dengan berat uji. Siapkan truk dengan kelas yang sesuai, akses jalan yang kuat, serta forklift atau crane untuk bongkar muat."
+        art: los-bak
+        action: { label: "Lihat los bak", href: "/services/los-bak/" }
+      - heading: "Water bag"
+        text: "Kantong dilipat saat dikirim. Yang perlu disiapkan adalah air, pompa, dan selang."
+      - heading: "Pengembalian"
+        text: "Water bag harus dikosongkan dulu. Counterweight bisa langsung dimuat kembali."
+      - heading: "Rencana mobilisasi"
+        text: "Jadwal, armada, dan izin masuk lokasi perlu dipastikan sebelum hari pengujian, apa pun media beban yang dipilih."
+        action: { label: "Baca persiapan mobilisasi", href: "/artikel/persiapan-mobilisasi-beban-uji/" }
+  - id: waktu
+    heading: "Mana yang lebih cepat disiapkan?"
+    paragraph: "Waktu persiapan bergantung pada jumlah blok atau debit air di lokasi. Hitung keduanya agar jadwal pengujian realistis."
+    layout: zigzag
+    cards:
+      - heading: "Waktu menyusun blok"
+        text: "Semakin banyak blok, semakin lama pengikatan dan pemeriksaannya. Pilih kombinasi dengan jumlah blok paling sedikit."
+      - heading: "Waktu mengisi air"
+        text: "Bagi volume dengan debit. Untuk 10 m³ dengan debit 500 liter per menit, pengisian berlangsung sekitar 20 menit."
+      - heading: "Waktu mengosongkan"
+        text: "Pastikan air bisa dibuang dengan aman. Saluran yang kecil akan memperpanjang pekerjaan."
+  - id: ketelitian
+    heading: "Bagaimana memastikan nilainya tepat?"
+    paragraph: "Nilai beban harus bisa dipertanggungjawabkan dalam laporan. Jangan hanya mengandalkan angka nominal pada alat."
+    layout: mosaic
+    cards:
+      - heading: "Pantau dengan load cell"
+        text: "Load cell dipasang di antara kait dan beban untuk membaca beban sebenarnya. Cara ini sangat membantu pada water bag karena bebannya berubah selama pengisian."
+        art: load-cell
+        action: { label: "Lihat load cell", href: "/services/load-cell/" }
+      - heading: "Periksa berat aktual blok"
+        text: "Berat aktual bisa berbeda dari berat nominal. Mintalah data unit yang akan dipakai."
+      - heading: "Hitung alat bantu angkat"
+        text: "Tambahkan berat sling, shackle, dan kantong kosong ke dalam total beban."
+  - id: keselamatan
+    heading: "Apa risiko yang perlu diwaspadai?"
+    paragraph: "Setiap media beban memiliki bahaya yang berbeda. Kenali sejak perencanaan agar pengamanannya tepat."
+    layout: zigzag
+    cards:
+      - heading: "Beban jatuh atau bergeser"
+        text: "Counterweight harus disusun stabil dan diikat pada titik angkatnya. Jangan mengangkat blok dengan pengikatan yang belum diperiksa."
+      - heading: "Kantong bocor atau rusak"
+        text: "Periksa kain, jahitan, dan katup sebelum diisi."
+      - heading: "Lantai licin"
+        text: "Arahkan air buangan ke saluran, bukan ke jalur kerja."
+      - heading: "Orang di area angkat"
+        text: "Pasang barikade dan pastikan tidak ada orang di bawah beban. Aturan ini berlaku untuk kedua media, dari awal pengangkatan sampai beban kembali ke lantai."
+        action: { label: "Baca tugas rigger", href: "/artikel/tugas-rigger-saat-uji-beban/" }
+  - id: gabungan
+    heading: "Bolehkah keduanya digabung?"
+    paragraph: "Boleh, selama rencana angkat dan titik ikatnya diperhitungkan. Gabungan sering dipilih saat nilai uji tidak pas dengan satu kapasitas."
+    layout: zigzag
+    cards:
+      - heading: "Beban dasar dan penyesuai"
+        text: "Counterweight memberi beban awal yang tetap, lalu water bag menambah sisanya secara bertahap sampai nilai uji tercapai."
+        art: uji-beban
+      - heading: "Pembacaan total"
+        text: "Gunakan load cell agar total beban terbaca langsung."
+        action: { label: "Lihat load cell", href: "/services/load-cell/" }
+  - id: keputusan
+    heading: "Bagaimana mengambil keputusan?"
+    paragraph: "Mulailah dari kondisi lokasi, bukan dari alatnya. Jawab empat pertanyaan ini, lalu sampaikan kepada kami untuk ditinjau."
+    layout: zigzag
+    cards:
+      - heading: "Berapa nilai uji yang diperlukan?"
+        text: "Nilainya mengikuti kapasitas dan jenis crane. Hitung lebih dulu agar pilihan media beban tidak berubah di tengah jalan."
+        action: { label: "Baca cara menghitung beban uji", href: "/artikel/cara-menghitung-beban-uji-overhead-crane/" }
+      - heading: "Berapa tinggi ruang yang tersedia?"
+        text: "Ukur dari kait tertinggi sampai lantai."
+      - heading: "Adakah air dan saluran buang?"
+        text: "Catat debit dan jaraknya."
+      - heading: "Seperti apa akses truknya?"
+        text: "Kirimkan lebar jalan, batas berat, dan foto lokasi. Data ini membantu menentukan armada dan media beban yang paling masuk akal."
+        action: { label: "Lihat layanan dan tarif", href: "/layanan/" }

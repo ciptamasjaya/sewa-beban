@@ -1,0 +1,157 @@
+schemaVersion: 1
+id: 3005
+slug: tugas-rigger-saat-uji-beban
+draft: false
+publishedAt: "2026-12-31"
+title: "Tugas Rigger saat Uji Beban"
+lead: "Peran rigger dari persiapan sampai beban diturunkan: memilih alat bantu, memeriksa ikatan, memberi aba-aba, dan mencatat pekerjaan."
+seo:
+  title: "Tugas Rigger saat Uji Beban: Wewenang dan Daftar Periksa"
+  description: "Tugas dan wewenang rigger saat uji beban menurut Permenaker 8/2020: pemilihan sling, pemeriksaan alat bantu, aba-aba, area aman, dan lisensi K3."
+image:
+  src: /images/photos/artikel-tugas-rigger-saat-uji-beban.webp
+  alt: Ilustrasi rigger memeriksa shackle dan sling sebelum beban uji diangkat
+  width: 1448
+  height: 1086
+  placeholder: false
+sections:
+  - id: siapa
+    heading: "Siapa itu rigger?"
+    paragraph: "Permenaker 8/2020 menyebutnya juru ikat. Rigger memastikan beban terikat dengan benar dan menjadi pemberi aba-aba bagi operator crane."
+    layout: zigzag
+    cards:
+      - heading: "Tugas menurut aturan"
+        text: "Pasal 166 menyebut tugas mengenali bahaya pengikatan, menerapkan teknik ikat yang aman, memilih, memeriksa, dan merawat alat bantu angkat."
+        art: rigger
+      - heading: "Wewenang"
+        text: "Mengikat muatan sesuai prosedur dan hitungan, memeriksa alat bantu, dan memberi aba-aba."
+  - id: syarat
+    heading: "Apa syarat menjadi rigger?"
+    paragraph: "Pekerjaan ini memerlukan orang yang terlatih dan berlisensi. Permenaker 8/2020 menetapkan syarat berikut."
+    layout: mosaic
+    cards:
+      - heading: "Lisensi K3"
+        text: "Wajib dimiliki dan berlaku lima tahun, serta dapat diperpanjang. Lisensi hanya berlaku selama rigger bekerja di perusahaan yang mengajukannya."
+        art: laporan-sertifikasi
+      - heading: "Sertifikat kompetensi"
+        text: "Sesuai dengan bidang pekerjaannya."
+      - heading: "Pengalaman"
+        text: "Paling singkat satu tahun di bidangnya."
+      - heading: "Usia dan pendidikan"
+        text: "Paling rendah 19 tahun dan berpendidikan SMA atau sederajat."
+      - heading: "Kesehatan"
+        text: "Dinyatakan sehat untuk bekerja oleh dokter."
+  - id: persiapan
+    heading: "Apa yang disiapkan sebelum hari uji?"
+    paragraph: "Rigger perlu dilibatkan sejak perencanaan, bukan hanya saat beban diangkat. Banyak masalah pengikatan bisa diselesaikan di atas kertas."
+    layout: zigzag
+    cards:
+      - heading: "Pelajari rencana angkat"
+        text: "Ketahui berat, ukuran, titik angkat, dan jalur gerak beban. Tanyakan nilai uji tertinggi karena itulah dasar memilih alat bantu."
+        art: uji-beban
+      - heading: "Kenali lokasi"
+        text: "Tandai hambatan, kabel listrik, dan jalur orang."
+      - heading: "Sepakati aba-aba"
+        text: "Tentukan isyarat tangan atau radio bersama operator."
+      - heading: "Tentukan satu pemberi aba-aba"
+        text: "Operator hanya mengikuti satu orang agar tidak ada perintah yang bertentangan. Pengecualiannya aba-aba berhenti, yang boleh diberikan siapa saja."
+  - id: memilih-alat
+    heading: "Bagaimana memilih alat bantu angkat?"
+    paragraph: "Alat bantu dipilih menurut beban uji tertinggi, termasuk uji statis. Perhatikan juga sudut sling karena memengaruhi gaya tariknya."
+    layout: mosaic
+    cards:
+      - heading: "Kapasitas sling"
+        text: "Pada dua kaki sling dengan sudut 60 derajat terhadap bidang datar, tiap kaki menahan sekitar 58% dari berat beban, bukan 50%."
+        art: rigger
+      - heading: "Sudut lebih landai"
+        text: "Pada sudut 30 derajat, tiap kaki menahan gaya setara 100% berat beban."
+      - heading: "Shackle dan kait"
+        text: "Pilih ukuran yang sesuai dan pastikan pin terpasang penuh."
+      - heading: "Pelindung sudut"
+        text: "Cegah sling tergesek tepi beban yang tajam."
+  - id: memeriksa
+    heading: "Apa yang diperiksa sebelum dipakai?"
+    paragraph: "Alat bantu angkat harus diperiksa oleh juru ikat sebelum digunakan. Singkirkan alat yang meragukan dan beri tanda agar tidak terpakai lagi."
+    layout: zigzag
+    cards:
+      - heading: "Tali baja"
+        text: "Cari kawat putus, tekukan, karat, dan perubahan diameter. Periksa juga ujung dan sambungannya."
+      - heading: "Rantai"
+        text: "Ganti bila mata rantai memanjang lebih dari 5% atau aus melebihi 10% dari diameter semula."
+      - heading: "Sling kain"
+        text: "Cari sobekan, jahitan lepas, dan bekas panas."
+      - heading: "Label dan catatan"
+        text: "Pastikan kapasitas terbaca dan alat tercatat dalam buku penggunaan. Alat tanpa label sebaiknya tidak dipakai sampai kapasitasnya dipastikan."
+  - id: sebelum-aba-aba
+    heading: "Apa yang dipastikan sebelum aba-aba naik?"
+    paragraph: "Rigger harus yakin beban siap sebelum memberi isyarat naik. Dua syarat pertama disebut langsung dalam Permenaker 8/2020."
+    layout: zigzag
+    cards:
+      - heading: "Alat bantu terpasang benar"
+        text: "Semua sling, shackle, dan perlengkapan lain sudah terpasang sebagaimana mestinya."
+      - heading: "Beban seimbang"
+        text: "Kait berada tepat di atas titik berat."
+      - heading: "Area kosong"
+        text: "Tidak ada orang di bawah atau di dekat beban."
+  - id: saat-uji
+    heading: "Apa tugas rigger saat beban terangkat?"
+    paragraph: "Perhatian rigger tetap pada beban dan orang di sekitarnya. Penguji menilai crane, sedangkan rigger menjaga ikatan dan gerakannya."
+    layout: mosaic
+    cards:
+      - heading: "Angkat sedikit, lalu berhenti"
+        text: "Naikkan beban beberapa sentimeter dan periksa ikatan, keseimbangan, serta rem. Lanjutkan hanya bila semuanya stabil."
+        art: uji-beban
+      - heading: "Kendalikan ayunan"
+        text: "Gunakan tali pandu dari posisi yang aman."
+      - heading: "Jaga komunikasi"
+        text: "Operator bekerja menurut isyarat rigger."
+      - heading: "Pantau tahap beban"
+        text: "Periksa ulang ikatan setiap kali beban ditambah."
+      - heading: "Jangan melintasi orang"
+        text: "Pilih jalur gerak yang kosong."
+  - id: berhenti
+    heading: "Kapan pengangkatan harus dihentikan?"
+    paragraph: "Lebih baik menunda pengujian daripada meneruskan dengan ragu. Hentikan pekerjaan bila salah satu kondisi ini muncul."
+    layout: zigzag
+    cards:
+      - heading: "Angin kencang"
+        text: "Permenaker 8/2020 mewajibkan operator menghentikan crane bila angin melebihi 38 km/jam. Batas pabrikan yang lebih rendah harus diikuti."
+        art: mobile-crane
+      - heading: "Beban tidak stabil"
+        text: "Turunkan beban dan atur ulang ikatannya."
+      - heading: "Isyarat tidak jelas"
+        text: "Berhenti sampai komunikasi pulih."
+      - heading: "Ada orang masuk area"
+        text: "Tahan beban, minta orang tersebut keluar, dan pastikan barikade kembali tertutup sebelum pekerjaan dilanjutkan."
+  - id: setelah-uji
+    heading: "Apa yang dilakukan setelah pengujian?"
+    paragraph: "Pekerjaan selesai setelah beban aman di lantai dan alat kembali dalam kondisi tercatat. Tahap ini sering terlewat karena semua ingin segera pulang."
+    layout: zigzag
+    cards:
+      - heading: "Turunkan dan lepaskan"
+        text: "Letakkan beban di alas yang rata dan stabil. Lepaskan sling setelah tegangannya benar-benar hilang."
+      - heading: "Periksa ulang alat"
+        text: "Beban uji bisa memperlihatkan kerusakan baru."
+      - heading: "Isi buku kerja"
+        text: "Pasal 169 mewajibkan rigger mengisi buku kerja dan membuat laporan harian."
+      - heading: "Serahkan catatan ke penguji"
+        text: "Catatan ikatan dan alat bantu yang dipakai melengkapi laporan pengujian, serta memudahkan persiapan pengujian berikutnya."
+        action: { label: "Lihat layanan laporan", href: "/services/laporan-sertifikasi/" }
+  - id: kebutuhan
+    heading: "Apakah pekerjaan Anda memerlukan rigger?"
+    paragraph: "Setiap pengangkatan beban uji memerlukan orang yang bertanggung jawab atas ikatan dan aba-aba. Sampaikan kebutuhannya bersama rencana pengujian."
+    layout: zigzag
+    cards:
+      - heading: "Belum punya rigger berlisensi"
+        text: "Sampaikan jenis beban, lokasi, dan jadwal agar kebutuhan personel bisa kami tinjau."
+        art: rigger
+        action: { label: "Lihat layanan rigger", href: "/services/rigger/" }
+      - heading: "Sudah punya tim sendiri"
+        text: "Pelajari alur pengujiannya agar pembagian tugas jelas."
+        action: { label: "Baca panduan uji beban crane", href: "/artikel/panduan-uji-beban-crane/" }
+      - heading: "Masih menghitung beban"
+        text: "Tentukan nilai uji statis lebih dulu."
+        action: { label: "Baca cara menghitung beban uji", href: "/artikel/cara-menghitung-beban-uji-overhead-crane/" }
+      - heading: "Perlu membaca aturannya"
+        text: "Tugas rigger ada di Pasal 166 dan 169 Permenaker 8/2020. Gunakan naskah resminya sebagai acuan di lapangan."
+        action: { label: "Buka naskah di peraturan.go.id", href: "https://peraturan.go.id/id/permenaker-no-8-tahun-2020" }

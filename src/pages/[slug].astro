@@ -38,7 +38,7 @@ const serviceTiles = services.map((service) => {
 });
 const articles = page.slug === 'artikel'
   ? (await getCollection('articles', ({ data }) => !data.draft))
-    .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt))
+    .sort((a, b) => b.data.publishedAt.localeCompare(a.data.publishedAt) || b.data.id - a.data.id)
     .map(({ data }) => ({ title: data.title, summary: data.seo.description, path: getArticlePath(data.slug), slug: data.slug, image: data.image }))
   : [];
 const phone = site.contact.phone;

@@ -1,6 +1,6 @@
 # Daftar foto unik
 
-41 foto berbeda: satu untuk tiap layanan, varian, halaman utama, dan panorama. Simpan dengan nama file di bawah (`.jpg`, `.png`, atau `.webp`).
+45 foto berbeda: satu untuk tiap layanan, varian, halaman utama, dan panorama. Simpan dengan nama file di bawah (`.jpg`, `.png`, atau `.webp`).
 
 - Ukuran: **1600 x 1200 (4:3)**, kecuali `panorama` **2400 x 1350**.
 - Objek di tengah; tepi foto bisa terpotong pada layar tertentu.
@@ -273,4 +273,28 @@ Foto artikel. Pola nama: `artikel-<slug>`.
 
 ```text
 Static load test inside a bright factory hall: a yellow double girder overhead crane holds a stack of dark grey rectangular steel test weights about half a meter above the floor with four wire rope slings, a steel tension load cell is fitted between the crane hook and the slings, in the foreground at a safe distance behind a red and white barrier one fictional Indonesian inspection engineer reads a blank handheld indicator, seen from the side, nobody near or under the load, eye level, 35mm lens. All people wear the same uniform: long-sleeve slate grey work shirt with a pointed collar, bright red yoke across the shoulders, chest and upper back, a horizontal silver reflective stripe along the lower edge of the red yoke on chest and back, red panels running down the outer sleeves, a silver reflective band around each sleeve near the elbow, two buttoned chest pockets, a small plain white patch without text on the left chest, a small red-over-white Indonesian flag patch on one upper sleeve, black trousers, black safety shoes, plain white safety helmet with chin strap. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, subject centered with margin on all sides, no text, no lettering, no logo, no watermark.
+```
+
+### `artikel-counterweight-atau-water-bag`
+
+```text
+Side by side comparison in one open industrial yard: on the left a neat stack of dark grey rectangular steel test weights on timber, on the right a full olive green teardrop-shaped PVC water load test bag hanging from a crane hook just above the ground, both similar in visual importance, clear empty space between them, nobody present, eye level, 35mm lens, morning. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, subject centered with margin on all sides, no text, no lettering, no logo, no landmarks, no watermark.
+```
+
+### `artikel-cara-menghitung-beban-uji-overhead-crane`
+
+```text
+Close working scene at a workshop table: a fictional Indonesian inspection engineer uses a plain calculator beside a blank notebook page and a white helmet, while a yellow double girder overhead crane with an empty hook is softly blurred in the factory hall behind, three-quarter view from the side, 50mm lens. All people wear the same uniform: long-sleeve slate grey work shirt with a pointed collar, bright red yoke across the shoulders, chest and upper back, a horizontal silver reflective stripe along the lower edge of the red yoke on chest and back, red panels running down the outer sleeves, a silver reflective band around each sleeve near the elbow, two buttoned chest pockets, a small plain white patch without text on the left chest, a small red-over-white Indonesian flag patch on one upper sleeve, black trousers, black safety shoes, plain white safety helmet with chin strap. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, subject centered with margin on all sides, no text, no lettering, no logo, no landmarks, no watermark.
+```
+
+### `artikel-persiapan-mobilisasi-beban-uji`
+
+```text
+A flatbed truck without crane being loaded at a storage yard: a forklift places a dark grey rectangular steel test weight onto timber dunnage on the truck bed, orange ratchet straps and edge protectors lie ready on the bed, one fictional Indonesian worker stands at a safe distance with a clipboard, three-quarter view, 35mm lens, early morning. All people wear the same uniform: long-sleeve slate grey work shirt with a pointed collar, bright red yoke across the shoulders, chest and upper back, a horizontal silver reflective stripe along the lower edge of the red yoke on chest and back, red panels running down the outer sleeves, a silver reflective band around each sleeve near the elbow, two buttoned chest pockets, a small plain white patch without text on the left chest, a small red-over-white Indonesian flag patch on one upper sleeve, black trousers, black safety shoes, plain white safety helmet with chin strap. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, subject centered with margin on all sides, no text, no lettering, no logo, no landmarks, no watermark.
+```
+
+### `artikel-tugas-rigger-saat-uji-beban`
+
+```text
+A fictional Indonesian rigger crouches beside a dark grey steel test weight resting on timber on the ground and inspects a bow shackle and wire rope sling before lifting, the sling is slack, crane hook visible above out of focus, close three-quarter view, 50mm lens, outdoor industrial yard. All people wear the same uniform: long-sleeve slate grey work shirt with a pointed collar, bright red yoke across the shoulders, chest and upper back, a horizontal silver reflective stripe along the lower edge of the red yoke on chest and back, red panels running down the outer sleeves, a silver reflective band around each sleeve near the elbow, two buttoned chest pockets, a small plain white patch without text on the left chest, a small red-over-white Indonesian flag patch on one upper sleeve, black trousers, black safety shoes, plain white safety helmet with chin strap, black work gloves. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, subject centered with margin on all sides, no text, no lettering, no logo, no landmarks, no watermark.
 ```
