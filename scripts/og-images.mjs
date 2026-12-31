@@ -30,7 +30,7 @@ const entries = [
 
 // Text is normalised so a line-ending change does not force a redraw.
 const design = ['scripts/og-template.mjs', 'src/data/theme.yml'].map((file) => readFileSync(join(root, file), 'utf8').replaceAll('\r\n', '\n'));
-const logo = readFileSync(join(root, 'public/images/sewa-beban-1024x1024.png')).toString('base64');
+const logo = readFileSync(join(root, 'src/assets/logo/logo.webp')).toString('base64');
 const expected = new Map(entries.map(({ path, title }) => {
   const copy = { title, brand: navigation.brandLabel, company: site.legalName };
   const hash = createHash('sha256').update(JSON.stringify([copy, design, logo])).digest('hex').slice(0, 16);

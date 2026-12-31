@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import logo from '../../assets/logo/logo.webp';
 interface Props {
   navigation: CollectionEntry<'navigation'>['data'];
   site: CollectionEntry<'site'>['data'];
@@ -10,7 +11,7 @@ const whatsapp = `https://wa.me/${site.contact.phone.replace(/\D/g, '')}`;
 ---
 <header class="desktop-header glass-surface glass-nav">
   <a class="brand" href="/">
-    <img src="/images/sewa-beban-64x64.png" width="40" height="40" alt="" />
+    <img src={logo.src} width="40" height="40" alt="" />
     <span>{navigation.brandLabel}</span>
   </a>
   <nav aria-label={navigation.ariaLabel}>
@@ -26,7 +27,7 @@ const whatsapp = `https://wa.me/${site.contact.phone.replace(/\D/g, '')}`;
     a { display: inline-flex; align-items: center; min-block-size: 44px; padding: .375rem .5rem; text-decoration: none; font-weight: 600; }
     a[aria-current] { background: var(--color-tertiary); border-radius: .5rem; text-decoration: underline; }
     .brand { display: inline-flex; align-items: center; gap: .625rem; font-weight: 800; white-space: nowrap; }
-    .brand img { display: block; width: 2.5rem; height: 2.5rem; border-radius: .5rem; }
+    .brand img { display: block; width: 2.5rem; height: 2.5rem; }
     .quote { background: var(--color-primary); color: var(--color-background); border-radius: .5rem; text-align: center; }
   }
 </style>

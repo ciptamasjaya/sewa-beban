@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import logo from '../../assets/logo/logo.webp';
 
 interface Props {
   navigation: CollectionEntry<'navigation'>['data'];
@@ -11,7 +12,7 @@ const whatsapp = `https://wa.me/${site.contact.phone.replace(/\D/g, '')}`;
 ---
 <header class="mobile-header glass-surface glass-nav">
   <a class="mobile-header__brand" href="/">
-    <img src="/images/sewa-beban-64x64.png" width="40" height="40" alt="" />
+    <img src={logo.src} width="40" height="40" alt="" />
     <span>{navigation.brandLabel}</span>
   </a>
   <a class="mobile-header__quote" href={whatsapp}>{navigation.quoteLabel}</a>
@@ -40,7 +41,7 @@ const whatsapp = `https://wa.me/${site.contact.phone.replace(/\D/g, '')}`;
     white-space: nowrap;
     text-decoration: none;
   }
-  .mobile-header__brand img { display: block; width: 2.5rem; height: 2.5rem; border-radius: .5rem; }
+  .mobile-header__brand img { display: block; width: 2.5rem; height: 2.5rem; }
   .mobile-header__quote {
     display: inline-flex;
     align-items: center;

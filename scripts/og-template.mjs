@@ -13,11 +13,10 @@ process.env.FONTCONFIG_FILE = join(configDirectory, 'fonts.conf');
 process.on('exit', () => rmSync(configDirectory, { recursive: true, force: true }));
 const { default: sharp } = await import('sharp');
 
-const logoFile = fileURLToPath(new URL('../public/images/sewa-beban-1024x1024.png', import.meta.url));
+const logoFile = fileURLToPath(new URL('../src/assets/logo/logo.webp', import.meta.url));
 let logoPromise;
 function loadLogo() {
-  const mask = Buffer.from('<svg width="220" height="220"><rect width="220" height="220" rx="32"/></svg>');
-  logoPromise ??= sharp(logoFile).resize(220, 220).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
+  logoPromise ??= sharp(logoFile).resize(188, 188).png().toBuffer();
   return logoPromise;
 }
 
@@ -51,10 +50,11 @@ export async function renderOgImage({ title, brand, company }) {
     <circle cx="720" cy="600" r="150" fill="${accent}"/>
     <rect x="60" y="60" width="740" height="510" rx="36" fill="${primary}" fill-opacity=".8" stroke="${background}" stroke-opacity=".35" stroke-width="2"/>
     <rect x="830" y="60" width="310" height="510" rx="36" fill="${primary}" fill-opacity=".72" stroke="${background}" stroke-opacity=".35" stroke-width="2"/>
+    <rect x="875" y="205" width="220" height="220" rx="32" fill="${background}"/>
     <text x="110" y="135" font-size="28" ${sans} fill="${tertiary}">${escapeXml(brand)}</text>
     ${text}
     <text x="110" y="525" font-size="26" ${sans} fill="${background}">${escapeXml(company)}</text>
   </svg>`;
   const logo = await loadLogo();
-  return sharp(Buffer.from(svg)).composite([{ input: logo, left: 875, top: 205 }]).png({ palette: true, colours: 128 }).toBuffer();
+  return sharp(Buffer.from(svg)).composite([{ input: logo, left: 891, top: 221 }]).png({ palette: true, colours: 128 }).toBuffer();
 }

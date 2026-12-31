@@ -33,3 +33,6 @@ Content images must be rendered with `<img src>` and authored alt text so search
 
 ## Photo import
 Name photos after `docs/daftar-foto.md` and run `npm run photos -- /path/to/folder`, then build. The script crops to 4:3 (16:9 for `panorama` and `hero-beranda`, which also gets a portrait `-mobile` crop), compresses to WebP in `public/images/photos/`, and updates the matching YAML image. It keeps the authored alt text, so rewrite the "Ilustrasi" prefix by hand when a genuine company photo is installed.
+
+## Logo
+`src/assets/logo/logo.webp` (512 px, transparent) is the only logo on the site, exported from the master drawing `src/assets/logo/logo.svg`: set any backing color on the wrapping element, never in the file. The favicon stays in `public/` because browsers request it at a fixed address: `public/favicon.svg` is the same drawing with a light weight on dark browser tabs; `public/favicon.ico` (16, 32, 48 px) and `src/assets/logo/logo-180.png` (phone home screen, opaque because iOS fills transparency with black) are exported from it. Keep its colors equal to `src/data/theme.yml`, and run `npm run og` after changing it.
