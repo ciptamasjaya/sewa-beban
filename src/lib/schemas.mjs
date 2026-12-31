@@ -59,6 +59,8 @@ const heroSlidesBlock = z.strictObject({
   id: anchor,
   autoplay: z.boolean(),
   intervalMs: z.number().int().min(6000).max(20000).default(8000),
+  image: imageSchema.optional(),
+  mobileImage: imageSchema.optional(),
   slides: z.array(z.strictObject({
     title: filled.max(80),
     emphasis: filled.max(80).optional(),

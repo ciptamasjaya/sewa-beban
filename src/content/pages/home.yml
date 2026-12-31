@@ -11,6 +11,18 @@ blocks:
     id: hero
     autoplay: true
     intervalMs: 8000
+    image:
+      src: /images/photos/hero-beranda.webp
+      alt: Ilustrasi mobile crane mengangkat water bag di area uji beban
+      width: 1672
+      height: 941
+      placeholder: false
+    mobileImage:
+      src: /images/photos/hero-beranda-mobile.webp
+      alt: Ilustrasi mobile crane mengangkat water bag di area uji beban
+      width: 753
+      height: 941
+      placeholder: false
     slides:
       - title: "Sewa Beban"
         emphasis: "Beban"

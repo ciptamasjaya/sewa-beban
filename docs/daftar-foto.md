@@ -1,6 +1,6 @@
 # Daftar foto unik
 
-39 foto berbeda: satu untuk tiap layanan, varian, halaman utama, dan panorama. Simpan dengan nama file di bawah (`.jpg`, `.png`, atau `.webp`).
+40 foto berbeda: satu untuk tiap layanan, varian, halaman utama, dan panorama. Simpan dengan nama file di bawah (`.jpg`, `.png`, atau `.webp`).
 
 - Ukuran: **1600 x 1200 (4:3)**, kecuali `panorama` **2400 x 1350**.
 - Objek di tengah; tepi foto bisa terpotong pada layar tertentu.
@@ -257,4 +257,12 @@ A fictional Indonesian site coordinator talking on the phone in front of a yard 
 
 ```text
 Wide panoramic industrial yard with several cranes at golden hour, main crane on the right half, darker empty ground at lower left, 24mm lens. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, subject centered with margin on all sides, no text, no lettering, no logo, no watermark.
+```
+
+### `hero-beranda`
+
+Latar hero beranda, 2400×1350. Versi potret untuk HP dibuat otomatis.
+
+```text
+Wide establishing shot of an industrial load test yard in early morning, a large mobile crane on the right side lifting a full olive green teardrop water bag, light mist, long soft shadows, the left half calm and darker with open yard and distant trees for text overlay, no people, no landmarks. Photorealistic commercial photography, natural warm daylight, muted olive green and terracotta tones, accurate mechanical proportions, no text, no lettering, no logo, no watermark.
 ```

@@ -15,6 +15,7 @@ const variantsFile = join(content, 'service-variants/variants.yml');
 /** Finds the YAML file and the text range that owns the image for a photo name. */
 function findTarget(name) {
   if (name === 'panorama') return { file: join(content, 'pages/home.yml'), from: '  - type: panorama\n' };
+  if (name === 'hero-beranda') return { file: join(content, 'pages/home.yml'), from: '  - type: hero-slides\n' };
   const page = name.match(/^halaman-([a-z0-9-]+)$/)?.[1];
   const file = join(content, page ? `pages/${page}.yml` : `services/${name}.yml`);
   if (existsSync(file)) return { file, from: page ? 'hero:\n' : '\nimage:\n', inclusive: !page };
@@ -31,7 +32,7 @@ for (const fileName of readdirSync(folder).sort()) {
   const target = findTarget(name);
   if (!target || seen.has(name)) { skipped.push(`${fileName} (${target ? 'nama ganda' : 'nama tidak dikenal'})`); continue; }
   seen.add(name);
-  const [maxWidth, ratio] = name === 'panorama' ? [2400, 16 / 9] : [1600, 4 / 3];
+  const [maxWidth, ratio] = ['panorama', 'hero-beranda'].includes(name) ? [2400, 16 / 9] : [1600, 4 / 3];
   const source = sharp(join(folder, fileName)).rotate();
   const { width, height, orientation = 1 } = await source.metadata();
   const [realWidth, realHeight] = orientation >= 5 ? [height, width] : [width, height];
@@ -39,6 +40,15 @@ for (const fileName of readdirSync(folder).sort()) {
   const finalWidth = Math.floor(Math.min(maxWidth, realWidth, realHeight * ratio));
   const finalHeight = Math.round(finalWidth / ratio);
   const info = await source.resize(finalWidth, finalHeight, { fit: 'cover' }).webp({ quality: 78, effort: 5 }).toFile(join(output, `${name}.webp`));
+
+  if (name === 'hero-beranda') {
+    // Phones get a portrait crop of the subject on the right instead of the full-width file.
+    const cropHeight = info.height;
+    const cropWidth = Math.round(cropHeight * 0.8);
+    await sharp(join(folder, fileName)).rotate().resize(finalWidth, finalHeight, { fit: 'cover' })
+      .extract({ left: Math.round((finalWidth - cropWidth) * 0.8), top: 0, width: cropWidth, height: cropHeight })
+      .webp({ quality: 72, effort: 5 }).toFile(join(output, `${name}-mobile.webp`));
+  }
 
   const text = readFileSync(target.file, 'utf8');
   const start = text.indexOf(target.from);
