@@ -10,6 +10,7 @@ seo:
 hero:
   title: "Artikel"
   description: "Informasi Artikel."
+  art: laporan-sertifikasi
   image:
     src: /images/placeholders/landscape.webp
     alt: ""

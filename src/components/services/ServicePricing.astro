@@ -27,7 +27,7 @@ if (pricing.model === 'weight_based') {
   }
 }
 ---
-<section class="pricing" aria-labelledby="pricing-heading">
+<section class="pricing section-shell glass-surface" aria-labelledby="pricing-heading">
   <h2 id="pricing-heading">{heading}</h2>
   <p class="billing">{pricing.billing_label}</p>
   {rows.length > 0 && <div class="table-wrap"><table>
@@ -47,11 +47,13 @@ if (pricing.model === 'weight_based') {
   {pricing.rules.length > 0 && <ul class="rules">{pricing.rules.map((rule: string)=><li>{rule}</li>)}</ul>}
 </section>
 <style>
-  .pricing{width:min(100% - 2rem,75rem);margin:2rem auto;padding:clamp(1rem,3vw,2rem);border:1px solid var(--color-tertiary);border-radius:var(--surface-radius);background:var(--color-background);color:var(--color-primary)}
+  .pricing{padding:clamp(1rem,3vw,2rem);color:var(--color-primary)}
   h2{margin:0 0 .5rem}.billing{font-weight:650}
-  .table-wrap{overflow-x:auto;margin-block:1rem}
+  .table-wrap{overflow-x:auto;margin-block:1rem;padding:.25rem .75rem;border-radius:calc(var(--surface-radius) - .5rem);background:var(--color-background)}
+  tbody tr:last-child td{border-bottom:0}
   table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
   th,td{padding:.75rem;border-bottom:1px solid var(--color-tertiary);vertical-align:top}
   th{white-space:nowrap}td:last-child{white-space:nowrap;font-weight:650}
-  .rules{padding-inline-start:1.25rem}.rules li{margin-block:.4rem}
+  @media(max-width:40rem){.table-wrap{padding-inline:.25rem}table{font-size:.8125rem}th,td{padding:.6rem .4rem}th{white-space:normal}}
+  .rules{margin:0;padding-inline-start:1.25rem;list-style:disc}.rules li{margin-block:.4rem}
 </style>

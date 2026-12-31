@@ -10,6 +10,7 @@ seo:
 hero:
   title: "Tentang Kami"
   description: "Informasi tentang PT. Nariza Teknik Inspeksi."
+  art: rigger
   image:
     src: /images/placeholders/landscape.webp
     alt: ""

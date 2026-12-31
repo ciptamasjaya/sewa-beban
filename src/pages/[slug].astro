@@ -2,9 +2,11 @@
 import { getCollection, getEntry } from 'astro:content';
 import BlockRenderer from '../components/BlockRenderer.astro';
 import PageHero from '../components/PageHero.astro';
-import PageIntro from '../components/PageIntro.astro';
+import ContactBento from '../components/blocks/ContactBento.astro';
+import ServiceTiles from '../components/services/ServiceTiles.astro';
 import ServiceStorefront from '../components/services/ServiceStorefront.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getStartingPrice } from '../lib/price-text.mjs';
 import { dataRepository } from '../lib/data-repository.mjs';
 
 export async function getStaticPaths() {
@@ -19,38 +21,34 @@ const site = siteEntry.data;
 const page = entry.data;
 const serviceEntries = await getCollection('services');
 const allServices = dataRepository.getServices(serviceEntries);
-const services = allServices.filter((service) => !service.draft && page.relatedServiceIds.includes(service.id));
+const publishedServices = allServices.filter((service) => !service.draft);
+const services = publishedServices.filter((service) => page.relatedServiceIds.includes(service.id));
 const pricingEntries = dataRepository.getPricing();
 const navigationEntry = await getEntry('navigation', 'navigation');
+if (!navigationEntry) throw new Error('Data navigasi tidak tersedia.');
+const navigation = navigationEntry.data;
 const variantsEntry = await getEntry('serviceVariants', 'variants');
-const variants = dataRepository.getVariants(variantsEntry ? [variantsEntry] : []);
+if (!variantsEntry) throw new Error('Konten varian tidak tersedia.');
+const variants = dataRepository.getVariants([variantsEntry]);
 const vendors = dataRepository.getVendors();
-const money = (currency: string, amount: number) => new Intl.NumberFormat('id-ID', { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount);
-const serviceCards = services.map((data)=>{
-  const pricing = pricingEntries.find((rate)=>rate.id===data.pricingRef);
-  let amount: number | undefined;
-  if (pricing?.model === 'weight_based') amount = pricing.rate_per_ton;
-  else if (pricing?.billing_period === 'round_trip') {
-    const rates = pricing.rates as unknown as Record<string, Record<string, Record<string, number>>>;
-    const values = Object.values(rates).flatMap((route)=>Object.values(route[data.pricingCategory ?? ''] ?? {}));
-    if (values.length) amount = Math.min(...values);
-  } else if (pricing?.rates) {
-    amount = Math.min(...Object.values(pricing.rates as unknown as Record<string, number>));
-  }
-  return {data, priceText: pricing && amount !== undefined ? `${pricing.display.startingLabel}: ${money(pricing.currency, amount)} ${pricing.billing_label}` : undefined};
+const serviceTiles = services.map((service) => {
+  const price = getStartingPrice(pricingEntries.find((rate) => rate.id === service.pricingRef), service.pricingCategory);
+  return { ...service, note: price && `${price.label}: ${price.value}` };
 });
+const phone = site.contact.phone;
+const hero = page.hero ?? { title: page.seo?.title ?? site.legalName, description: page.seo?.description };
+const facts = [
+  { label: site.ui.phoneLabel, value: phone, href: `tel:${phone.replace(/[^+\d]/g, '')}` },
+  { label: site.ui.areaServedLabel, value: site.areaServed },
+];
+const action = { label: navigation.quoteLabel, href: `https://wa.me/${phone.replace(/\D/g, '')}` };
 ---
 <BaseLayout site={site} title={page.seo?.title} description={page.seo?.description} relatedServiceIds={page.relatedServiceIds}>
-  {page.hero ? <PageHero hero={page.hero}/> : <PageIntro title={page.seo?.title ?? site.legalName} />}
-  {page.placeholder
-    ? <p class="page-placeholder">{site.ui.placeholderMessage}</p>
-    : <>{page.blocks.length > 0 && <BlockRenderer blocks={page.blocks} site={site} />}
-      {page.slug === 'layanan' && (!navigationEntry || !variantsEntry) && <p class="page-placeholder">{site.ui.placeholderMessage}</p>}
-      {page.slug === 'layanan' && navigationEntry && variantsEntry && <ServiceStorefront variants={variants} services={allServices.filter((service) => !service.draft)} vendors={vendors} pricing={pricingEntries} site={site} navigation={navigationEntry.data}/>}</>}
-  {serviceCards.length > 0 && <section class="service-grid bento-grid">{serviceCards.map(({data,priceText},index)=><article class:list={["glass-surface",{"bento-wide":index%4===0}]}><h2><a href={data.path}>{data.title}</a></h2><p>{data.summary}</p>{priceText && <p class="price-summary">{priceText}</p>}</article>)}</section>}
+  <PageHero {...hero} facts={facts} action={action} />
+  {page.blocks.length > 0 && <BlockRenderer blocks={page.blocks} site={site} />}
+  {page.slug === 'layanan' && <ServiceStorefront variants={variants} services={publishedServices} vendors={vendors} pricing={pricingEntries} site={site} navigation={navigation} />}
+  {page.placeholder && <ContactBento site={site} navigation={navigation} message={site.ui.placeholderMessage} />}
+  {serviceTiles.length > 0
+    ? <ServiceTiles id="services-heading" heading={site.ui.footer.servicesLabel} items={serviceTiles} />
+    : page.placeholder && <ServiceTiles id="services-heading" heading={site.ui.footer.servicesLabel} items={publishedServices} />}
 </BaseLayout>
-
-<style>
-  .page-placeholder { width: min(100% - 2rem, 68rem); margin: 0 auto; padding-block: 1rem 4rem; }
-.service-grid{width:min(100% - 2rem,75rem);margin:1rem auto 3rem}.service-grid article{padding:1.25rem}.service-grid a{display:inline-flex;align-items:center;min-height:44px}.price-summary{font-weight:650}
-</style>

@@ -2,15 +2,17 @@
 import type { CollectionEntry } from 'astro:content';
 import type { z } from 'astro/zod';
 import { blockSchema } from '../../lib/schemas.mjs';
+import EquipmentArt from '../EquipmentArt.astro';
 
 type HeroBlock = Extract<z.infer<typeof blockSchema>, { type: 'hero-slides' }>;
 interface Props {
   block: HeroBlock;
   labels: CollectionEntry<'site'>['data']['ui']['carousel'];
   firstHeadingLevel?: 'h1' | 'h2';
+  tiles?: { title: string; path: string; slug: string }[];
 }
 
-const { block, labels, firstHeadingLevel = 'h2' } = Astro.props;
+const { block, labels, firstHeadingLevel = 'h2', tiles = [] } = Astro.props;
 const slides = block.slides.map((slide) => {
   const emphasis = slide.emphasis ?? '';
   const start = emphasis ? slide.title.indexOf(emphasis) : -1;
@@ -25,7 +27,7 @@ const count = slides.length;
 ---
 <section
   id={block.id}
-  class="hero-slides"
+  class="hero-slides hero-scene"
   role="region"
   aria-roledescription={labels.roleDescription}
   aria-label={block.slides[0].title}
@@ -35,6 +37,8 @@ const count = slides.length;
   data-pause-label={labels.pauseLabel}
   data-play-label={labels.playLabel}
 >
+  <div class="hero-slides__grid">
+  <div class="hero-slides__panel glass-dark">
   <div class="hero-slides__viewport">
     {slides.map((slide, index) => (
       <article
@@ -62,6 +66,11 @@ const count = slides.length;
     <button type="button" data-next aria-label={labels.nextLabel}>
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
     </button>
+  </div>
+  </div>
+  {tiles.length > 0 && <ul class="hero-slides__tiles">
+    {tiles.map((tile) => <li class="glass-dark lift"><a href={tile.path}><EquipmentArt kind={tile.slug} /><span>{tile.title}</span></a></li>)}
+  </ul>}
   </div>
 </section>
 
@@ -127,65 +136,26 @@ const count = slides.length;
 </script>
 
 <style>
-  .hero-slides {
-    width: 100%;
-    margin: 0;
-    overflow: hidden;
-    background: var(--color-primary);
-    color: var(--color-background);
-  }
-  .hero-slides[data-ready] {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    min-block-size: clamp(34rem, 78svh, 48rem);
-  }
+  .hero-slides { width: 100%; padding-block: calc(var(--header-height) + 1.5rem) clamp(1.5rem, 4vw, 3rem); }
+  .hero-slides__grid { display: grid; gap: var(--bento-gap); width: min(100% - 2rem, var(--page-width)); margin-inline: auto; }
+  .hero-slides__panel { display: grid; min-width: 0; grid-template-rows: minmax(0, 1fr) auto; min-block-size: clamp(26rem, 60svh, 34rem); padding: clamp(1.5rem, 4vw, 3rem); }
   .hero-slides__viewport { display: grid; }
-  .hero-slides__slide {
-    box-sizing: border-box;
-    width: min(100% - 2rem, 80rem);
-    min-block-size: clamp(34rem, 78svh, 48rem);
-    margin-inline: auto;
-    padding-block: 4rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  .hero-slides[data-ready] .hero-slides__slide { min-block-size: 0; }
+  .hero-slides__slide { display: flex; min-width: 0; flex-direction: column; justify-content: center; padding-block: 1rem; }
   .hero-slides__slide[hidden] { display: none !important; }
-  .hero-slides__title {
-    max-width: 14ch;
-    margin: 0;
-    font-size: clamp(3rem, 9vw, 7rem);
-    font-weight: 700;
-    line-height: 1.04;
-    letter-spacing: -.045em;
-    text-wrap: balance;
-  }
-  .hero-slides__title em {
-    color: var(--color-accent);
-    font-style: normal;
-  }
-  .hero-slides__description {
-    max-width: 62ch;
-    margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
-    font-size: clamp(1.125rem, 2vw, 1.5rem);
-    line-height: 1.5;
-  }
-  .hero-slides__controls {
-    display: none;
-    width: min(100% - 2rem, 68rem);
-    margin-inline: auto;
-    padding-block: 0 1.5rem;
-    align-items: center;
-    justify-content: center;
-    gap: .5rem;
-  }
+  .hero-slides__title { margin: 0; font-size: clamp(2.5rem, 1.2rem + 5vw, 5rem); line-height: 1.04; letter-spacing: -.04em; overflow-wrap: break-word; }
+  .hero-slides__title em { color: var(--color-tertiary); font-style: normal; }
+  .hero-slides__description { max-width: 52ch; margin: clamp(1rem, 3vw, 1.75rem) 0 0; font-size: clamp(1.0625rem, 1rem + .5vw, 1.3rem); line-height: 1.5; }
+  .hero-slides__controls { display: none; align-items: center; gap: .5rem; }
   .hero-slides[data-ready] .hero-slides__controls { display: flex; }
+  .hero-slides__tiles { display: grid; gap: var(--bento-gap); grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+  .hero-slides__tiles li { min-width: 0; }
+  .hero-slides__tiles a { display: flex; height: 100%; flex-direction: column; justify-content: space-between; gap: .75rem; padding: 1rem; border-radius: inherit; font-weight: 700; line-height: 1.3; }
+  .hero-slides__tiles :global(svg) { flex: 1; min-height: 5rem; height: 6rem; }
   .hero-slides button {
     display: grid;
     place-items: center;
-    inline-size: 2.5rem;
-    block-size: 2.5rem;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
     padding: 0;
     border: 1px solid currentColor;
     border-radius: 50%;
@@ -193,20 +163,13 @@ const count = slides.length;
     color: inherit;
     cursor: pointer;
   }
-  .hero-slides button:hover { background: var(--color-secondary); }
-  .hero-slides button:focus-visible { outline-color: var(--color-background); }
-  .hero-slides button svg {
-    inline-size: 1.125rem;
-    block-size: 1.125rem;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
+  .hero-slides button:hover { background: var(--color-background); color: var(--color-primary); }
+  .hero-slides button svg { inline-size: 1.125rem; block-size: 1.125rem; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .hero-slides__play-icon,
   .hero-slides [data-rotating="false"] .hero-slides__pause-icon { display: none; }
   .hero-slides [data-rotating="false"] .hero-slides__play-icon { display: block; }
-  @media (max-width: 25rem) {
-    .hero-slides__title { font-size: clamp(2.25rem, 12vw, 3rem); }
+  @media (min-width: 60rem) {
+    .hero-slides__grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+    .hero-slides__tiles { grid-auto-rows: 1fr; }
   }
 </style>

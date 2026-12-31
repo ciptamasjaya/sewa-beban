@@ -32,6 +32,9 @@ export const imageSchema = z.strictObject({
   }
 });
 
+/** Decorative schematic used when no real photo exists. */
+const artSchema = z.enum(['counterweight', 'water-bag', 'load-cell', 'los-bak', 'mobile-crane', 'uji-beban', 'rigger', 'laporan-sertifikasi']);
+
 const actionSchema = z.strictObject({
   label: filled,
   href: z.string().refine(isSafeHref, 'Tautan tidak aman.'),
@@ -60,6 +63,7 @@ const heroSlidesBlock = z.strictObject({
     title: filled.max(80),
     emphasis: filled.max(80).optional(),
     description: filled.max(220),
+    art: artSchema.optional(),
   }).superRefine((slide, ctx) => {
     if (!slide.emphasis) return;
     const first = slide.title.indexOf(slide.emphasis);
@@ -166,7 +170,7 @@ export const pageSchema = z.strictObject({
   draft: z.boolean(),
   placeholder: z.boolean().default(false),
   seo: seoSchema.optional(),
-  hero: z.strictObject({ title: filled, description: filled.optional(), image: imageSchema }).optional(),
+  hero: z.strictObject({ title: filled, description: filled.optional(), image: imageSchema, art: artSchema.optional() }).optional(),
   relatedServiceIds: z.array(z.number().int().positive()).default([]),
   blocks: blocksSchema,
 }).superRefine((page, ctx) => {

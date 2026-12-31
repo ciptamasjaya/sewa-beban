@@ -1,0 +1,51 @@
+---
+import EquipmentArt from '../EquipmentArt.astro';
+import { zigzagSpans } from '../../lib/bento-layout.mjs';
+
+interface Props {
+  id: string;
+  heading: string;
+  items: { title: string; summary: string; path: string; slug: string; note?: string }[];
+}
+const { id, heading, items } = Astro.props;
+const spans = zigzagSpans(items.length);
+---
+<section class="section-shell" aria-labelledby={id}>
+  <h2 id={id}>{heading}</h2>
+  <div class="tiles">{items.map((item, index) => <article
+    class:list={['tile', 'glass-surface', 'lift', { wide: spans[index] >= 4, 'tablet-wide': index === items.length - 1 && items.length % 2 === 1 }]}
+    style={`--span:${spans[index]}`}
+  >
+    <div class="art"><EquipmentArt kind={item.slug} /></div>
+    <div class="copy">
+      <h3><a href={item.path}>{item.title}</a></h3>
+      <p>{item.summary}</p>
+      {item.note && <p class="note">{item.note}</p>}
+    </div>
+  </article>)}</div>
+</section>
+
+<style>
+  .tiles { display: grid; gap: var(--bento-gap); grid-template-columns: minmax(0, 1fr); }
+  .tile { position: relative; display: grid; min-width: 0; grid-template-columns: 6rem minmax(0, 1fr); padding: .6rem; }
+  .art { display: grid; overflow: hidden; padding: .75rem; border-radius: calc(var(--surface-radius) - .5rem); background: linear-gradient(145deg, color-mix(in srgb, var(--color-secondary) 38%, transparent), color-mix(in srgb, var(--color-tertiary) 70%, transparent)); }
+  .copy { padding: .9rem; overflow-wrap: break-word; }
+  h3 { margin: 0; font-size: clamp(1.2rem, 1.05rem + .6vw, 1.6rem); }
+  h3 a::after { content: ''; position: absolute; inset: 0; border-radius: var(--surface-radius); }
+  h3 a:focus-visible { outline: none; }
+  .tile:focus-within { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+  p { margin: .5rem 0 0; font-size: .9375rem; line-height: 1.55; }
+  .note { font-weight: 700; }
+  @media (min-width: 40rem) {
+    .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tile { grid-template-columns: minmax(0, 1fr); grid-template-rows: 9rem 1fr; }
+    .tablet-wide { grid-column: span 2; }
+  }
+  @media (min-width: 64rem) {
+    .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .tiles > .tile { grid-column: span var(--span); }
+    .tiles > .wide { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: minmax(15rem, 1fr); }
+    .wide .copy { align-self: end; padding: 1.5rem; }
+    .wide h3 { font-size: 2rem; }
+  }
+</style>

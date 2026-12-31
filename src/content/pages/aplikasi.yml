@@ -10,6 +10,7 @@ seo:
 hero:
   title: "Aplikasi"
   description: "Informasi Aplikasi."
+  art: mobile-crane
   image:
     src: /images/placeholders/landscape.webp
     alt: ""

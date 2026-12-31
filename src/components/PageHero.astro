@@ -1,20 +1,59 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-interface Props { hero: NonNullable<CollectionEntry<'pages'>['data']['hero']> }
-const {hero}=Astro.props;
+import type { z } from 'astro/zod';
+import { imageSchema } from '../lib/schemas.mjs';
+import EquipmentArt from './EquipmentArt.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: z.infer<typeof imageSchema>;
+  art?: string;
+  facts: { label: string; value: string; href?: string }[];
+  action: { label: string; href: string };
+}
+const { title, description, image, art, facts, action } = Astro.props;
+const photo = image && !image.placeholder ? image : undefined;
 ---
-<header class="page-hero">
- <img src={hero.image.src} alt={hero.image.alt} width={hero.image.width} height={hero.image.height} loading="eager" fetchpriority="high"/>
- <div class="hero-inner"><div class="hero-copy glass-surface"><h1>{hero.title}</h1>{hero.description && <p>{hero.description}</p>}</div></div>
+<header class="page-hero hero-scene">
+  <div class="hero-grid">
+    <div class="hero-copy glass-dark">
+      <slot />
+      <h1>{title}</h1>
+      {description && <p>{description}</p>}
+      <a class="button button-light" href={action.href}>{action.label}</a>
+    </div>
+    <div class:list={['hero-media', 'glass-dark', { 'has-photo': photo }]}>
+      {photo
+        ? <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="eager" fetchpriority="high" />
+        : <EquipmentArt kind={art} />}
+    </div>
+    {facts.length > 0 && <dl class="hero-facts">
+      {facts.map((fact) => <div class="glass-dark"><dt>{fact.label}</dt><dd>{fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}</dd></div>)}
+    </dl>}
+  </div>
 </header>
+
 <style>
-.page-hero{position:relative;isolation:isolate;display:grid;align-items:end;width:100%;min-height:clamp(20rem,40vw,34rem);overflow:hidden;background:linear-gradient(125deg,var(--color-primary),var(--color-secondary) 65%,var(--color-tertiary))}
-.page-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.page-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--color-primary) 40%,transparent),transparent);z-index:-1}
-.hero-inner{width:min(100% - 2rem,75rem);margin-inline:auto;padding-block:clamp(1.5rem,5vw,4rem)}
-.hero-copy{width:min(100%,42rem);padding:clamp(1.25rem,4vw,2.5rem);color:var(--color-primary);box-shadow:0 12px 32px color-mix(in srgb,var(--color-primary) 30%,transparent),inset 0 1px 0 var(--color-background)}
-h1{font-size:clamp(2.25rem,6vw,4.5rem);line-height:1.08;letter-spacing:-.03em;margin:0 0 .75rem;overflow-wrap:anywhere}
-p{font-size:clamp(1rem,2vw,1.2rem);margin:0}
-@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hero-copy{background:color-mix(in srgb,var(--color-background) 78%,transparent);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}}
-@media(prefers-reduced-transparency:reduce){.hero-copy{background:var(--color-background);backdrop-filter:none;-webkit-backdrop-filter:none}}
+  .page-hero { padding-block: calc(var(--header-height) + 1.5rem) clamp(1.5rem, 4vw, 3rem); }
+  .hero-grid { display: grid; gap: var(--bento-gap); width: min(100% - 2rem, var(--page-width)); margin-inline: auto; }
+  .hero-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: clamp(1.5rem, 4vw, 3rem); }
+  h1 { margin: 0; font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.5rem); line-height: 1.05; letter-spacing: -.035em; overflow-wrap: break-word; }
+  p { max-width: 54ch; margin: 1rem 0 0; font-size: clamp(1rem, .95rem + .4vw, 1.2rem); }
+  .button { margin-block-start: 1.75rem; }
+  .hero-media { overflow: hidden; height: 13rem; padding: 1.25rem; }
+  .hero-media.has-photo { padding: .5rem; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--surface-radius) - .5rem); }
+  .hero-facts { display: grid; gap: var(--bento-gap); grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); margin: 0; }
+  .hero-facts > div { min-width: 0; padding: 1.1rem 1.25rem; }
+  dt { color: var(--color-tertiary); font-size: .8125rem; font-weight: 700; }
+  dd { display: flex; min-height: 44px; align-items: center; margin: .2rem 0 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+  dd a { display: inline-flex; min-height: 44px; align-items: center; }
+  @media (min-width: 60rem) {
+    .hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: minmax(17rem, 1fr) auto; min-height: 30rem; }
+    .hero-copy { grid-row: 1 / -1; }
+    .hero-media { height: auto; min-height: 0; }
+    .hero-media :global(svg), .hero-media img { position: absolute; inset: 0; padding: 1.25rem; }
+    .hero-media { position: relative; }
+    .hero-media.has-photo img { padding: .5rem; }
+  }
 </style>

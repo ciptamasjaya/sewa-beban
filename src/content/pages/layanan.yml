@@ -10,6 +10,7 @@ seo:
 hero:
   title: Layanan
   description: Layanan sewa peralatan uji beban, pengujian beban, dukungan rigger, mobilisasi, demobilisasi, laporan, dan sertifikasi sesuai lingkup pekerjaan.
+  art: counterweight
   image:
     src: /images/placeholders/landscape.webp
     alt: ""

@@ -1,21 +1,29 @@
 ---
 import type { z } from 'astro/zod';
 import { blockSchema } from '../../lib/schemas.mjs';
+import { zigzagSpans } from '../../lib/bento-layout.mjs';
+import EquipmentArt from '../EquipmentArt.astro';
 
 type BentoBlock = Extract<z.infer<typeof blockSchema>, { type: 'bento-grid' }>;
 type HeroBlock = Extract<z.infer<typeof blockSchema>, { type: 'hero-slides' }>;
 interface Props { block: BentoBlock; slides: HeroBlock['slides'] }
 const { block, slides } = Astro.props;
+const spans = zigzagSpans(slides.length);
 ---
 <section id={block.id} class="bento-section" aria-labelledby={`${block.id}-title`} data-panorama-cover>
   <div class="bento-section__inner">
     <h2 id={`${block.id}-title`}>{block.heading}</h2>
     <div class="bento-section__grid">
       {slides.map((slide, index) => (
-        <article class:list={['bento-section__card', { 'glass-surface': index !== 0 }]}>
-          <span class="bento-section__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-          <h3>{slide.title}</h3>
-          <p>{slide.description}</p>
+        <article
+          class:list={['bento-section__card', index === 0 ? 'is-dark' : 'glass-surface', { 'is-wide': spans[index] >= 4 }]}
+          style={`--span:${spans[index]}`}
+        >
+          {slide.art && <div class="bento-section__art"><EquipmentArt kind={slide.art} /></div>}
+          <div class="bento-section__copy">
+            <h3>{slide.title}</h3>
+            <p>{slide.description}</p>
+          </div>
         </article>
       ))}
     </div>
@@ -25,33 +33,33 @@ const { block, slides } = Astro.props;
 <style>
   .bento-section {
     position: relative;
+    isolation: isolate;
     z-index: 1;
     padding-block: clamp(3rem, 7vw, 6rem);
-    background: var(--color-background);
+    background:
+      radial-gradient(circle at 94% 30%, color-mix(in srgb, var(--color-accent) 42%, var(--color-background)) 0 13rem, transparent 13.1rem),
+      radial-gradient(circle at 30% 74%, color-mix(in srgb, var(--color-secondary) 48%, var(--color-background)) 0 15rem, transparent 15.1rem),
+      linear-gradient(160deg, var(--color-background) 30%, color-mix(in srgb, var(--color-tertiary) 80%, var(--color-background)));
     box-shadow: 0 -1.25rem 2.5rem color-mix(in srgb, var(--color-primary) 12%, transparent);
   }
-  .bento-section__inner { width: min(100% - 2rem, 80rem); margin-inline: auto; }
-  h2 { max-width: 16ch; margin: 0 0 1.5rem; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.08; letter-spacing: -.035em; }
+  .bento-section__inner { width: min(100% - 2rem, var(--page-width)); margin-inline: auto; }
+  h2 { margin: 0 0 1.5rem; font-size: clamp(2rem, 5vw, 3.75rem); line-height: 1.08; letter-spacing: -.035em; }
   .bento-section__grid { display: grid; gap: var(--bento-gap); grid-template-columns: minmax(0, 1fr); }
-  .bento-section__card {
-    display: flex;
-    min-width: 0;
-    min-height: 15rem;
-    flex-direction: column;
-    padding: clamp(1.25rem, 3vw, 2rem);
-  }
-  .bento-section__card:first-child {
-    border: 1px solid var(--color-primary);
+  .bento-section__card { display: grid; min-width: 0; grid-template-rows: auto 1fr; gap: 1.25rem; padding: clamp(1.25rem, 2.5vw, 2rem); }
+  .is-dark {
     border-radius: var(--surface-radius);
-    background: var(--color-primary);
+    background: linear-gradient(140deg, var(--color-primary) 50%, color-mix(in srgb, var(--color-secondary) 70%, var(--color-primary)));
+    box-shadow: 0 18px 40px -18px color-mix(in srgb, var(--color-primary) 60%, transparent);
     color: var(--color-background);
   }
-  .bento-section__number { font-size: .75rem; font-weight: 800; letter-spacing: .16em; }
-  .bento-section__card:first-child .bento-section__number { color: var(--color-tertiary); }
-  h3 { max-width: 20ch; margin: auto 0 .75rem; font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.12; letter-spacing: -.025em; }
+  .bento-section__art { height: 9rem; }
+  .bento-section__copy { align-self: end; }
+  h3 { margin: 0 0 .6rem; font-size: clamp(1.4rem, 1.2rem + 1vw, 2rem); line-height: 1.12; letter-spacing: -.025em; }
   p { max-width: 56ch; margin: 0; line-height: 1.55; }
   @media (min-width: 48rem) {
-    .bento-section__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .bento-section__card:first-child { grid-column: span 2; }
+    .bento-section__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .bento-section__card { grid-column: span var(--span); }
+    .is-wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); grid-template-rows: minmax(15rem, 1fr); }
+    .is-wide .bento-section__art { order: 1; height: auto; }
   }
 </style>

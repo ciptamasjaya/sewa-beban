@@ -13,7 +13,7 @@ const iconPaths = {
   phone: ['M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.7L7.4 10a16 16 0 0 0 6.6 6.6l1.6-1.6a2 2 0 0 1 1.7-.6l3 .5a2 2 0 0 1 1.7 2Z'],
 };
 ---
-<nav class="bottom-nav glass-surface" aria-label={navigation.ariaLabel}>
+<nav class="bottom-nav glass-surface glass-nav" aria-label={navigation.ariaLabel}>
   {navigation.items.map((item) => {
     const active = pathname === item.href || pathname.startsWith(item.href);
     return <a href={item.href} class:list={{ active }} aria-current={pathname === item.href ? 'page' : active ? 'location' : undefined} aria-label={item.label}>
@@ -33,7 +33,7 @@ const iconPaths = {
     inset-block-end: max(.375rem, env(safe-area-inset-bottom, 0px));
     z-index: 30;
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     padding: .25rem;
     color: var(--color-primary);
   }

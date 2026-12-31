@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props {
+  site: CollectionEntry<'site'>['data'];
+  navigation: CollectionEntry<'navigation'>['data'];
+  message?: string;
+}
+const { site, navigation, message } = Astro.props;
+const whatsapp = `https://wa.me/${site.contact.phone.replace(/\D/g, '')}`;
+---
+<section class="section-shell" aria-label={site.ui.footer.contactLabel}>
+  <div class="bento-grid">
+    {message && <p class="tile message bento-wide glass-surface">{message}</p>}
+    <div class:list={['tile', 'quote', { 'bento-full': !message }]}><h2>{site.legalName}</h2><a class="button button-light" href={whatsapp}>{navigation.quoteLabel}</a></div>
+    <div class="tile glass-surface"><h3>{site.ui.emailLabel}</h3><p><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p></div>
+    <div class="tile bento-wide glass-surface"><h3>{site.ui.addressLabel}</h3><p>{site.address}</p></div>
+  </div>
+</section>
+
+<style>
+  .tile { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: clamp(1.25rem, 3vw, 2rem); overflow-wrap: anywhere; }
+  .message { margin: 0; justify-content: flex-end; font-family: Georgia, 'Liberation Serif', 'Times New Roman', serif; font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2.25rem); font-weight: 700; line-height: 1.2; }
+  .quote { min-height: 13rem; align-items: flex-start; border-radius: var(--surface-radius); background: linear-gradient(150deg, var(--color-primary) 55%, color-mix(in srgb, var(--color-secondary) 65%, var(--color-primary))); color: var(--color-background); }
+  h2 { margin: 0; font-size: 1.6rem; }
+  h3 { margin: 0; font-size: 1.1rem; }
+  p { margin: 0; }
+  p a { display: inline-flex; min-height: 44px; align-items: center; font-weight: 700; }
+</style>

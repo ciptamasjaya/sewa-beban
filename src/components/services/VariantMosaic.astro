@@ -1,0 +1,80 @@
+---
+import EquipmentArt from '../EquipmentArt.astro';
+import { mosaicSpans } from '../../lib/bento-layout.mjs';
+import { getVariantPrice } from '../../lib/price-text.mjs';
+import { getVariantDetailPath } from '../../lib/variant-route.mjs';
+
+interface Props { items: any[]; vendors: any[]; pricing: any[]; site: any; navigation: any }
+const { items, vendors, pricing, site, navigation } = Astro.props;
+const spans = mosaicSpans(items.length);
+const phone = site.contact.phone.replace(/\D/g, '');
+const cards = items.map((item, index) => {
+  const vendor = vendors.find((entry) => entry.id === item.vendorId);
+  if (!vendor) throw new Error(`Missing vendor for ${item.sku}`);
+  const text = navigation.quoteMessageTemplate.replaceAll('{name}', item.name).replaceAll('{sku}', item.sku);
+  return {
+    item,
+    vendor,
+    span: spans[index],
+    price: getVariantPrice(pricing.find((entry) => entry.id === item.pricingRef), item),
+    quoteHref: `https://wa.me/${phone}?text=${encodeURIComponent(text)}`,
+  };
+});
+---
+<div class="mosaic">
+  {cards.map(({ item, vendor, span, price, quoteHref }, index) => <article
+    class:list={['card', 'glass-surface', 'lift', { lead: span.rows === 2, wide: span.columns >= 2 && span.rows === 1, 'tablet-wide': index === 0 || (index === cards.length - 1 && cards.length % 2 === 0) }]}
+    style={`--columns:${span.columns};--rows:${span.rows}`}
+  >
+    <a class="detail" href={getVariantDetailPath(item.serviceSlug, item.slug)} aria-label={`${navigation.serviceDetailLabel}: ${item.name}`}>
+      <div class:list={['media', { 'has-photo': !item.image.placeholder }]}>
+        {item.image.placeholder
+          ? <EquipmentArt kind={item.serviceSlug} />
+          : <img src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} loading="lazy" decoding="async" />}
+      </div>
+      <div class="copy">
+        <p class="meta"><span class="mode">{item.offerMode === 'rental' ? navigation.rentalLabel : navigation.saleLabel}</span><span>{item.sku}</span></p>
+        <h3>{item.name}</h3>
+        <p class="description">{item.description}</p>
+        <p class="vendor">{navigation.vendorLabel}: {vendor.name}</p>
+        {price && <p class="price">{price}</p>}
+      </div>
+    </a>
+    <a class="button" href={quoteHref} aria-label={`${navigation.quoteLabel}: ${item.name}`}>{navigation.quoteLabel}</a>
+  </article>)}
+</div>
+
+<style>
+  .mosaic { display: grid; gap: var(--bento-gap); grid-template-columns: minmax(0, 1fr); }
+  .card { display: flex; min-width: 0; flex-direction: column; padding: .6rem; }
+  .detail { display: grid; flex: 1; grid-template-columns: 7rem minmax(0, 1fr); gap: .25rem; border-radius: calc(var(--surface-radius) - .5rem); }
+  .media { display: grid; min-height: 7rem; overflow: hidden; padding: .75rem; border-radius: calc(var(--surface-radius) - .5rem); background: linear-gradient(145deg, color-mix(in srgb, var(--color-tertiary) 70%, transparent), color-mix(in srgb, var(--color-secondary) 30%, transparent)); }
+  .media.has-photo { padding: 0; }
+  .media img { width: 100%; height: 100%; object-fit: cover; }
+  .copy { padding: .75rem; overflow-wrap: anywhere; }
+  .copy p { margin: .35rem 0 0; }
+  .copy .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .6rem; margin: 0; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+  .mode { padding: .1rem .6rem; border-radius: 99px; background: var(--color-primary); color: var(--color-background); font-weight: 700; }
+  h3 { margin: .6rem 0 0; font-size: 1.3rem; }
+  .description { font-size: .9375rem; line-height: 1.5; }
+  .vendor { font-size: .8125rem; }
+  .copy .price { margin-block-start: .6rem; font-size: 1.0625rem; font-weight: 750; line-height: 1.35; }
+  .card > .button { margin: .4rem; }
+  @media (min-width: 40rem) {
+    .mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tablet-wide { grid-column: span 2; }
+    .card:not(.tablet-wide) .detail { grid-template-columns: minmax(0, 1fr); grid-template-rows: 9rem 1fr; }
+    .tablet-wide .detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  }
+  @media (min-width: 64rem) {
+    .mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .mosaic > .card { grid-column: span var(--columns); grid-row: span var(--rows); }
+    .mosaic > .card .detail { grid-template-columns: minmax(0, 1fr); grid-template-rows: 9rem 1fr; }
+    .mosaic > .wide .detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr; }
+    .mosaic > .lead .detail { grid-template-rows: minmax(16rem, 1fr) auto; }
+    .lead .media { padding: 2rem; }
+    .lead .media :global(svg) { max-height: 24rem; align-self: center; }
+    .lead h3 { font-size: 2.25rem; }
+    .lead .copy .price { font-size: 1.375rem; }
+  }
+</style>

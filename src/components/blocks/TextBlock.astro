@@ -7,36 +7,23 @@ type TextBlock = Extract<z.infer<typeof blockSchema>, { type: 'text' }>;
 interface Props { block: TextBlock }
 const { block } = Astro.props;
 ---
-<div id={block.id} class="copy-block">
+<section id={block.id} class:list={['copy-block', 'section-shell', 'glass-surface', { 'has-image': block.image }]} aria-labelledby={`${block.id}-title`}>
+  <h2 id={`${block.id}-title`}>{block.heading}</h2>
   <div class="copy">
-    <h2>{block.heading}</h2>
     {block.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-    {block.action && <a class="action" href={block.action.href}>{block.action.label}</a>}
+    {block.action && <a class="button" href={block.action.href}>{block.action.label}</a>}
   </div>
   {block.image && <ContentImage image={block.image} />}
-</div>
+</section>
 
 <style>
-  .copy-block {
-    width: min(100% - 2rem, 68rem);
-    margin: clamp(2rem, 5vw, 4rem) auto;
-    display: grid;
-    gap: 2rem;
+  .copy-block { display: grid; gap: 1.25rem clamp(1.5rem, 5vw, 4rem); padding: clamp(1.5rem, 4vw, 3rem); }
+  .copy-block > h2 { margin: 0; }
+  .copy-block :global(img) { width: 100%; height: auto; border-radius: calc(var(--surface-radius) - .5rem); }
+  .copy { max-width: 60ch; font-size: 1.0625rem; }
+  .button { margin-block-start: .75rem; }
+  @media (min-width: 48rem) {
+    .copy-block { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+    .copy-block :global(img) { grid-column: 1 / -1; }
   }
-  .copy-block :global(img) { max-width: 100%; height: auto; border-radius: var(--surface-radius); }
-  .copy { max-width: 60ch; }
-  h2 { margin: 0 0 0.75rem; }
-  .action {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-top: 0.5rem;
-    padding: 0.6rem 1.4rem;
-    border-radius: 0.75rem;
-    background: var(--color-primary);
-    color: var(--color-background);
-    font-weight: 600;
-  }
-  .action:hover { background: color-mix(in srgb, var(--color-primary) 85%, var(--color-accent)); }
-  @media (min-width: 48rem) { .copy-block:has(img) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; } }
 </style>

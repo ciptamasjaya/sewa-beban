@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import type { z } from 'astro/zod';
 import { blockSchema } from '../../lib/schemas.mjs';
+import EquipmentArt from '../EquipmentArt.astro';
 
 type PanoramaBlock = Extract<z.infer<typeof blockSchema>, { type: 'panorama' }>;
 interface Props { block: PanoramaBlock; site: CollectionEntry<'site'>['data'] }
@@ -9,19 +10,12 @@ const { block, site } = Astro.props;
 ---
 <section id={block.id} class="panorama" aria-labelledby={`${block.id}-title`} data-panorama>
   <div class="panorama__media">
-    <div class="panorama__scene" aria-hidden="true"></div>
-    <img
-      src={block.image.src}
-      alt={block.image.alt}
-      width={block.image.width}
-      height={block.image.height}
-      loading="lazy"
-      decoding="async"
-    />
+    <div class="panorama__scene" aria-hidden="true"><EquipmentArt kind="mobile-crane" /></div>
+    {!block.image.placeholder && <img src={block.image.src} alt={block.image.alt} width={block.image.width} height={block.image.height} loading="lazy" decoding="async" />}
   </div>
   <div class="panorama__shade" aria-hidden="true"></div>
   <div class="panorama__content">
-    <div class="panorama__panel glass-surface">
+    <div class="panorama__panel glass-dark">
       <p>{site.ui.areaServedLabel}: {site.areaServed}</p>
       <h2 id={`${block.id}-title`}>{site.legalName}</h2>
     </div>
@@ -63,7 +57,6 @@ const { block, site } = Astro.props;
     isolation: isolate;
     width: 100%;
     min-height: clamp(25rem, 65svh, 42rem);
-    margin-block-start: clamp(2rem, 6vw, 5rem);
     overflow: hidden;
     background: var(--color-primary);
   }
@@ -77,31 +70,15 @@ const { block, site } = Astro.props;
     inset: 0;
     overflow: hidden;
     background:
-      radial-gradient(circle at 76% 27%, color-mix(in srgb, var(--color-tertiary) 55%, transparent), transparent 22%),
+      radial-gradient(circle at 24% 70%, color-mix(in srgb, var(--color-accent) 80%, var(--color-primary)) 0 10rem, transparent 10.1rem),
       linear-gradient(155deg, var(--color-secondary), var(--color-primary) 66%);
   }
-  .panorama__scene::before,
-  .panorama__scene::after {
-    position: absolute;
-    inset-inline: 0;
-    content: '';
-  }
-  .panorama__scene::before {
-    inset-block-end: 0;
-    height: 58%;
-    clip-path: polygon(0 58%, 15% 34%, 29% 52%, 47% 17%, 64% 45%, 80% 22%, 100% 53%, 100% 100%, 0 100%);
-    background: color-mix(in srgb, var(--color-tertiary) 33%, var(--color-primary));
-  }
-  .panorama__scene::after {
-    inset-block-end: 0;
-    height: 40%;
-    clip-path: polygon(0 37%, 18% 59%, 39% 26%, 61% 49%, 83% 19%, 100% 43%, 100% 100%, 0 100%);
-    background: color-mix(in srgb, var(--color-secondary) 55%, var(--color-primary));
-  }
+  .panorama__scene { color: var(--color-background); }
+  .panorama__scene :global(svg) { position: absolute; inset-inline-end: 14%; inset-block-end: 17%; width: min(78%, 46rem); height: auto; }
   img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .panorama__shade { position: absolute; inset: 0; background: var(--color-primary); opacity: var(--panorama-dim, 0); }
   .panorama__content { position: relative; display: flex; min-height: inherit; align-items: end; padding: clamp(1rem, 4vw, 3rem); }
-  .panorama__panel { max-width: 40rem; padding: clamp(1.25rem, 4vw, 2.5rem); color: var(--color-primary); }
+  .panorama__panel { max-width: 40rem; padding: clamp(1.25rem, 4vw, 2.5rem); }
   p { margin: 0 0 .75rem; font-size: .875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
   h2 { margin: 0; font-size: clamp(1.75rem, 4vw, 3.5rem); line-height: 1.1; letter-spacing: -.03em; }
   @media (min-width: 48rem) { .panorama { position: sticky; inset-block-start: 0; } }

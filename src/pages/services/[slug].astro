@@ -1,7 +1,9 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import BlockRenderer from '../../components/BlockRenderer.astro';
-import PageIntro from '../../components/PageIntro.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceTiles from '../../components/services/ServiceTiles.astro';
+import { getStartingPrice } from '../../lib/price-text.mjs';
 import ServicePricing from '../../components/services/ServicePricing.astro';
 import ServiceVariants from '../../components/services/ServiceVariants.astro';
 import IndependentJsonLd from '../../components/seo/IndependentJsonLd.astro';
@@ -31,6 +33,14 @@ const relatedServices = service.relatedServiceIds
   .filter(id=>id!==service.id)
   .map(id=>allServices.find((record)=>record.id===id))
   .filter((related): related is NonNullable<typeof related>=>Boolean(related));
+const phone = site.contact.phone;
+const startingPrice = getStartingPrice(pricingEntry, service.pricingCategory);
+const facts = [
+  startingPrice ?? { label: site.ui.phoneLabel, value: phone, href: `tel:${phone.replace(/[^+\d]/g, '')}` },
+  { label: site.ui.areaServedLabel, value: site.areaServed },
+];
+const quoteText = navigation.data.serviceQuoteMessageTemplate.replaceAll('{name}', service.title);
+const action = { label: navigation.data.quoteLabel, href: `https://wa.me/${phone.replace(/\D/g, '')}?text=${encodeURIComponent(quoteText)}` };
 const nodes: Record<string, unknown>[] = [];
 if (Astro.site) {
   const url = new URL(service.path, Astro.site).href;
@@ -44,26 +54,25 @@ if (Astro.site) {
 ---
 <BaseLayout site={site} title={service.seo.title} description={service.seo.description} currentServiceId={service.id} relatedServiceIds={service.relatedServiceIds}>
   <IndependentJsonLd slot="head" nodes={nodes} />
-  <PageIntro title={service.title} />
+  <PageHero title={service.title} description={service.summary} art={service.slug} facts={facts} action={action} />
   <BlockRenderer blocks={service.blocks} site={site} />
   {pricingEntry && <ServicePricing pricing={pricingEntry} items={equipmentItems} heading={service.pricingHeading!} category={service.pricingCategory}/>}
-  {equipmentItems.length > 0 && <ServiceVariants items={equipmentItems} heading={service.equipmentHeading!} description={service.equipmentDescription!} vendors={vendors} site={site} navigation={navigation.data}/>}
-  {relatedServices.length > 0 && <section class="related-services" aria-labelledby="related-services-heading">
-    <h2 id="related-services-heading">{service.relatedServicesHeading}</h2>
-    <div class="service-cards">{relatedServices.map(related=><article class="glass-surface"><h3><a href={related.path}>{related.title}</a></h3><p>{related.summary}</p></article>)}</div>
-  </section>}
-  {service.faq && <section class="service-info" aria-labelledby="faq-heading"><h2 id="faq-heading">{service.faq.heading}</h2>{service.faq.items.map(item=><details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>}
-  {service.process && <section class="service-info" aria-labelledby="process-heading"><h2 id="process-heading">{service.process.heading}</h2><ol>{service.process.steps.map(step=><li><strong>{step.name}</strong><p>{step.text}</p></li>)}</ol></section>}
-  {service.glossary && <section class="service-info" aria-labelledby="glossary-heading"><h2 id="glossary-heading">{service.glossary.heading}</h2><dl><dt>{service.glossary.term.name}</dt><dd>{service.glossary.term.description}</dd></dl></section>}
+  {equipmentItems.length > 0 && <ServiceVariants items={equipmentItems} heading={service.equipmentHeading!} description={service.equipmentDescription!} vendors={vendors} pricing={pricingEntry ? [pricingEntry] : []} site={site} navigation={navigation.data}/>}
+  {relatedServices.length > 0 && <ServiceTiles id="related-services-heading" heading={service.relatedServicesHeading!} items={relatedServices} />}
+  {(service.faq || service.process || service.glossary) && <div class="info section-shell">
+    {service.faq && <section class="glass-surface" aria-labelledby="faq-heading"><h2 id="faq-heading">{service.faq.heading}</h2>{service.faq.items.map(item=><details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>}
+    {service.process && <section class="dark" aria-labelledby="process-heading"><h2 id="process-heading">{service.process.heading}</h2><ol>{service.process.steps.map(step=><li><strong>{step.name}</strong><p>{step.text}</p></li>)}</ol></section>}
+    {service.glossary && <section class="glass-surface" aria-labelledby="glossary-heading"><h2 id="glossary-heading">{service.glossary.heading}</h2><dl><dt>{service.glossary.term.name}</dt><dd>{service.glossary.term.description}</dd></dl></section>}
+  </div>}
 </BaseLayout>
 
 <style>
-  .related-services,.service-info{width:min(100% - 2rem,75rem);margin:2rem auto}
-  .related-services>h2,.service-info>h2{margin:0 0 .75rem}
-  .service-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
-  .service-cards article{padding:1.25rem}
-  .service-cards h3{margin:0 0 .5rem}
-  .service-cards a{display:inline-flex;min-height:44px;align-items:center}
-  .service-info details,.service-info li{margin-block:.75rem}
-  .service-info summary{min-height:44px;cursor:pointer}
+  .info{display:flex;flex-wrap:wrap;gap:var(--bento-gap)}
+  .info>section{flex:1 1 20rem;min-width:0;padding:clamp(1.25rem,3vw,2rem)}
+  .info>section:first-child{flex-grow:1.6}
+  h2{margin:0 0 1rem;font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem)}
+  .dark{border-radius:var(--surface-radius);background:linear-gradient(150deg,var(--color-primary) 55%,color-mix(in srgb,var(--color-secondary) 65%,var(--color-primary)));color:var(--color-background)}
+  details{border-top:1px solid color-mix(in srgb,var(--color-primary) 25%,transparent);padding-block:.25rem}
+  summary{padding-block:.65rem;min-height:44px;cursor:pointer;font-weight:700}
+  ol{margin:0;padding-inline-start:1.25rem;list-style:decimal}li{margin-block:.75rem}dt{font-weight:700}dd{margin:.35rem 0 0}
 </style>

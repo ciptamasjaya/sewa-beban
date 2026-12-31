@@ -1,6 +1,7 @@
 ---
-import { calculateRentalPrice } from '../../lib/rental-price.mjs';
-import { getVariantDetailPath } from '../../lib/variant-route.mjs';
+import VariantMosaic from './VariantMosaic.astro';
+import ServiceTiles from './ServiceTiles.astro';
+
 interface Props {
   variants: any[];
   services: any[];
@@ -10,111 +11,28 @@ interface Props {
   navigation: any;
 }
 const { variants, services, vendors, pricing, site, navigation } = Astro.props;
-const servicesBySlug = new Map(services.map((service) => [service.slug, service]));
-const vendorsById = new Map(vendors.map((vendor) => [vendor.id, vendor]));
-const pricingById = new Map(pricing.map((entry) => [entry.id, entry]));
-const formatMoney = (amount: number, currency: 'IDR') => new Intl.NumberFormat('id-ID', { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount);
-const phone = site.contact.phone.replace(/\D/g, '');
-const message = (template: string, values: Record<string, string>) => Object.entries(values).reduce((result, [key, value]) => result.replaceAll(`{${key}}`, value), template);
-const makeQuoteHref = (text: string) => `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
-const getVariantPrice = (variant: Props['variants'][number]) => {
-  if (!variant.pricingRef) return undefined;
-  const rate = pricingById.get(variant.pricingRef);
-  if (!rate) return undefined;
-  let amount: number | undefined;
-  let period = rate.billing_label;
-  let prefix = '';
-  if (rate.model === 'weight_based') {
-    amount = calculateRentalPrice(rate, { capacityKg: variant.capacityKg });
-    period = rate.display.variantBillingLabel;
-  } else if (rate.billing_period === 'round_trip') {
-    const rates = rate.rates as Record<string, Record<string, Record<string, number>>>;
-    const values = Object.values(rates)
-      .map((route) => route[variant.serviceSlug]?.[String(variant.capacityKg)])
-      .filter((value): value is number => value !== undefined);
-    if (values.length) {
-      amount = Math.min(...values);
-      if (Math.max(...values) !== amount) prefix = `${rate.display.startingLabel} `;
-    }
-  } else {
-    const rates = rate.rates as Record<string, number>;
-    amount = rates[String(variant.capacityKg)];
-  }
-  return amount === undefined ? undefined : `${prefix}${formatMoney(amount, rate.currency)} ${period}`;
-};
-const serviceSlugs = [...new Set(variants.map((variant) => variant.serviceSlug))];
-const serviceSlugSet = new Set<string>(serviceSlugs);
+const serviceSlugs = [...new Set<string>(variants.map((variant) => variant.serviceSlug))];
 const groups = serviceSlugs.map((slug) => {
-  const service = servicesBySlug.get(slug);
+  const service = services.find((entry) => entry.slug === slug);
   if (!service) throw new Error(`Missing service for ${slug}`);
-  const serviceVariants = variants.filter((variant) => variant.serviceSlug === slug);
-  const spans: number[] = [];
-  for (let remaining = serviceVariants.length; remaining > 0;) {
-    if (remaining === 4) { spans.push(3, 3); remaining -= 2; }
-    else if (remaining === 2) { spans.push(3, 3); remaining -= 2; }
-    else if (remaining === 1) { spans.push(6); remaining -= 1; }
-    else { spans.push(2, 2, 2); remaining -= 3; }
-  }
-  return { service, variants: serviceVariants, spans };
+  return { service, items: variants.filter((variant) => variant.serviceSlug === slug) };
 });
-const serviceOnly = services.filter((service) => !serviceSlugSet.has(service.slug));
+const serviceOnly = services.filter((service) => !serviceSlugs.includes(service.slug));
 ---
-<div class="storefront">
-  {groups.map(({ service, variants: serviceVariants, spans })=><section class="offer-group" aria-labelledby={`heading-${service.slug}`}>
-    <header class="offer-heading">
-      <div><h2 id={`heading-${service.slug}`}><a href={service.path}>{service.title}</a></h2><p>{service.summary}</p></div>
-      <a class="service-link" href={service.path}>{navigation.serviceDetailLabel}</a>
-    </header>
-    <div class="offer-grid">{serviceVariants.map((variant, index)=>{
-      const vendor = vendorsById.get(variant.vendorId);
-      if (!vendor) throw new Error(`Missing vendor for ${variant.sku}`);
-      const quote = message(navigation.quoteMessageTemplate, { name: variant.name, sku: variant.sku });
-      const price = getVariantPrice(variant);
-      return <article class="offer-card glass-surface" style={`--card-span:${spans[index]}`}>
-        <a class="offer-detail" href={getVariantDetailPath(service.slug, variant.slug)} aria-label={`${navigation.serviceDetailLabel}: ${variant.name}`}>
-          <div class="media"><img src={variant.image.src} alt={variant.image.alt} width={variant.image.width} height={variant.image.height} loading="lazy" decoding="async"/></div>
-          <div class="copy">
-            <div class="badges"><span>{variant.offerMode === 'rental' ? navigation.rentalLabel : navigation.saleLabel}</span><span>{navigation.vendorLabel}: {vendor.name}</span></div>
-            <h3>{variant.name}</h3>
-            <p class="sku">{variant.sku}</p>
-            <p>{variant.description}</p>
-            {price && <p class="price">{price}</p>}
-          </div>
-        </a>
-        <a class="quote" href={makeQuoteHref(quote)}>{navigation.quoteLabel}</a>
-      </article>;
-    })}</div>
-  </section>)}
-  {serviceOnly.length > 0 && <section class="service-offers" aria-labelledby="service-offers-heading">
-    <h2 id="service-offers-heading">{navigation.serviceOffersHeading}</h2>
-    <div class="service-grid">{serviceOnly.map((service)=>{
-      const vendor = vendorsById.get(service.vendorId);
-      if (!vendor) throw new Error(`Missing vendor for ${service.slug}`);
-      const quote = message(navigation.serviceQuoteMessageTemplate, { name: service.title });
-      return <article class="service-card glass-surface"><div class="copy"><p class="vendor">{navigation.vendorLabel}: {vendor.name}</p><h3><a href={service.path}>{service.title}</a></h3><p>{service.summary}</p></div><a class="quote" href={makeQuoteHref(quote)}>{navigation.quoteLabel}</a></article>;
-    })}</div>
-  </section>}
-</div>
+{groups.map(({ service, items }) => <section class="section-shell" aria-labelledby={`heading-${service.slug}`}>
+  <header class="offer-heading">
+    <div><h2 id={`heading-${service.slug}`}><a href={service.path}>{service.title}</a></h2><p>{service.summary}</p></div>
+    <a class="service-link" href={service.path} aria-label={`${navigation.serviceDetailLabel}: ${service.title}`}>{navigation.serviceDetailLabel}</a>
+  </header>
+  <VariantMosaic items={items} vendors={vendors} pricing={pricing} site={site} navigation={navigation} />
+</section>)}
+{serviceOnly.length > 0 && <ServiceTiles id="service-offers-heading" heading={navigation.serviceOffersHeading} items={serviceOnly} />}
+
 <style>
-  .storefront{width:min(100% - 2rem,75rem);margin:1rem auto 4rem}
-  .offer-group,.service-offers{margin-block:clamp(2rem,5vw,4rem)}
-  .offer-heading{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-block-end:1rem}
-  .offer-heading h2,.service-offers>h2{margin:0 0 .4rem}.offer-heading h2 a{color:inherit;text-decoration:none}
-  .offer-heading p{max-width:65ch;margin:0}.service-link{display:inline-flex;min-height:44px;align-items:center;white-space:nowrap}
-  .offer-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1rem;align-items:stretch}
-  .offer-card{grid-column:span var(--card-span);display:flex;flex-direction:column;min-width:0;overflow:hidden;padding:.55rem}
-  .offer-detail{display:flex;flex:1;min-width:0;flex-direction:column;color:inherit;text-decoration:none}
-  .media{display:grid;align-items:center;min-width:0;overflow:hidden;border-radius:calc(var(--surface-radius) - .35rem);background:color-mix(in srgb,var(--color-tertiary) 48%,var(--color-background))}
-  .media img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain}
-  .copy{flex:1;padding:1rem;background:var(--color-background);border-radius:calc(var(--surface-radius) - .35rem);margin-top:.55rem;overflow-wrap:anywhere}
-  .badges{display:flex;flex-wrap:wrap;gap:.35rem .75rem;align-items:center;font-size:.8rem}
-  .badges span:first-child{padding:.2rem .55rem;border-radius:999px;background:var(--color-primary);color:var(--color-background);font-weight:650}
-  h3{font-size:clamp(1.15rem,1rem + .55vw,1.5rem);margin:.65rem 0 .25rem}
-  .sku,.vendor{font-size:.82rem;font-variant-numeric:tabular-nums}.copy p{margin:.4rem 0 0}
-  .price{font-size:1.05rem;font-weight:750;color:var(--color-primary)}
-  .quote{display:inline-flex;justify-content:center;align-items:center;min-height:44px;margin:.55rem;padding:.65rem 1rem;border-radius:.75rem;background:var(--color-primary);color:var(--color-background);font-weight:650;text-decoration:none}
-  .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-  .service-card{display:flex;flex-direction:column;padding:.55rem}.service-card .copy{margin:0}.service-card .quote{margin-top:.75rem}
-  @media(max-width:48rem){.offer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.offer-card{grid-column:span 1}.offer-heading{align-items:start;flex-direction:column}.service-grid{grid-template-columns:1fr}}
-  @media(max-width:28rem){.offer-grid{grid-template-columns:1fr}.offer-card{grid-column:span 1}}
+  .offer-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-block-end: 1.25rem; }
+  h2 { margin: 0 0 .4rem; }
+  p { max-width: 65ch; margin: 0; }
+  .service-link { display: inline-flex; min-height: 44px; align-items: center; padding-inline: 1.1rem; border: 1px solid var(--color-primary); border-radius: .85rem; font-weight: 700; white-space: nowrap; }
+  .service-link:hover { background: var(--color-primary); color: var(--color-background); }
+  @media (max-width: 48rem) { .offer-heading { align-items: start; flex-direction: column; } }
 </style>

@@ -65,33 +65,124 @@ a {
 
 /* Industrial Bento Glass: derived surfaces, never a second brand palette. */
 :root {
-  --surface-radius: 1.25rem;
+  --surface-radius: 1.5rem;
   --bento-gap: 1rem;
-  --glass-blur: 16px;
-  --glass-shadow: 0 8px 24px color-mix(in srgb, var(--color-primary) 12%, transparent);
+  --page-width: 80rem;
+  --header-height: 4.75rem;
+  --glass-blur: 22px;
+  --glass-edge: color-mix(in srgb, var(--color-background) 85%, transparent);
+  --glass-shadow:
+    0 18px 40px -18px color-mix(in srgb, var(--color-primary) 45%, transparent),
+    0 2px 6px color-mix(in srgb, var(--color-primary) 8%, transparent),
+    inset 0 1px 0 var(--color-background),
+    inset 0 -1px 0 color-mix(in srgb, var(--color-background) 40%, transparent);
 }
-body {
-  background: radial-gradient(ellipse at 95% 15%, color-mix(in srgb, var(--color-tertiary) 65%, transparent), transparent 55%), var(--color-background);
+html { scroll-padding-block-start: calc(var(--header-height) + 1rem); }
+
+/* Layered backdrop: glass needs shapes behind it. Tints stay light enough for primary text. */
+body { position: relative; isolation: isolate; }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 92% 22%, color-mix(in srgb, var(--color-accent) 38%, var(--color-background)) 0 11rem, transparent 11.1rem),
+    radial-gradient(circle at 4% 78%, color-mix(in srgb, var(--color-secondary) 45%, var(--color-background)) 0 17rem, transparent 17.1rem),
+    radial-gradient(circle at 58% 104%, var(--color-tertiary) 0 15rem, transparent 15.1rem),
+    radial-gradient(ellipse at 20% 0%, color-mix(in srgb, var(--color-tertiary) 80%, transparent), transparent 60%),
+    linear-gradient(150deg, var(--color-background) 20%, color-mix(in srgb, var(--color-secondary) 24%, var(--color-background)));
 }
+
 .glass-surface {
   background: var(--color-background);
   border: 1px solid var(--color-tertiary);
   border-radius: var(--surface-radius);
   box-shadow: var(--glass-shadow);
 }
+/* Dark glass, for use over the hero scene. */
+.glass-dark {
+  background: var(--color-primary);
+  border: 1px solid color-mix(in srgb, var(--color-background) 28%, transparent);
+  border-radius: var(--surface-radius);
+  box-shadow: 0 20px 44px -20px color-mix(in srgb, var(--color-primary) 90%, transparent), inset 0 1px 0 color-mix(in srgb, var(--color-background) 35%, transparent);
+  color: var(--color-background);
+}
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass-surface {
-    background: color-mix(in srgb, var(--color-background) 92%, transparent);
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    backdrop-filter: blur(var(--glass-blur));
+    background: linear-gradient(140deg, color-mix(in srgb, var(--color-background) 78%, transparent), color-mix(in srgb, var(--color-background) 50%, transparent));
+    border-color: var(--glass-edge);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.35);
+  }
+  .glass-nav { background: color-mix(in srgb, var(--color-background) 74%, transparent); }
+  .glass-dark {
+    background: linear-gradient(140deg, color-mix(in srgb, var(--color-background) 9%, transparent), transparent 55%), color-mix(in srgb, var(--color-primary) 66%, transparent);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
+    backdrop-filter: blur(var(--glass-blur)) saturate(1.2);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .glass-surface { background: var(--color-background); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .glass-surface, .glass-nav { background: var(--color-background); border-color: var(--color-tertiary); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .glass-dark { background: var(--color-primary); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+/* Shared hero scene: crisp shapes that the glass panels blur. */
+.hero-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 47% 88%, color-mix(in srgb, var(--color-accent) 85%, var(--color-primary)) 0 9rem, transparent 9.1rem),
+    radial-gradient(circle at 96% 12%, var(--color-secondary) 0 16rem, transparent 16.1rem),
+    radial-gradient(circle at 6% 14%, color-mix(in srgb, var(--color-secondary) 70%, var(--color-primary)) 0 13rem, transparent 13.1rem),
+    linear-gradient(135deg, var(--color-primary) 35%, color-mix(in srgb, var(--color-secondary) 60%, var(--color-primary)));
+  color: var(--color-background);
+}
+.hero-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-background) 7%, transparent) 0 1px, transparent 1px 5rem),
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-background) 7%, transparent) 0 1px, transparent 1px 5rem);
+}
+.hero-scene :focus-visible { outline-color: var(--color-background); }
+
+/* Primary and light calls to action */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: .65rem 1.25rem;
+  border-radius: .85rem;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-weight: 700;
+  text-align: center;
+  transition: background-color .2s ease;
+}
+.button:hover { background: color-mix(in srgb, var(--color-primary) 82%, var(--color-accent)); }
+.button-light { background: var(--color-background); color: var(--color-primary); }
+.button-light:hover { background: var(--color-tertiary); }
+
+.section-shell { width: min(100% - 2rem, var(--page-width)); margin: clamp(2rem, 5vw, 4rem) auto; }
+.section-shell > h2 { margin: 0 0 1rem; }
+
 .bento-grid { display: grid; gap: var(--bento-gap); grid-template-columns: minmax(0, 1fr); }
 .bento-grid > * { min-width: 0; }
 @media (min-width: 48rem) {
   .bento-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bento-wide { grid-column: span 2; }
+  .bento-full { grid-column: 1 / -1; }
 }
+
+/* Lift for cards whose content is a link */
+.lift { transition: transform .25s ease, box-shadow .25s ease; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lift:hover { transform: translateY(-4px); }
+}
+@media (prefers-reduced-motion: reduce) { .lift, .button { transition: none; } }

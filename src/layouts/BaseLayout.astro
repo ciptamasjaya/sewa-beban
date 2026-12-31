@@ -63,9 +63,11 @@ const themeStyle = {
 </html>
 
 <style>
+  /* The hero runs behind the sticky header so the header glass has something to blur. */
+  main { margin-block-start: calc(-1 * var(--header-height)); }
   .skip-link { position: absolute; inset-block-start: -5rem; inset-inline-start: 1rem; padding: .5rem 1rem; background: var(--color-background); z-index: 40; }
   .skip-link:focus { inset-block-start: 1rem; }
   @media (max-width: 63.999rem) {
-    body { padding-block-end: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+    body :global(.large-footer) { padding-block-end: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
   }
 </style>

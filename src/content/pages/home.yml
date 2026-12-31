@@ -15,18 +15,23 @@ blocks:
       - title: "Sewa Beban"
         emphasis: "Beban"
         description: "Kebutuhan sewa beban untuk pengujian dimulai dari spesifikasi objek, besaran beban, dan kondisi pekerjaan."
+        art: counterweight
       - title: "Uji Beban"
         emphasis: "Beban"
         description: "Pengujian beban membantu menilai respons peralatan atau struktur terhadap beban yang ditentukan dalam rencana pengujian."
+        art: uji-beban
       - title: "Mobilisasi dan Demobilisasi"
         emphasis: "Demobilisasi"
         description: "Pengiriman hingga penarikan kembali unit beban dikelola secara terjadwal agar selaras dengan waktu kerja di lokasi."
+        art: los-bak
       - title: "Rigger Bersertifikat"
         emphasis: "Bersertifikat"
         description: "Penataan beban, pengikatan, dan pengaturan posisi di lapangan ditangani oleh tenaga rigger yang kompeten demi keselamatan kerja."
+        art: rigger
       - title: "Laporan dan Sertifikasi"
         emphasis: "Sertifikasi"
         description: "Laporan hasil pengujian dan sertifikasi uji beban menjadi bukti valid untuk kebutuhan inspeksi maupun serah terima proyek."
+        art: laporan-sertifikasi
   - type: panorama
     id: panorama
     image:

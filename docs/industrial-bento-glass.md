@@ -27,3 +27,14 @@ No category-nav on the product index. Counterweight uses two separate four-card 
 
 ## Skill-guided catalog refinement
 Local glass guidance prioritizes solid technical copy over translucent text. Catalog cards now separate glass image areas from solid copy, use clearer heading/SKU hierarchy, keyboard focus and restrained pointer-only hover with reduced-motion fallback. No dependency added. External project landing pages were reviewed, not full skill execution; the supplied nyblnet/bento is unrelated to UI grid design. Browser/build QA remains pending.
+
+## Visible glass and hero on every page (2026-12-31)
+Owner request: Bento and glass were barely noticeable; every page needs a hero. This section supersedes the 92% / 68% glass values, the light PageHero overlay and the "home carousel unchanged" note above.
+
+- **Backdrop first.** Glass only reads when shapes sit behind it. `body::before` and `.hero-scene` draw crisp palette-derived circles; do not add glass over a plain surface.
+- **Surfaces.** `.glass-surface` (50–78% light, 22px blur) for content cards, `.glass-dark` (66% primary) inside heroes, `.glass-nav` (74%) for navigation. Price tables and specification values stay on solid surfaces. Solid and reduced-transparency fallbacks remain.
+- **Hero.** Every route renders `PageHero` (copy panel, media tile, fact tiles) or, on the home page, `HeroSlides` with service tiles. Service and variant heroes are derived from existing service, variant and pricing data.
+- **Layout.** `src/lib/bento-layout.mjs` computes spans: `mosaicSpans` (4 columns, 2x2 lead) and `zigzagSpans` (6 columns). Both are tested as gap-free for 1–24 items; no dense reordering.
+- **Illustrations.** `EquipmentArt.astro` draws decorative schematics while `placeholder: true`. They are not product photos. Setting a real image with `placeholder: false` replaces them. Pages and home slides select one through the optional YAML `art` key.
+- **Sources applied.** UI/UX Pro Max (blur 10–20px+, light edge, 4.5:1 text), bento-grid-theme (2x2 lead, rows that sum to the column count), awesome-design-skills glassmorphism at f631a09 (contrast before effect, one visual metaphor).
+- **Rejected.** The upstream glassmorphism palette and fonts (brand palette is fixed), accent-coloured hero text (insufficient contrast over the scene), neumorphism (low-contrast edges), new dependencies.

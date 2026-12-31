@@ -10,6 +10,7 @@ seo:
 hero:
   title: "Kontak"
   description: "Informasi kontak PT. Nariza Teknik Inspeksi."
+  art: load-cell
   image:
     src: /images/placeholders/landscape.webp
     alt: ""

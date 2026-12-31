@@ -10,14 +10,15 @@ interface Props {
   blocks: CollectionEntry<'pages'>['data']['blocks'];
   site: CollectionEntry<'site'>['data'];
   heroHeadingLevel?: 'h1' | 'h2';
+  heroTiles?: { title: string; path: string; slug: string }[];
 }
-const { blocks, site, heroHeadingLevel = 'h2' } = Astro.props;
+const { blocks, site, heroHeadingLevel = 'h2', heroTiles = [] } = Astro.props;
 const hero = blocks.find((block) => block.type === 'hero-slides');
 ---
 {blocks.map((block) => block.type === 'site-summary'
   ? <SiteSummary id={block.id} site={site} />
   : block.type === 'hero-slides'
-    ? <HeroSlides block={block} labels={site.ui.carousel} firstHeadingLevel={heroHeadingLevel} />
+    ? <HeroSlides block={block} labels={site.ui.carousel} firstHeadingLevel={heroHeadingLevel} tiles={heroTiles} />
     : block.type === 'panorama'
       ? <ParallaxPanorama block={block} site={site} />
       : block.type === 'bento-grid'

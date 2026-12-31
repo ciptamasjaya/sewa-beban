@@ -20,7 +20,7 @@ For each task, inspect the relevant upstream README, skill instructions, version
 7. Run content checks, tests, build and browser QA at 320/375/768/1024/1440px. Record unavailable checks explicitly.
 
 ## Integration status
-External landing pages reviewed; CLI/MCP installations and full skill execution not verified. 21st.dev requires setup and sign-in; Motion AI Kit tools require installation. No external runtime dependencies added.
+External landing pages reviewed; CLI/MCP installations and full skill execution not verified. 21st.dev requires setup and sign-in; Motion AI Kit tools require installation. No external runtime dependencies added. awesome-design-skills (f631a09) is installed at user level on the owner's machine, not in this repository; its palettes and fonts never override `theme.yml`.
 
 ## Catalog acceptance
 Keep five full-width category banners, two Counterweight blocks, no category-nav, all SKU links, gap-free rows and logical DOM order. Use solid copy surfaces inside glass cards, visible focus, touch targets and restrained hover feedback. Verify actual composited contrast before release.
