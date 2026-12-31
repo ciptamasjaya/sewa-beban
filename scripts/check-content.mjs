@@ -1,14 +1,15 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { basename, extname, join, resolve } from 'node:path';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { loadYaml } from '../src/lib/load-yaml.mjs';
 import { isSafeHref, navigationSchema, pageSchema, serviceSchema, siteSchema, themeSchema } from '../src/lib/schemas.mjs';
-import { catalogSchema, catalogDetailSchema } from '../src/lib/catalog-schema.mjs';
-import { pricingSchema } from '../src/lib/pricing-schema.mjs';
+import { serviceVariantsContentSchema } from '../src/lib/service-variant-schema.mjs';
+import { indexesDataSchema, pricingDataSchema, servicesDataSchema, variantsDataSchema, vendorsDataSchema } from '../src/lib/data-schema.mjs';
 
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
-
+const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 function yamlFiles(directory) {
   if (!existsSync(directory)) return [];
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -20,68 +21,10 @@ function yamlFiles(directory) {
     return [];
   });
 }
-
 function parseEntry(file, schema) {
   try { return { file, data: schema.parse(loadYaml(file)) }; }
   catch (error) { throw new Error(`${file}: ${error.message}`, { cause: error }); }
 }
-
-function loadCatalogEntries(directory) {
-  if (!existsSync(directory)) return { items: [], details: [] };
-  const items = [];
-  const details = [];
-  for (const file of yamlFiles(directory)) {
-    if (basename(file).startsWith('detail-')) {
-      details.push(parseEntry(file, catalogDetailSchema));
-    } else {
-      const entry = parseEntry(file, catalogSchema);
-      for (const item of entry.data.items) items.push({ file: entry.file, item });
-    }
-  }
-  return { items, details };
-}
-
-function loadPricingEntries(directory) {
-  if (!existsSync(directory)) return [];
-  return yamlFiles(directory).map((file) => parseEntry(file, pricingSchema));
-}
-
-function pricingHasCapacity(pricing, category, capacityKg) {
-  if (!pricing || !pricing.rates) return false;
-  if (category === 'los-bak' || category === 'mobile-crane') {
-    return Object.values(pricing.rates).some((cityRates) => {
-      const capacityMap = cityRates?.[category];
-      return Boolean(capacityMap) && Object.keys(capacityMap).includes(String(capacityKg));
-    });
-  }
-  return Object.keys(pricing.rates).includes(String(capacityKg));
-}
-
-function validateCatalogCrossReferences({ items, details }, pricingEntries) {
-  const pricingById = new Map();
-  for (const entry of pricingEntries) {
-    if (pricingById.has(entry.data.id)) throw new Error(`${entry.file}: id pricing duplikat: ${entry.data.id}`);
-    pricingById.set(entry.data.id, entry.data);
-  }
-  const itemSkus = new Set(items.map(({ item }) => item.sku));
-  const detailSkus = new Set();
-  for (const { file, item } of items) {
-    if (item.pricingRef === null && item.capacityMeaning === 'nominal_fleet_class') continue;
-    if (!pricingById.has(item.pricingRef)) throw new Error(`${file}: pricingRef tidak ditemukan: ${item.pricingRef}`);
-    const pricing = pricingById.get(item.pricingRef);
-    if (pricing && pricing.model !== 'weight_based' && !pricingHasCapacity(pricing, item.category, item.capacityKg)) {
-      throw new Error(`${file}: kapasitas ${item.capacityKg} kg tidak tersedia di pricing ${item.pricingRef}`);
-    }
-  }
-  for (const entry of details) {
-    const { file } = entry;
-    const detail = entry.data;
-    if (!itemSkus.has(detail.sku)) throw new Error(`${file}: detail sku tidak ada di katalog: ${detail.sku}`);
-    if (detailSkus.has(detail.sku)) throw new Error(`${file}: sku detail duplikat: ${detail.sku}`);
-    detailSkus.add(detail.sku);
-  }
-}
-
 function contrastRatio(foreground, background) {
   const luminance = (hex) => {
     const channels = [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16) / 255);
@@ -91,22 +34,14 @@ function contrastRatio(foreground, background) {
   const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
   return (values[0] + 0.05) / (values[1] + 0.05);
 }
-
 async function validateNested(value, record, paths, publicRoot, anchorIds) {
   if (!value || typeof value !== 'object') return;
-  if (Array.isArray(value)) {
-    for (const child of value) await validateNested(child, record, paths, publicRoot, anchorIds);
-    return;
-  }
+  if (Array.isArray(value)) { for (const child of value) await validateNested(child, record, paths, publicRoot, anchorIds); return; }
   if (typeof value.src === 'string' && 'width' in value && 'height' in value && 'placeholder' in value) {
     const file = resolve(publicRoot, `.${value.src}`);
-    if (!file.startsWith(`${publicRoot}/`) || !existsSync(file) || !statSync(file).isFile()) {
-      throw new Error(`${record.file}: gambar tidak ditemukan: ${value.src}`);
-    }
+    if (!file.startsWith(`${publicRoot}/`) || !existsSync(file) || !statSync(file).isFile()) throw new Error(`${record.file}: gambar tidak ditemukan: ${value.src}`);
     const metadata = await sharp(file).metadata();
-    if (metadata.width !== value.width || metadata.height !== value.height) {
-      throw new Error(`${record.file}: dimensi ${value.src} berbeda dari YAML.`);
-    }
+    if (metadata.width !== value.width || metadata.height !== value.height) throw new Error(`${record.file}: dimensi ${value.src} berbeda dari YAML.`);
   }
   for (const [key, child] of Object.entries(value)) {
     if (key === 'href') {
@@ -121,6 +56,7 @@ async function validateNested(value, record, paths, publicRoot, anchorIds) {
     await validateNested(child, record, paths, publicRoot, anchorIds);
   }
 }
+function expectedIndex(records, key, valueKey = 'id') { return Object.fromEntries(records.map((record) => [record[key], record[valueKey]])); }
 
 export async function validateContent(root = projectRoot) {
   const contentRoot = join(root, 'src/content');
@@ -130,62 +66,91 @@ export async function validateContent(root = projectRoot) {
   const site = siteSchema.parse(loadYaml(join(contentRoot, 'site.yml')));
   const navigation = navigationSchema.parse(loadYaml(join(contentRoot, 'navigation.yml')));
   const pages = yamlFiles(join(contentRoot, 'pages')).map((file) => parseEntry(file, pageSchema));
-  const services = yamlFiles(join(contentRoot, 'services')).map((file) => parseEntry(file, serviceSchema));
-  const records = [...pages, ...services];
-  const catalog = loadCatalogEntries(join(contentRoot, 'catalog'));
-  const pricing = loadPricingEntries(join(contentRoot, 'pricing'));
-  validateCatalogCrossReferences(catalog, pricing);
-
-  if (!pages.some(({ data }) => data.slug === 'home' && data.path === '/' && data.draft === false)) {
-    throw new Error('Beranda terbit wajib ada.');
+  const serviceContents = yamlFiles(join(contentRoot, 'services')).map((file) => parseEntry(file, serviceSchema));
+  const variantContentEntry = parseEntry(join(contentRoot, 'service-variants', 'variants.yml'), serviceVariantsContentSchema);
+  const servicesData = servicesDataSchema.parse(readJson(join(root, 'src/data/services.json')));
+  const variantsData = variantsDataSchema.parse(readJson(join(root, 'src/data/variants.json')));
+  const vendorsData = vendorsDataSchema.parse(readJson(join(root, 'src/data/vendors.json')));
+  const pricingData = pricingDataSchema.parse(readJson(join(root, 'src/data/pricing.json')));
+  const indexes = indexesDataSchema.parse(readJson(join(root, 'src/data/indexes.json')));
+  const serviceIds = new Set();
+  const serviceSlugsSeen = new Set();
+  for (const record of servicesData.services) {
+    if (serviceIds.has(record.id)) throw new Error(`ID layanan duplikat: ${record.id}`);
+    if (serviceSlugsSeen.has(record.slug)) throw new Error(`Slug layanan duplikat: ${record.slug}`);
+    serviceIds.add(record.id);
+    serviceSlugsSeen.add(record.slug);
   }
-  const ids = new Set();
-  const slugs = new Set();
+  const services = servicesData.services.map((record) => ({ ...record, ...serviceContents.find(({ data }) => data.slug === record.slug)?.data }));
+  const variants = variantsData.variants.map((record) => ({ ...record, ...variantContentEntry.data.variants.find((content) => content.sku === record.sku) }));
+  if (services.length !== serviceContents.length || services.some((record) => !record.title)) throw new Error('Setiap layanan JSON harus memiliki tepat satu konten YAML.');
+  if (variants.length !== variantContentEntry.data.variants.length || variants.some((record) => !record.name || record.slug !== variantContentEntry.data.variants.find((content) => content.sku === record.sku)?.slug)) throw new Error('Setiap varian JSON harus memiliki tepat satu konten YAML dengan slug yang sama.');
+
+  const serviceSlugs = expectedIndex(servicesData.services, 'slug');
+  const variantSlugs = expectedIndex(variantsData.variants, 'slug', 'sku');
+  const vendorIds = expectedIndex(vendorsData.vendors, 'id');
+  const pricingIds = expectedIndex(pricingData.pricing, 'id');
+  const variantsByService = Object.fromEntries([...new Set(variantsData.variants.map((item) => item.serviceSlug))].map((slug) => [slug, variantsData.variants.filter((item) => item.serviceSlug === slug).map((item) => item.sku)]));
+  if (JSON.stringify(indexes.servicesBySlug) !== JSON.stringify(serviceSlugs)) throw new Error('Index servicesBySlug tidak cocok dengan services.json.');
+  if (JSON.stringify(indexes.variantsBySlug) !== JSON.stringify(variantSlugs)) throw new Error('Index variantsBySlug tidak cocok dengan variants.json.');
+  if (JSON.stringify(indexes.variantsByService) !== JSON.stringify(variantsByService)) throw new Error('Index variantsByService tidak cocok dengan variants.json.');
+  if (JSON.stringify(indexes.vendorsById) !== JSON.stringify(vendorIds)) throw new Error('Index vendorsById tidak cocok dengan vendors.json.');
+  if (JSON.stringify(indexes.pricingById) !== JSON.stringify(pricingIds)) throw new Error('Index pricingById tidak cocok dengan pricing.json.');
+
+  const servicesBySlug = new Map(services.map((service) => [service.slug, service]));
+  const vendorsById = new Map(vendorsData.vendors.map((vendor) => [vendor.id, vendor]));
+  const pricingById = new Map(pricingData.pricing.map((pricing) => [pricing.id, pricing]));
+  for (const service of services) {
+    if (!vendorsById.has(service.vendorId)) throw new Error(`Vendor tidak ditemukan: ${service.vendorId}`);
+    for (const relatedId of service.relatedServiceIds) if (!services.some((target) => target.id === relatedId)) throw new Error(`Layanan terkait tidak ditemukan: ${relatedId}`);
+    for (const category of service.equipmentCategories) if (!variants.some((variant) => variant.serviceSlug === category)) throw new Error(`Tidak ada varian untuk kategori ${category}.`);
+    if (service.pricingRef && !pricingById.has(service.pricingRef)) throw new Error(`Tarif tidak ditemukan: ${service.pricingRef}`);
+  }
+  for (const variant of variants) {
+    if (!vendorsById.has(variant.vendorId)) throw new Error(`Vendor tidak ditemukan: ${variant.vendorId}`);
+    if (!servicesBySlug.has(variant.serviceSlug)) throw new Error(`Layanan tidak ditemukan: ${variant.serviceSlug}`);
+    if (variant.pricingRef && !pricingById.has(variant.pricingRef)) throw new Error(`Tarif tidak ditemukan: ${variant.pricingRef}`);
+    if (variant.pricingRef) {
+      const pricing = pricingById.get(variant.pricingRef);
+      if (pricing.model !== 'weight_based') {
+        const hasCapacity = pricing.billing_period === 'round_trip'
+          ? Object.values(pricing.rates).some((route) => Object.hasOwn(route[variant.serviceSlug] ?? {}, String(variant.capacityKg)))
+          : Object.hasOwn(pricing.rates, String(variant.capacityKg));
+        if (!hasCapacity) throw new Error(`Kapasitas ${variant.capacityKg} kg tidak tersedia di pricing ${variant.pricingRef}.`);
+      }
+    }
+  }
+
+  if (!pages.some(({ data }) => data.slug === 'home' && data.path === '/' && !data.draft)) throw new Error('Beranda terbit wajib ada.');
+  const records = [...pages, ...serviceContents];
+  const allIds = new Set();
+  const allSlugs = new Set();
+  for (const { data, file } of records) {
+    if (allIds.has(data.id)) throw new Error(`${file}: ID duplikat: ${data.id}`);
+    if (allSlugs.has(data.slug)) throw new Error(`${file}: slug duplikat: ${data.slug}`);
+    allIds.add(data.id);
+    allSlugs.add(data.slug);
+  }
   const paths = new Map();
   const anchorIds = new Map();
   for (const record of records) {
     const { data, file } = record;
     if (basename(file, extname(file)) !== data.slug) throw new Error(`${file}: nama file harus cocok dengan slug.`);
-    if (ids.has(data.id)) throw new Error(`${file}: ID duplikat: ${data.id}`);
-    if (slugs.has(data.slug)) throw new Error(`${file}: slug duplikat: ${data.slug}`);
-    if (paths.has(data.path)) throw new Error(`${file}: path duplikat: ${data.path}`);
-    const expected = pages.includes(record) ? (data.slug === 'home' ? '/' : `/${data.slug}/`) : `/services/${data.slug}/`;
-    if (data.path !== expected) throw new Error(`${file}: path harus ${expected}`);
-    ids.add(data.id);
-    slugs.add(data.slug);
-    paths.set(data.path, record);
-    anchorIds.set(data.path, new Set(data.blocks.map((block) => block.id)));
+    const expected = pages.includes(record) ? (data.slug === 'home' ? '/' : `/${data.slug}/`) : servicesBySlug.get(data.slug)?.path;
+    if (data.path && data.path !== expected) throw new Error(`${file}: path harus ${expected}`);
+    if (pages.includes(record)) paths.set(data.path, record);
+    anchorIds.set(expected, new Set(data.blocks.map((block) => block.id)));
   }
-  const publishedPaths = new Map([...paths].filter(([, record]) => record.data.draft === false));
-  for (const item of navigation.items) {
-    if (!publishedPaths.has(item.href)) throw new Error(`Navigasi menuju halaman yang tidak terbit: ${item.href}`);
-    if (!publishedPaths.get(item.href).data.hero) throw new Error(`Halaman navigasi wajib memiliki hero: ${item.href}`);
-  }
-  const serviceById = new Map(services.map((record) => [record.data.id, record]));
-  for (const record of records) {
-    for (const id of record.data.relatedServiceIds) {
-      const target = serviceById.get(id);
-      if (!target || (record.data.draft === false && target.data.draft === true)) {
-        throw new Error(`${record.file}: relatedServiceIds tidak merujuk layanan terbit: ${id}`);
-      }
-    }
-    if (record.data.draft === false) await validateNested(record.data, record, publishedPaths, publicRoot, anchorIds);
-  }
-  for (const { file, item } of catalog.items) {
-    await validateNested(item, { file }, publishedPaths, publicRoot, anchorIds);
-  }
-  for (const entry of catalog.details) {
-    await validateNested(entry.data, { file: entry.file }, publishedPaths, publicRoot, anchorIds);
-  }
-  for (const surface of ['background', 'tertiary']) {
-    if (contrastRatio(theme.colors.primary, theme.colors[surface]) < 4.5) {
-      throw new Error(`Kontras primary pada ${surface} kurang dari 4.5:1.`);
-    }
-  }
-  return { site, pages: pages.length, services: services.length, catalog: catalog.items.length, pricing: pricing.length };
+  const publishedPaths = new Map([...paths].filter(([, record]) => !record.data.draft));
+  for (const item of navigation.items) if (!publishedPaths.has(item.href)) throw new Error(`Navigasi menuju halaman yang tidak terbit: ${item.href}`);
+  for (const record of pages) for (const id of record.data.relatedServiceIds) if (!services.some((service) => service.id === id)) throw new Error(`${record.file}: relatedServiceIds tidak merujuk layanan ${id}`);
+  for (const record of pages) if (!record.data.draft) await validateNested(record.data, record, publishedPaths, publicRoot, anchorIds);
+  for (const variant of variants) await validateNested(variant, { file: join(root, 'src/data/variants.json') }, publishedPaths, publicRoot, anchorIds);
+  for (const surface of ['background', 'tertiary']) if (contrastRatio(theme.colors.primary, theme.colors[surface]) < 4.5) throw new Error(`Kontras primary pada ${surface} kurang dari 4.5:1.`);
+  return { site, pages: pages.length, services: services.length, variants: variants.length, vendors: vendorsData.vendors.length, pricing: pricingData.pricing.length };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const result = await validateContent();
-  console.log(`Konten valid: ${result.pages} halaman, ${result.services} layanan, ${result.catalog} perangkat, ${result.pricing} harga.`);
+  console.log(`Konten valid: ${result.pages} halaman, ${result.services} layanan, ${result.variants} varian layanan, ${result.vendors} vendor, ${result.pricing} harga.`);
 }

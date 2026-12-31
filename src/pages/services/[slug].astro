@@ -1,36 +1,69 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
-import CatalogGrid from '../../components/catalog/CatalogGrid.astro';
 import BlockRenderer from '../../components/BlockRenderer.astro';
 import PageIntro from '../../components/PageIntro.astro';
+import ServicePricing from '../../components/services/ServicePricing.astro';
+import ServiceVariants from '../../components/services/ServiceVariants.astro';
 import IndependentJsonLd from '../../components/seo/IndependentJsonLd.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { dataRepository } from '../../lib/data-repository.mjs';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('services', ({ data }) => data.draft === false);
-  return entries.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+  const entries = await getCollection('services');
+  const services = dataRepository.getServices(entries).filter((service) => !service.draft);
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
 
-const { entry } = Astro.props;
+const { service } = Astro.props;
 const siteEntry = await getEntry('site', 'site');
 if (!siteEntry) throw new Error('Data situs tidak tersedia.');
 const site = siteEntry.data;
-const service = entry.data;
-const catalog = await getEntry('catalog','items');
-const details = await getCollection('catalogDetails');
-const items = catalog?.data.items.filter(item=>item.category===service.slug) ?? [];
-const pilot = details[0]?.data;
+const variantsEntry = await getEntry('serviceVariants','variants');
+const allVariants = dataRepository.getVariants(variantsEntry ? [variantsEntry] : []);
+const vendors = dataRepository.getVendors();
+const navigation = await getEntry('navigation','navigation');
+const allServices = dataRepository.getServices(await getCollection('services')).filter((record) => !record.draft);
+const pricingEntry = service.pricingRef ? dataRepository.getPricingById(service.pricingRef) : undefined;
+if (!variantsEntry || !navigation) throw new Error('Service variants unavailable');
+if (service.pricingRef && !pricingEntry) throw new Error(`Missing pricing entry: ${service.pricingRef}`);
+const equipmentItems = allVariants.filter(variant=>service.equipmentCategories.includes(variant.serviceSlug));
+const relatedServices = service.relatedServiceIds
+  .filter(id=>id!==service.id)
+  .map(id=>allServices.find((record)=>record.id===id))
+  .filter((related): related is NonNullable<typeof related>=>Boolean(related));
 const nodes: Record<string, unknown>[] = [];
 if (Astro.site) {
   const url = new URL(service.path, Astro.site).href;
   nodes.push({ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${url}#webpage`, url, name: service.title, description: service.summary });
-  if (pilot) nodes.push({'@context':'https://schema.org','@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:pilot.homeLabel,item:{'@id':new URL('/',Astro.site).href}},{'@type':'ListItem',position:2,name:service.title,item:{'@id':url}}]});
+  nodes.push({'@context':'https://schema.org','@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:[{'@type':'ListItem',position:1,name:site.ui.homeLabel,item:{'@id':new URL('/',Astro.site).href}},{'@type':'ListItem',position:2,name:service.title,item:{'@id':url}}]});
   nodes.push({ '@context': 'https://schema.org', '@type': 'Service', '@id': `${url}#service`, url, name: service.title, description: service.summary, provider: { '@id': `${new URL(Astro.site).href}#organization` } });
+  if (service.faq) nodes.push({'@context':'https://schema.org','@type':'FAQPage','@id':url+'#faq',mainEntity:service.faq.items.map(item=>({'@type':'Question',name:item.question,acceptedAnswer:{'@type':'Answer',text:item.answer}}))});
+  if (service.process) nodes.push({'@context':'https://schema.org','@type':'HowTo','@id':url+'#howto',name:service.process.heading,step:service.process.steps.map(step=>({'@type':'HowToStep',...step}))});
+  if (service.glossary) nodes.push({'@context':'https://schema.org','@type':'DefinedTerm','@id':url+'#term',...service.glossary.term});
 }
 ---
 <BaseLayout site={site} title={service.seo.title} description={service.seo.description} currentServiceId={service.id} relatedServiceIds={service.relatedServiceIds}>
   <IndependentJsonLd slot="head" nodes={nodes} />
   <PageIntro title={service.title} />
   <BlockRenderer blocks={service.blocks} site={site} />
-  {items.length > 0 && <CatalogGrid items={items}/>}
+  {pricingEntry && <ServicePricing pricing={pricingEntry} items={equipmentItems} heading={service.pricingHeading!} category={service.pricingCategory}/>}
+  {equipmentItems.length > 0 && <ServiceVariants items={equipmentItems} heading={service.equipmentHeading!} description={service.equipmentDescription!} vendors={vendors} site={site} navigation={navigation.data}/>}
+  {relatedServices.length > 0 && <section class="related-services" aria-labelledby="related-services-heading">
+    <h2 id="related-services-heading">{service.relatedServicesHeading}</h2>
+    <div class="service-cards">{relatedServices.map(related=><article class="glass-surface"><h3><a href={related.path}>{related.title}</a></h3><p>{related.summary}</p></article>)}</div>
+  </section>}
+  {service.faq && <section class="service-info" aria-labelledby="faq-heading"><h2 id="faq-heading">{service.faq.heading}</h2>{service.faq.items.map(item=><details><summary>{item.question}</summary><p>{item.answer}</p></details>)}</section>}
+  {service.process && <section class="service-info" aria-labelledby="process-heading"><h2 id="process-heading">{service.process.heading}</h2><ol>{service.process.steps.map(step=><li><strong>{step.name}</strong><p>{step.text}</p></li>)}</ol></section>}
+  {service.glossary && <section class="service-info" aria-labelledby="glossary-heading"><h2 id="glossary-heading">{service.glossary.heading}</h2><dl><dt>{service.glossary.term.name}</dt><dd>{service.glossary.term.description}</dd></dl></section>}
 </BaseLayout>
+
+<style>
+  .related-services,.service-info{width:min(100% - 2rem,75rem);margin:2rem auto}
+  .related-services>h2,.service-info>h2{margin:0 0 .75rem}
+  .service-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
+  .service-cards article{padding:1.25rem}
+  .service-cards h3{margin:0 0 .5rem}
+  .service-cards a{display:inline-flex;min-height:44px;align-items:center}
+  .service-info details,.service-info li{margin-block:.75rem}
+  .service-info summary{min-height:44px;cursor:pointer}
+</style>

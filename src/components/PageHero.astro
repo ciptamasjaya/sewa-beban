@@ -5,7 +5,7 @@ const {hero}=Astro.props;
 ---
 <header class="page-hero">
  <img src={hero.image.src} alt={hero.image.alt} width={hero.image.width} height={hero.image.height} loading="eager" fetchpriority="high"/>
- <div class="hero-inner"><div class="hero-copy glass-surface"><h1>{hero.title}</h1><p>{hero.description}</p></div></div>
+ <div class="hero-inner"><div class="hero-copy glass-surface"><h1>{hero.title}</h1>{hero.description && <p>{hero.description}</p>}</div></div>
 </header>
 <style>
 .page-hero{position:relative;isolation:isolate;display:grid;align-items:end;width:100%;min-height:clamp(20rem,40vw,34rem);overflow:hidden;background:linear-gradient(125deg,var(--color-primary),var(--color-secondary) 65%,var(--color-tertiary))}

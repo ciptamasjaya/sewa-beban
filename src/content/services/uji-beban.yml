@@ -1,0 +1,21 @@
+schemaVersion: 1
+id: 2001
+slug: uji-beban
+title: Uji Beban
+summary: Pengujian beban membantu menilai respons peralatan atau struktur terhadap beban yang ditentukan dalam rencana
+  pengujian.
+seo:
+  title: Uji Beban | Sewa Beban
+  description: Pengujian beban membantu menilai respons peralatan atau struktur terhadap beban yang ditentukan dalam
+    rencana pengujian.
+blocks:
+  - type: text
+    id: ruang-lingkup
+    heading: Rencana dan kebutuhan pengujian
+    paragraphs:
+      - Respons peralatan atau struktur dinilai terhadap beban yang ditentukan dalam rencana pengujian.
+      - Sebelum meminta penawaran, siapkan spesifikasi objek, besaran beban, dan kondisi pekerjaan agar kebutuhan dapat
+        ditinjau.
+    action:
+      label: Konsultasikan Kebutuhan
+      href: /kontak/

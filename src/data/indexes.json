@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "servicesBySlug": {
+    "counterweight": 1001,
+    "water-bag": 1002,
+    "load-cell": 1003,
+    "los-bak": 1004,
+    "mobile-crane": 1005,
+    "uji-beban": 2001,
+    "rigger": 2002,
+    "laporan-sertifikasi": 2003
+  },
+  "variantsBySlug": {
+    "counterweight-25-kg": "SB-CW-000025",
+    "counterweight-100-kg": "SB-CW-000100",
+    "counterweight-500-kg": "SB-CW-000500",
+    "counterweight-1000-kg": "SB-CW-001000",
+    "counterweight-2000-kg": "SB-CW-002000",
+    "counterweight-3000-kg": "SB-CW-003000",
+    "counterweight-5000-kg": "SB-CW-005000",
+    "counterweight-10000-kg": "SB-CW-010000",
+    "water-bag-10000-kg": "SB-WB-010000",
+    "water-bag-15000-kg": "SB-WB-015000",
+    "water-bag-25000-kg": "SB-WB-025000",
+    "water-bag-50000-kg": "SB-WB-050000",
+    "load-cell-3000-kg": "SB-LC-003000",
+    "load-cell-15000-kg": "SB-LC-015000",
+    "load-cell-50000-kg": "SB-LC-050000",
+    "load-cell-75000-kg": "SB-LC-075000",
+    "load-cell-100000-kg": "SB-LC-100000",
+    "los-bak-5000-kg": "SB-LB-005000",
+    "los-bak-15000-kg": "SB-LB-015000",
+    "los-bak-25000-kg": "SB-LB-025000",
+    "los-bak-30000-kg": "SB-LB-030000",
+    "mobile-crane-5000-kg": "SB-MC-005000",
+    "mobile-crane-15000-kg": "SB-MC-015000",
+    "mobile-crane-25000-kg": "SB-MC-025000"
+  },
+  "variantsByService": {
+    "counterweight": [
+      "SB-CW-000025",
+      "SB-CW-000100",
+      "SB-CW-000500",
+      "SB-CW-001000",
+      "SB-CW-002000",
+      "SB-CW-003000",
+      "SB-CW-005000",
+      "SB-CW-010000"
+    ],
+    "water-bag": [
+      "SB-WB-010000",
+      "SB-WB-015000",
+      "SB-WB-025000",
+      "SB-WB-050000"
+    ],
+    "load-cell": [
+      "SB-LC-003000",
+      "SB-LC-015000",
+      "SB-LC-050000",
+      "SB-LC-075000",
+      "SB-LC-100000"
+    ],
+    "los-bak": [
+      "SB-LB-005000",
+      "SB-LB-015000",
+      "SB-LB-025000",
+      "SB-LB-030000"
+    ],
+    "mobile-crane": [
+      "SB-MC-005000",
+      "SB-MC-015000",
+      "SB-MC-025000"
+    ]
+  },
+  "vendorsById": {
+    "nariza-teknik-inspeksi": "nariza-teknik-inspeksi"
+  },
+  "pricingById": {
+    "counterweight": "counterweight",
+    "load-cell": "load-cell",
+    "transport": "transport",
+    "water-bag": "water-bag"
+  }
+}

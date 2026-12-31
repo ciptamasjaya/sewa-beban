@@ -1,11 +1,14 @@
 brandLabel: "Sewa Beban"
 quoteLabel: "Minta Penawaran"
+vendorLabel: "Vendor"
+rentalLabel: "Sewa"
+saleLabel: "Jual"
+quoteMessageTemplate: "Halo, saya ingin meminta penawaran untuk {name} ({sku})."
+serviceQuoteMessageTemplate: "Halo, saya ingin meminta penawaran untuk layanan {name}."
+serviceDetailLabel: "Lihat detail layanan"
+serviceOffersHeading: "Layanan tenaga dan pekerjaan"
 ariaLabel: "Navigasi utama"
 items:
-  - label: "Produk"
-    mobileLabel: "Produk"
-    href: "/produk/"
-    icon: package
   - label: "Layanan"
     mobileLabel: "Layanan"
     href: "/layanan/"

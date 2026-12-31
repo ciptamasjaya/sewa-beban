@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "variants": [
+    {
+      "sku": "SB-CW-000025",
+      "slug": "counterweight-25-kg",
+      "serviceSlug": "counterweight",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 25,
+      "capacityMeaning": "weight",
+      "pricingRef": "counterweight"
+    },
+    {
+      "sku": "SB-CW-000100",
+      "slug": "counterweight-100-kg",
+      "serviceSlug": "counterweight",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 100,
+      "capacityMeaning": "weight",
+      "pricingRef": "counterweight"
+    },
+    {
+      "sku": "SB-CW-000500",
+      "slug": "counterweight-500-kg",
+      "serviceSlug": "counterweight",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 500,
+      "capacityMeaning": "weight",
+      "pricingRef": "counterweight"
+    },
+    {
+      "sku": "SB-CW-001000",
+      "slug": "counterweight-1000-kg",
+      "serviceSlug": "counterweight",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 1000,
+      "capacityMeaning": "weight",
+      "pricingRef": "counterweight"
+    },
+    {
+      "sku": "SB-CW-002000",
+      "slug": "counterweight-2000-kg",
+      "serviceSlug": "counterweight",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 2000,
+      "capacityMeaning": "weight",
+      "pricingRef": "counterweight"
+    },
+    {
+      "sku": "SB-CW-003000",
+      "slug": "counterweight-3000-kg",
+      "serviceSlug": "counterweight",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 3000,
+      "capacityMeaning": "weight",
+      "pricingRef": "counterweight"
+    },
+    {
+      "sku": "SB-CW-005000",
+      "slug": "counterweight-5000-kg",
+      "serviceSlug": "counterweight",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 5000,
+      "capacityMeaning": "weight",
+      "pricingRef": "counterweight"
+    },
+    {
+      "sku": "SB-CW-010000",
+      "slug": "counterweight-10000-kg",
+      "serviceSlug": "counterweight",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 10000,
+      "capacityMeaning": "weight",
+      "pricingRef": "counterweight"
+    },
+    {
+      "sku": "SB-WB-010000",
+      "slug": "water-bag-10000-kg",
+      "serviceSlug": "water-bag",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 10000,
+      "capacityMeaning": "rated_capacity",
+      "pricingRef": "water-bag"
+    },
+    {
+      "sku": "SB-WB-015000",
+      "slug": "water-bag-15000-kg",
+      "serviceSlug": "water-bag",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 15000,
+      "capacityMeaning": "rated_capacity",
+      "pricingRef": "water-bag"
+    },
+    {
+      "sku": "SB-WB-025000",
+      "slug": "water-bag-25000-kg",
+      "serviceSlug": "water-bag",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 25000,
+      "capacityMeaning": "rated_capacity",
+      "pricingRef": "water-bag"
+    },
+    {
+      "sku": "SB-WB-050000",
+      "slug": "water-bag-50000-kg",
+      "serviceSlug": "water-bag",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 50000,
+      "capacityMeaning": "rated_capacity",
+      "pricingRef": "water-bag"
+    },
+    {
+      "sku": "SB-LC-003000",
+      "slug": "load-cell-3000-kg",
+      "serviceSlug": "load-cell",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 3000,
+      "capacityMeaning": "rated_capacity",
+      "pricingRef": "load-cell"
+    },
+    {
+      "sku": "SB-LC-015000",
+      "slug": "load-cell-15000-kg",
+      "serviceSlug": "load-cell",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 15000,
+      "capacityMeaning": "rated_capacity",
+      "pricingRef": "load-cell"
+    },
+    {
+      "sku": "SB-LC-050000",
+      "slug": "load-cell-50000-kg",
+      "serviceSlug": "load-cell",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 50000,
+      "capacityMeaning": "rated_capacity",
+      "pricingRef": "load-cell"
+    },
+    {
+      "sku": "SB-LC-075000",
+      "slug": "load-cell-75000-kg",
+      "serviceSlug": "load-cell",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 75000,
+      "capacityMeaning": "rated_capacity",
+      "pricingRef": "load-cell"
+    },
+    {
+      "sku": "SB-LC-100000",
+      "slug": "load-cell-100000-kg",
+      "serviceSlug": "load-cell",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 100000,
+      "capacityMeaning": "rated_capacity",
+      "pricingRef": "load-cell"
+    },
+    {
+      "sku": "SB-LB-005000",
+      "slug": "los-bak-5000-kg",
+      "serviceSlug": "los-bak",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 5000,
+      "capacityMeaning": "nominal_fleet_class",
+      "pricingRef": "transport"
+    },
+    {
+      "sku": "SB-LB-015000",
+      "slug": "los-bak-15000-kg",
+      "serviceSlug": "los-bak",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 15000,
+      "capacityMeaning": "nominal_fleet_class",
+      "pricingRef": "transport"
+    },
+    {
+      "sku": "SB-LB-025000",
+      "slug": "los-bak-25000-kg",
+      "serviceSlug": "los-bak",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 25000,
+      "capacityMeaning": "nominal_fleet_class",
+      "pricingRef": "transport"
+    },
+    {
+      "sku": "SB-LB-030000",
+      "slug": "los-bak-30000-kg",
+      "serviceSlug": "los-bak",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 30000,
+      "capacityMeaning": "nominal_fleet_class",
+      "pricingRef": "transport"
+    },
+    {
+      "sku": "SB-MC-005000",
+      "slug": "mobile-crane-5000-kg",
+      "serviceSlug": "mobile-crane",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 5000,
+      "capacityMeaning": "nominal_fleet_class",
+      "pricingRef": "transport"
+    },
+    {
+      "sku": "SB-MC-015000",
+      "slug": "mobile-crane-15000-kg",
+      "serviceSlug": "mobile-crane",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 15000,
+      "capacityMeaning": "nominal_fleet_class",
+      "pricingRef": "transport"
+    },
+    {
+      "sku": "SB-MC-025000",
+      "slug": "mobile-crane-25000-kg",
+      "serviceSlug": "mobile-crane",
+      "vendorId": "nariza-teknik-inspeksi",
+      "offerMode": "rental",
+      "capacityKg": 25000,
+      "capacityMeaning": "nominal_fleet_class",
+      "pricingRef": "transport"
+    }
+  ]
+}

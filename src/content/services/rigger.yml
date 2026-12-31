@@ -1,0 +1,20 @@
+schemaVersion: 1
+id: 2002
+slug: rigger
+title: Rigger Bersertifikat
+summary: Penataan beban, pengikatan, dan pengaturan posisi di lapangan ditangani tenaga rigger yang kompeten demi
+  keselamatan kerja.
+seo:
+  title: Rigger Bersertifikat | Sewa Beban
+  description: Penataan beban, pengikatan, dan pengaturan posisi di lapangan ditangani tenaga rigger yang kompeten demi
+    keselamatan kerja.
+blocks:
+  - type: text
+    id: ruang-lingkup
+    heading: Dukungan pekerjaan di lapangan
+    paragraphs:
+      - Dukungan rigger mencakup penataan beban, pengikatan, dan pengaturan posisi di lapangan.
+      - Kebutuhan personel dan kondisi pekerjaan perlu disampaikan sebelum jadwal pelaksanaan ditetapkan.
+    action:
+      label: Konsultasikan Kebutuhan
+      href: /kontak/

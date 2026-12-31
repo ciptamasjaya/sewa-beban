@@ -1,51 +1,32 @@
-/** @typedef {import('astro:content').CollectionEntry<'services'>} ServiceEntry */
+/** @typedef {{id:number, slug:string, path:string, draft:boolean, title:string, footerFeatured?:boolean, footerOrder?:number}} ServiceRecord */
 
-/**
- * Select published services from content data, without coupling selection to footer markup.
- * @param {ServiceEntry[]} entries
- * @param {{ currentServiceId?: number | null, relatedServiceIds?: number[], limit?: number }} options
- */
-export function selectFooterServices(entries, { currentServiceId = null, relatedServiceIds = [], limit = 6 } = {}) {
+/** @param {ServiceRecord[]} services @param {{currentServiceId?:number|null, relatedServiceIds?:number[], limit?:number}} options */
+export function selectFooterServices(services, { currentServiceId = null, relatedServiceIds = [], limit = 6 } = {}) {
   if (!Number.isInteger(limit) || limit < 1) return [];
-
-  const published = entries.filter(({ data }) =>
-    data.draft === false
-    && Number.isSafeInteger(data.id)
-    && data.id > 0
-    && typeof data.title === 'string'
-    && data.title.trim()
-    && typeof data.path === 'string'
-    && /^\/services\/[a-z0-9-]+\/$/.test(data.path)
-  );
-  const byId = new Map(published.map((entry) => [entry.data.id, entry]));
-  const priority = (a, b) =>
-    (a.data.footerOrder ?? Number.MAX_SAFE_INTEGER) - (b.data.footerOrder ?? Number.MAX_SAFE_INTEGER)
-    || a.data.title.localeCompare(b.data.title, 'id');
+  const published = services.filter((service) => service.draft === false && Number.isSafeInteger(service.id) && service.id > 0 && service.title?.trim() && /^\/services\/[a-z0-9-]+\/$/.test(service.path));
+  const byId = new Map(published.map((service) => [service.id, service]));
+  const priority = (a, b) => (a.footerOrder ?? Number.MAX_SAFE_INTEGER) - (b.footerOrder ?? Number.MAX_SAFE_INTEGER) || a.title.localeCompare(b.title, 'id');
   const related = [currentServiceId, ...relatedServiceIds].map((id) => byId.get(id)).filter(Boolean);
-  const featured = published.filter(({ data }) => data.footerFeatured === true).sort(priority);
+  const featured = published.filter((service) => service.footerFeatured === true).sort(priority);
   const fallback = [...published].sort(priority);
-  const seen = new Set();
   const selected = [];
-
-  for (const entry of [...related, ...featured, ...fallback]) {
-    if (seen.has(entry.data.id)) continue;
-    selected.push(entry);
-    seen.add(entry.data.id);
+  const seen = new Set();
+  for (const service of [...related, ...featured, ...fallback]) {
+    if (seen.has(service.id)) continue;
+    selected.push(service);
+    seen.add(service.id);
     if (selected.length === limit) break;
   }
   return selected;
 }
 
-/**
- * @param {{ site: import('astro:content').CollectionEntry<'site'>['data'], serviceEntries: ServiceEntry[], currentServiceId?: number | null, relatedServiceIds?: number[] }} options
- */
-export function prepareFooterData({ site, serviceEntries, currentServiceId = null, relatedServiceIds = [] }) {
+/** @param {{site: {legalName:string,address:string,areaServed?:string,contact:{phone:string,email:string}}, services:ServiceRecord[], currentServiceId?:number|null, relatedServiceIds?:number[]}} options */
+export function prepareFooterData({ site, services, currentServiceId = null, relatedServiceIds = [] }) {
   return {
     companyName: site.legalName,
     address: site.address,
     areaServed: site.areaServed,
     contact: site.contact,
-    services: selectFooterServices(serviceEntries, { currentServiceId, relatedServiceIds })
-      .map(({ data }) => ({ id: data.id, title: data.title, href: data.path })),
+    services: selectFooterServices(services, { currentServiceId, relatedServiceIds }).map(({ id, title, path }) => ({ id, title, href: path })),
   };
 }

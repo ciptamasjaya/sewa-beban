@@ -1,0 +1,68 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import PageIntro from '../../../components/PageIntro.astro';
+import ServicePricing from '../../../components/services/ServicePricing.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { dataRepository } from '../../../lib/data-repository.mjs';
+import { getVariantRouteSlug } from '../../../lib/variant-route.mjs';
+
+export async function getStaticPaths() {
+  const [serviceEntries, variantContent] = await Promise.all([
+    getCollection('services'),
+    getEntry('serviceVariants', 'variants'),
+  ]);
+  if (!variantContent) throw new Error('Konten varian tidak tersedia.');
+  const services = dataRepository.getServices(serviceEntries);
+  const variants = dataRepository.getVariants([variantContent]);
+  return variants.flatMap((variant) => {
+    const service = services.find((item) => item.slug === variant.serviceSlug);
+    if (!service || service.draft) return [];
+    return [{ params: { slug: service.slug, variant: getVariantRouteSlug(service.slug, variant.slug) }, props: { service, variant } }];
+  });
+}
+
+const { service, variant } = Astro.props;
+const siteEntry = await getEntry('site', 'site');
+const navigationEntry = await getEntry('navigation', 'navigation');
+if (!siteEntry || !navigationEntry) throw new Error('Data situs atau navigasi tidak tersedia.');
+const site = siteEntry.data;
+const navigation = navigationEntry.data;
+const servicesLabel = navigation.items.find((item) => item.href === '/layanan/')?.label ?? navigation.serviceDetailLabel;
+const vendor = dataRepository.getVendorById(variant.vendorId);
+const pricing = variant.pricingRef ? dataRepository.getPricingById(variant.pricingRef) : undefined;
+if (!vendor) throw new Error(`Vendor tidak ditemukan: ${variant.vendorId}`);
+const phone = site.contact.phone.replace(/\D/g, '');
+const quoteText = navigation.quoteMessageTemplate.replaceAll('{name}', variant.name).replaceAll('{sku}', variant.sku);
+const quoteHref = `https://wa.me/${phone}?text=${encodeURIComponent(quoteText)}`;
+---
+<BaseLayout site={site} title={variant.seo.title} description={variant.seo.description} currentServiceId={service.id} relatedServiceIds={service.relatedServiceIds}>
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/layanan/">{servicesLabel}</a><span aria-hidden="true">/</span><a href={service.path}>{service.title}</a><span aria-hidden="true">/</span><span>{variant.name}</span></nav>
+  <PageIntro title={variant.name} />
+  <article class="variant-detail">
+    <section class="product-overview glass-surface">
+      <div class="media"><img src={variant.image.src} alt={variant.image.alt || variant.name} width={variant.image.width} height={variant.image.height} /></div>
+      <div class="copy">
+        <p class="eyebrow">{variant.offerMode === 'rental' ? navigation.rentalLabel : navigation.saleLabel} · {vendor.name}</p>
+        <h2>{variant.name}</h2>
+        <p class="sku">{variant.sku}</p>
+        <p>{variant.description}</p>
+        <a class="quote" href={quoteHref}>{navigation.quoteLabel}</a>
+      </div>
+    </section>
+    {pricing && <ServicePricing pricing={pricing} items={[variant]} heading={`Tarif ${variant.name}`} category={service.pricingCategory} />}
+    {variant.specifications && <section class="specifications glass-surface">
+      <h2>{variant.specifications.heading}</h2>
+      <dl>{variant.specifications.rows.map((row: { label: string; value: string })=><div><dt>{row.label}</dt><dd>{row.value}</dd></div>)}</dl>
+    </section>}
+    <p class="back-link"><a href={service.path}>Kembali ke {service.title}</a></p>
+  </article>
+</BaseLayout>
+<style>
+  .breadcrumbs{width:min(100% - 2rem,75rem);margin:1rem auto;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;font-size:.9rem}
+  .variant-detail{width:min(100% - 2rem,75rem);margin:0 auto 3rem}
+  .product-overview{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1rem,3vw,2rem);padding:clamp(.75rem,2vw,1.25rem)}
+  .media{display:grid;place-items:center;overflow:hidden;border-radius:calc(var(--surface-radius) - .35rem);background:color-mix(in srgb,var(--color-tertiary) 48%,var(--color-background))}
+  .media img{width:100%;height:100%;max-height:34rem;object-fit:contain}.copy{align-self:center;padding:clamp(.5rem,2vw,1rem)}.eyebrow,.sku{font-size:.9rem;font-weight:650}.copy h2{margin:.35rem 0}.quote{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:.75rem;padding:.7rem 1.1rem;border-radius:.8rem;background:var(--color-primary);color:var(--color-background);font-weight:700;text-decoration:none}
+  .specifications{margin-top:1rem;padding:clamp(1rem,3vw,2rem)}.specifications h2{margin-top:0}.specifications dl{display:grid;gap:.3rem}.specifications dl div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:1rem;padding:.7rem 0;border-bottom:1px solid var(--color-tertiary)}.specifications dt{font-weight:650}.specifications dd{margin:0;text-align:right}.back-link{margin:1.5rem 0}.back-link a{font-weight:650}
+  @media(max-width:45rem){.product-overview{grid-template-columns:1fr}.media img{max-height:24rem}}
+</style>

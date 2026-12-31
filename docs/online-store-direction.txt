@@ -1,0 +1,37 @@
+ARAH PENGEMBANGAN TOKO ONLINE SEWA BEBAN
+
+Tujuan
+Satu etalase penawaran di /layanan/. Navigasi tidak memisahkan Produk dan Layanan. Pengunjung dapat mengumpulkan item untuk meminta penawaran melalui WhatsApp; checkout, pembayaran, dan konfirmasi pesanan otomatis tidak digunakan.
+
+Model penawaran
+- Varian alat dan armada menjadi penawaran di bawah layanan terkait.
+- Setiap varian mempunyai vendor, mode penawaran (sewa atau jual), kode varian, kapasitas, spesifikasi editorial, referensi tarif, dan tautan permintaan penawaran.
+- Halaman detail layanan merangkum lingkup layanan, tarif kanonis, aturan sewa, serta seluruh varian dan spesifikasinya.
+- Layanan tanpa varian barang tetap tampil sebagai penawaran layanan dan mengarahkan permintaan ke WhatsApp.
+- Harga hanya berasal dari src/data/pricing.json. Tabel rute menampilkan rute yang tersedia; teaser harga tidak menjanjikan tarif di luar rute tercatat.
+- Tarif yang belum tersedia tidak dibuat-buat. Layanan tanpa data tarif tetap dapat dimintakan penawaran.
+
+Pemisahan sumber data
+- YAML di src/content/pages dan src/content/services menyimpan teks halaman, SEO, FAQ, proses, glossary, dan block visual. ID serta slug tetap berada di YAML sebagai join key ke record JSON.
+- src/content/service-variants/variants.yml menyimpan nama, deskripsi, SEO, gambar, serta spesifikasi editorial varian. SKU dan slug menjadi join key.
+- JSON di src/data menyimpan record terstruktur: services.json, variants.json, vendors.json, dan pricing.json.
+- indexes.json berisi layanan per slug, varian per slug dan layanan, vendor per ID, serta tarif per ID. Pemeriksaan konten membandingkan indeks dengan record kanonis.
+- src/lib/data-repository.mjs adalah batas akses data yang dipakai halaman. Adapter database dapat mengganti implementasi repository tanpa mengubah komponen halaman.
+
+Vendor dan mode penawaran saat ini
+- Vendor awal yang tersedia adalah PT. Nariza Teknik Inspeksi.
+- Semua 24 varian tercatat sebagai sewa karena mempunyai dasar tarif sewa.
+- Vendor dan mode penawaran disimpan per varian agar penawaran berikutnya dapat memakai vendor atau mode yang berbeda.
+
+Navigasi dan URL
+- Menu utama menampilkan satu menu Layanan menuju /layanan/.
+- Halaman /produk/ diarahkan ke /layanan/.
+- URL SKU lama diarahkan ke halaman detail layanan terkait.
+- Kartu penawaran membuka halaman detail layanan; tombol permintaan penawaran membuka WhatsApp dengan nama penawaran dan kode varian.
+
+Visual
+- Arah visual tetap Bento Grid dan Morphism.
+- Etalase mengelompokkan kartu berdasarkan layanan. Setiap kartu menampilkan foto atau placeholder, mode sewa/jual, vendor, nama, kode, ringkasan, tarif bila tersedia, serta CTA minta penawaran.
+- Detail layanan menampilkan informasi layanan, tabel tarif dan aturan, lalu rincian varian. Keranjang penawaran direncanakan untuk merangkum beberapa item dan estimasi tarif sebelum permintaan dikirim.
+- Deskripsi hero halaman /layanan/ tetap dipertahankan.
+- Blok teks umum tidak memakai panel berulang; section dipakai untuk kelompok informasi seperti tarif, varian, FAQ, dan layanan terkait.

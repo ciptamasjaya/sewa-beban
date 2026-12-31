@@ -1,29 +1,18 @@
 schemaVersion: 1
 id: 1003
 slug: load-cell
-path: /services/load-cell/
-draft: false
-title: "Sewa Load Cell"
-summary: "Penyewaan load cell untuk kebutuhan pengujian beban."
+title: Sewa Load Cell
+summary: Penyewaan load cell untuk kebutuhan pengujian beban dengan kapasitas yang ditinjau berdasarkan rencana pekerjaan.
 seo:
-  title: "Sewa Load Cell | Sewa Beban"
-  description: "Penyewaan load cell untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan kebutuhan dan kondisi lokasi."
-relatedServiceIds: [1001, 1002, 1004, 1005]
-footerFeatured: true
-footerOrder: 3
+  title: Sewa Load Cell | Sewa Beban
+  description: Penyewaan load cell untuk kebutuhan pengujian beban dengan kapasitas yang ditinjau berdasarkan rencana pekerjaan.
 blocks:
   - type: text
     id: ringkasan
-    heading: "Informasi layanan"
+    heading: Kebutuhan load cell
     paragraphs:
-      - "Penyewaan load cell untuk kebutuhan pengujian beban."
-      - "Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
-    image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      - Load cell disewakan sebagai bagian dari kebutuhan pengujian beban.
+      - Sampaikan besaran beban dan kondisi pekerjaan agar pilihan kapasitas dapat ditinjau.
     action:
-      label: "Minta Penawaran"
+      label: Minta Penawaran
       href: /kontak/

@@ -106,7 +106,14 @@ export const navigationSchema = z.strictObject({
     mobileLabel: filled,
     href: rootPath,
     icon: z.enum(['package', 'wrench', 'factory', 'book', 'info', 'phone']),
-  })).length(6),
+  })).length(5),
+  vendorLabel: filled,
+  rentalLabel: filled,
+  saleLabel: filled,
+  quoteMessageTemplate: filled,
+  serviceQuoteMessageTemplate: filled,
+  serviceDetailLabel: filled,
+  serviceOffersHeading: filled,
 }).superRefine((navigation, ctx) => {
   const hrefs = navigation.items.map((item) => item.href);
   if (hrefs.includes('/') || new Set(hrefs).size !== hrefs.length) {
@@ -126,6 +133,7 @@ export const siteSchema = z.strictObject({
   areaServed: filled,
   ui: z.strictObject({
     skipToContent: filled,
+    homeLabel: filled,
     addressLabel: filled,
     phoneLabel: filled,
     emailLabel: filled,
@@ -158,12 +166,12 @@ export const pageSchema = z.strictObject({
   draft: z.boolean(),
   placeholder: z.boolean().default(false),
   seo: seoSchema.optional(),
-  hero: z.strictObject({ title: filled, description: filled, image: imageSchema }).optional(),
+  hero: z.strictObject({ title: filled, description: filled.optional(), image: imageSchema }).optional(),
   relatedServiceIds: z.array(z.number().int().positive()).default([]),
   blocks: blocksSchema,
 }).superRefine((page, ctx) => {
   if (page.placeholder && (page.path === '/' || page.blocks.length > 0)) ctx.addIssue({ code: 'custom', path: ['placeholder'], message: 'Placeholder hanya untuk halaman kosong selain beranda.' });
-  if (!page.placeholder && page.blocks.length === 0) ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Halaman terbit memerlukan block konten.' });
+  if (!page.placeholder && page.blocks.length === 0 && !page.hero) ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Halaman terbit memerlukan hero atau block konten.' });
   if (page.path !== '/' && !page.seo) ctx.addIssue({ code: 'custom', path: ['seo'], message: 'SEO wajib untuk halaman selain beranda.' });
   if (page.path !== '/' && page.blocks.some((block) => block.type === 'site-summary')) {
     ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Site summary hanya untuk beranda.' });
@@ -180,14 +188,21 @@ export const serviceSchema = z.strictObject({
   schemaVersion: z.literal(1),
   id: z.number().int().positive(),
   slug,
-  path: rootPath,
-  draft: z.boolean(),
   title: filled,
   summary: filled,
   seo: seoSchema,
-  relatedServiceIds: z.array(z.number().int().positive()).default([]),
-  footerFeatured: z.boolean().default(false),
-  footerOrder: z.number().int().positive().optional(),
+  faq: z.strictObject({
+    heading: filled,
+    items: z.array(z.strictObject({ question: filled, answer: filled })).min(1),
+  }).optional(),
+  process: z.strictObject({
+    heading: filled,
+    steps: z.array(z.strictObject({ name: filled, text: filled })).min(2),
+  }).optional(),
+  glossary: z.strictObject({
+    heading: filled,
+    term: z.strictObject({ name: filled, description: filled }),
+  }).optional(),
   blocks: blocksSchema,
 }).superRefine((service, ctx) => {
   if (service.blocks.length === 0) ctx.addIssue({ code: 'custom', path: ['blocks'], message: 'Layanan memerlukan block konten.' });

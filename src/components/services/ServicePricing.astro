@@ -1,0 +1,57 @@
+---
+import { calculateRentalPrice } from '../../lib/rental-price.mjs';
+interface Props {
+  pricing: any;
+  items: any[];
+  heading: string;
+  category?: 'los-bak' | 'mobile-crane';
+}
+const { pricing, items, heading, category } = Astro.props;
+const money = new Intl.NumberFormat('id-ID', { style: 'currency', currency: pricing.currency, maximumFractionDigits: 0 });
+const rows: Array<{ sku: string; name: string; capacityKg: number; route?: string; amount: number }> = [];
+if (pricing.model === 'weight_based') {
+  for (const item of items) rows.push({ sku: item.sku, name: item.name, capacityKg: item.capacityKg, amount: calculateRentalPrice(pricing, { capacityKg: item.capacityKg }) });
+} else if (pricing.billing_period === 'round_trip') {
+  const rates = pricing.rates as Record<string, Record<string, Record<string, number>>>;
+  for (const [route, categories] of Object.entries(rates)) {
+    for (const [kg, amount] of Object.entries(categories[category ?? ''] ?? {})) {
+      const item = items.find((candidate) => candidate.capacityKg === Number(kg));
+      if (item) rows.push({ sku: item.sku, name: item.name, capacityKg: item.capacityKg, route: pricing.route_labels?.[route] ?? route, amount });
+    }
+  }
+} else {
+  const rates = pricing.rates as Record<string, number>;
+  for (const [kg, amount] of Object.entries(rates)) {
+    const item = items.find((candidate) => candidate.capacityKg === Number(kg));
+    if (item) rows.push({ sku: item.sku, name: item.name, capacityKg: item.capacityKg, amount });
+  }
+}
+---
+<section class="pricing" aria-labelledby="pricing-heading">
+  <h2 id="pricing-heading">{heading}</h2>
+  <p class="billing">{pricing.billing_label}</p>
+  {rows.length > 0 && <div class="table-wrap"><table>
+    <thead><tr>
+      {pricing.billing_period === 'round_trip' && <th scope="col">{pricing.display.routeLabel}</th>}
+      <th scope="col">{pricing.display.capacityLabel}</th>
+      <th scope="col">{pricing.display.skuLabel}</th>
+      <th scope="col">{pricing.display.amountLabel}</th>
+    </tr></thead>
+    <tbody>{rows.map((row)=><tr>
+      {pricing.billing_period === 'round_trip' && <td>{row.route}</td>}
+      <td>{row.name}</td>
+      <td>{row.sku}</td>
+      <td>{money.format(row.amount)}</td>
+    </tr>)}</tbody>
+  </table></div>}
+  {pricing.rules.length > 0 && <ul class="rules">{pricing.rules.map((rule: string)=><li>{rule}</li>)}</ul>}
+</section>
+<style>
+  .pricing{width:min(100% - 2rem,75rem);margin:2rem auto;padding:clamp(1rem,3vw,2rem);border:1px solid var(--color-tertiary);border-radius:var(--surface-radius);background:var(--color-background);color:var(--color-primary)}
+  h2{margin:0 0 .5rem}.billing{font-weight:650}
+  .table-wrap{overflow-x:auto;margin-block:1rem}
+  table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+  th,td{padding:.75rem;border-bottom:1px solid var(--color-tertiary);vertical-align:top}
+  th{white-space:nowrap}td:last-child{white-space:nowrap;font-weight:650}
+  .rules{padding-inline-start:1.25rem}.rules li{margin-block:.4rem}
+</style>

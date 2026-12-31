@@ -1,0 +1,18 @@
+schemaVersion: 1
+id: 2003
+slug: laporan-sertifikasi
+title: Laporan dan Sertifikasi
+summary: Laporan hasil pengujian dan sertifikasi uji beban menjadi bukti untuk kebutuhan inspeksi maupun serah terima proyek.
+seo:
+  title: Laporan dan Sertifikasi Uji Beban | Sewa Beban
+  description: Laporan hasil pengujian dan sertifikasi uji beban menjadi bukti untuk kebutuhan inspeksi maupun serah terima proyek.
+blocks:
+  - type: text
+    id: hasil-pengujian
+    heading: Dokumen hasil pekerjaan
+    paragraphs:
+      - Laporan hasil pengujian dan sertifikasi uji beban disiapkan untuk kebutuhan inspeksi maupun serah terima proyek.
+      - Kebutuhan dokumen dan lingkup pekerjaan perlu disampaikan agar dapat dikonfirmasi sebelum pengujian.
+    action:
+      label: Konsultasikan Kebutuhan
+      href: /kontak/

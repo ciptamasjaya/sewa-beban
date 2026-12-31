@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "pricing": [
+    {
+      "id": "counterweight",
+      "currency": "IDR",
+      "model": "weight_based",
+      "rate_per_ton": 1000000,
+      "billing_period": "day",
+      "billing_label": "per ton per hari",
+      "display": {
+        "skuLabel": "Kode varian",
+        "capacityLabel": "Berat nominal",
+        "routeLabel": "Rute",
+        "amountLabel": "Tarif per hari",
+        "startingLabel": "Tarif dasar",
+        "variantBillingLabel": "per unit per hari"
+      },
+      "rules": [
+        "Minimum sewa satu hari.",
+        "Biaya operator atau teknisi termasuk.",
+        "Transportasi dan biaya menginap dihitung terpisah.",
+        "Pengembalian setelah pukul 17.00 menambah satu hari sewa."
+      ],
+      "minimum_rental_days": 1,
+      "personnel_included": true
+    },
+    {
+      "id": "load-cell",
+      "currency": "IDR",
+      "billing_period": "day",
+      "billing_label": "per hari",
+      "display": {
+        "skuLabel": "Kode varian",
+        "capacityLabel": "Kapasitas nominal",
+        "routeLabel": "Rute",
+        "amountLabel": "Tarif per hari",
+        "startingLabel": "Tarif mulai",
+        "variantBillingLabel": "per hari"
+      },
+      "rules": [],
+      "rates": {
+        "3000": 1000000,
+        "15000": 4000000,
+        "50000": 6000000,
+        "75000": 8000000,
+        "100000": 10000000
+      }
+    },
+    {
+      "id": "transport",
+      "currency": "IDR",
+      "billing_period": "round_trip",
+      "billing_label": "per perjalanan pulang-pergi",
+      "display": {
+        "skuLabel": "Kelas armada",
+        "capacityLabel": "Kapasitas nominal",
+        "routeLabel": "Rute pulang-pergi",
+        "amountLabel": "Tarif",
+        "startingLabel": "Tarif mulai",
+        "variantBillingLabel": "per perjalanan pulang-pergi"
+      },
+      "rules": [
+        "Tarif berlaku untuk perjalanan pulang-pergi pada rute yang tercantum."
+      ],
+      "route_labels": {
+        "cilegon-jakarta": "Cilegon–Jakarta",
+        "cilincing-jakarta": "Cilincing–Jakarta"
+      },
+      "rates": {
+        "cilegon-jakarta": {
+          "los-bak": {
+            "5000": 4000000,
+            "15000": 6000000,
+            "25000": 9000000,
+            "30000": 12000000
+          },
+          "mobile-crane": {
+            "5000": 5500000,
+            "15000": 7500000,
+            "25000": 12000000
+          }
+        },
+        "cilincing-jakarta": {
+          "los-bak": {
+            "5000": 3000000,
+            "15000": 6000000,
+            "25000": 8000000,
+            "30000": 11000000
+          },
+          "mobile-crane": {
+            "5000": 5500000,
+            "15000": 7500000,
+            "25000": 10000000
+          }
+        }
+      }
+    },
+    {
+      "id": "water-bag",
+      "currency": "IDR",
+      "billing_period": "day",
+      "billing_label": "per hari",
+      "display": {
+        "skuLabel": "Kode varian",
+        "capacityLabel": "Kapasitas nominal",
+        "routeLabel": "Rute",
+        "amountLabel": "Tarif per hari",
+        "startingLabel": "Tarif mulai",
+        "variantBillingLabel": "per hari"
+      },
+      "rules": [
+        "Minimum sewa satu hari.",
+        "Biaya operator atau teknisi termasuk."
+      ],
+      "minimum_rental_days": 1,
+      "personnel_included": true,
+      "rates": {
+        "10000": 5000000,
+        "15000": 8000000,
+        "25000": 12500000,
+        "50000": 25000000
+      }
+    }
+  ]
+}

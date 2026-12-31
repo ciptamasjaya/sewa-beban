@@ -1,29 +1,19 @@
 schemaVersion: 1
 id: 1004
 slug: los-bak
-path: /services/los-bak/
-draft: false
-title: "Mobilisasi dan Demobilisasi Los Bak Tanpa Crane"
-summary: "Transportasi peralatan uji beban menggunakan los bak tanpa crane."
+title: Mobilisasi dan Demobilisasi Los Bak Tanpa Crane
+summary: Transportasi peralatan uji beban menggunakan los bak tanpa crane, dijadwalkan mengikuti kebutuhan dan kondisi lokasi.
 seo:
-  title: "Mobilisasi dan Demobilisasi Los Bak Tanpa Crane | Sewa Beban"
-  description: "Transportasi peralatan uji beban menggunakan los bak tanpa crane. Pemilihan peralatan disesuaikan dengan kebutuhan dan kondisi lokasi."
-relatedServiceIds: [1001, 1002, 1003, 1005]
-footerFeatured: true
-footerOrder: 4
+  title: Mobilisasi dan Demobilisasi Los Bak Tanpa Crane | Sewa Beban
+  description: Transportasi peralatan uji beban menggunakan los bak tanpa crane, dijadwalkan mengikuti kebutuhan dan kondisi lokasi.
 blocks:
   - type: text
     id: ringkasan
-    heading: "Informasi layanan"
+    heading: Pengaturan mobilisasi
     paragraphs:
-      - "Transportasi peralatan uji beban menggunakan los bak tanpa crane."
-      - "Kelas armada bersifat nominal. Kesesuaian armada dikonfirmasi berdasarkan muatan dan kondisi lokasi."
-    image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      - Pengiriman dan penarikan kembali peralatan uji beban dikelola sesuai jadwal pekerjaan.
+      - Los bak tidak dilengkapi crane. Kesesuaian armada dan kebutuhan bongkar muat perlu dikonfirmasi berdasarkan
+        muatan dan kondisi lokasi.
     action:
-      label: "Minta Penawaran"
+      label: Minta Penawaran
       href: /kontak/

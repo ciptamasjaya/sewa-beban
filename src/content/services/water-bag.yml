@@ -1,29 +1,37 @@
 schemaVersion: 1
 id: 1002
 slug: water-bag
-path: /services/water-bag/
-draft: false
-title: "Sewa Water Bag"
-summary: "Penyewaan water bag untuk kebutuhan pengujian beban."
+title: Sewa Water Bag
+summary: Penyewaan water bag untuk kebutuhan pengujian beban sesuai kapasitas dan rencana pekerjaan.
 seo:
-  title: "Sewa Water Bag | Sewa Beban"
-  description: "Penyewaan water bag untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan kebutuhan dan kondisi lokasi."
-relatedServiceIds: [1001, 1003, 1004, 1005]
-footerFeatured: true
-footerOrder: 2
+  title: Sewa Water Bag | Sewa Beban
+  description: Penyewaan water bag untuk kebutuhan pengujian beban sesuai kapasitas dan rencana pekerjaan.
+faq:
+  heading: Pertanyaan umum tentang sewa water bag
+  items:
+    - question: Berapa minimum durasi sewa?
+      answer: Minimum durasi sewa adalah satu hari.
+    - question: Apakah operator atau teknisi termasuk?
+      answer: Operator atau teknisi termasuk dalam biaya sewa.
+process:
+  heading: Cara meminta penawaran
+  steps:
+    - name: Siapkan kebutuhan
+      text: Tentukan kapasitas beban, lokasi, dan durasi pekerjaan.
+    - name: Hubungi tim
+      text: Sampaikan kebutuhan melalui halaman kontak untuk meminta penawaran.
+glossary:
+  heading: Istilah
+  term:
+    name: Water Bag
+    description: Kantong yang diisi air untuk menyediakan beban dalam pengujian.
 blocks:
   - type: text
     id: ringkasan
-    heading: "Informasi layanan"
+    heading: Penentuan kapasitas water bag
     paragraphs:
-      - "Penyewaan water bag untuk kebutuhan pengujian beban."
-      - "Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
-    image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      - Kapasitas dipilih berdasarkan rencana pengujian dan kondisi pekerjaan.
+      - Sampaikan kapasitas beban, lokasi, dan durasi agar kebutuhan sewa dapat ditinjau sebelum penawaran dibuat.
     action:
-      label: "Minta Penawaran"
+      label: Minta Penawaran
       href: /kontak/

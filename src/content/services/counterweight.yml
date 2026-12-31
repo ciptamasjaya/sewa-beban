@@ -1,29 +1,21 @@
 schemaVersion: 1
 id: 1001
 slug: counterweight
-path: /services/counterweight/
-draft: false
-title: "Sewa Counterweight"
-summary: "Penyewaan counterweight untuk kebutuhan pengujian beban."
+title: Sewa Counterweight
+summary: Penyewaan counterweight untuk kebutuhan pengujian beban, dengan pemilihan kapasitas mengikuti rencana pengujian
+  dan kondisi lokasi.
 seo:
-  title: "Sewa Counterweight | Sewa Beban"
-  description: "Penyewaan counterweight untuk kebutuhan pengujian beban. Pemilihan peralatan disesuaikan dengan kebutuhan dan kondisi lokasi."
-relatedServiceIds: [1002, 1003, 1004, 1005]
-footerFeatured: true
-footerOrder: 1
+  title: Sewa Counterweight | Sewa Beban
+  description: Penyewaan counterweight untuk kebutuhan pengujian beban, dengan pemilihan kapasitas mengikuti rencana
+    pengujian dan kondisi lokasi.
 blocks:
   - type: text
     id: ringkasan
-    heading: "Informasi layanan"
+    heading: Pemilihan counterweight
     paragraphs:
-      - "Penyewaan counterweight untuk kebutuhan pengujian beban."
-      - "Pemilihan peralatan disesuaikan dengan rencana pengujian dan kondisi lokasi."
-    image:
-      src: /images/placeholders/landscape.webp
-      alt: ""
-      width: 1200
-      height: 900
-      placeholder: true
+      - Counterweight disewakan untuk kebutuhan pengujian beban.
+      - Saat meminta penawaran, sampaikan besaran beban yang direncanakan, objek uji, lokasi, dan waktu pekerjaan agar
+        pilihan kapasitas dapat ditinjau.
     action:
-      label: "Minta Penawaran"
+      label: Minta Penawaran
       href: /kontak/

@@ -1,5 +1,5 @@
 /** Calculate base rental only; excludes tax, transport add-ons and overnight fees. */
-export function calculateRentalPrice(pricing, { capacityKg, days = 1, quantity = 1, route, category, lateReturn = false }) {
+export function calculateRentalPrice(pricing, { capacityKg, days = 1, quantity = 1, route = undefined, category = undefined, lateReturn = false }) {
   for (const value of [capacityKg, days, quantity]) {
     if (!Number.isSafeInteger(value) || value < 1) throw new RangeError('Invalid rental input');
   }

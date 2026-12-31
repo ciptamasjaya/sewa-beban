@@ -6,20 +6,14 @@ draft: false
 placeholder: false
 seo:
   title: Layanan
-  description: Penyewaan peralatan uji beban serta mobilisasi dan demobilisasi.
-relatedServiceIds: [1001, 1002, 1003, 1004, 1005]
+  description: Layanan sewa peralatan uji beban, pengujian beban, dukungan rigger, mobilisasi, demobilisasi, laporan, dan sertifikasi sesuai lingkup pekerjaan.
 hero:
   title: Layanan
-  description: Penyewaan peralatan uji beban serta mobilisasi dan demobilisasi.
+  description: Layanan sewa peralatan uji beban, pengujian beban, dukungan rigger, mobilisasi, demobilisasi, laporan, dan sertifikasi sesuai lingkup pekerjaan.
   image:
     src: /images/placeholders/landscape.webp
     alt: ""
     width: 1200
     height: 900
     placeholder: true
-blocks:
-  - type: text
-    id: layanan
-    heading: Pilihan layanan
-    paragraphs:
-      - Pilih layanan sesuai kebutuhan pengujian beban dan kondisi lokasi.
+blocks: []

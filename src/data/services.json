@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 1,
+  "services": [
+    {
+      "id": 1001,
+      "slug": "counterweight",
+      "path": "/services/counterweight/",
+      "draft": false,
+      "vendorId": "nariza-teknik-inspeksi",
+      "relatedServiceIds": [
+        1002,
+        1003,
+        2001,
+        2002
+      ],
+      "relatedServicesHeading": "Layanan terkait",
+      "equipmentCategories": [
+        "counterweight"
+      ],
+      "equipmentHeading": "Pilihan counterweight",
+      "equipmentDescription": "Lihat varian kapasitas counterweight yang tercatat di katalog. Kesesuaian unit dikonfirmasi berdasarkan rencana pengujian dan kondisi lokasi.",
+      "pricingRef": "counterweight",
+      "pricingHeading": "Tarif sewa counterweight",
+      "footerFeatured": true,
+      "footerOrder": 1
+    },
+    {
+      "id": 1002,
+      "slug": "water-bag",
+      "path": "/services/water-bag/",
+      "draft": false,
+      "vendorId": "nariza-teknik-inspeksi",
+      "relatedServiceIds": [
+        1001,
+        1003,
+        2001,
+        2002
+      ],
+      "relatedServicesHeading": "Layanan terkait",
+      "equipmentCategories": [
+        "water-bag"
+      ],
+      "equipmentHeading": "Pilihan kapasitas water bag",
+      "equipmentDescription": "Kapasitas di bawah adalah varian katalog. Dimensi dan data referensi tiap unit tetap perlu dikonfirmasi sebelum pekerjaan.",
+      "pricingRef": "water-bag",
+      "pricingHeading": "Tarif sewa water bag",
+      "footerFeatured": true,
+      "footerOrder": 2
+    },
+    {
+      "id": 1003,
+      "slug": "load-cell",
+      "path": "/services/load-cell/",
+      "draft": false,
+      "vendorId": "nariza-teknik-inspeksi",
+      "relatedServiceIds": [
+        1001,
+        1002,
+        2001,
+        2003
+      ],
+      "relatedServicesHeading": "Layanan terkait",
+      "equipmentCategories": [
+        "load-cell"
+      ],
+      "equipmentHeading": "Pilihan kapasitas load cell",
+      "equipmentDescription": "Katalog mencatat beberapa kapasitas load cell. Kesesuaian alat perlu dikonfirmasi terhadap rencana pengujian.",
+      "pricingRef": "load-cell",
+      "pricingHeading": "Tarif sewa load cell",
+      "footerFeatured": true,
+      "footerOrder": 3
+    },
+    {
+      "id": 1004,
+      "slug": "los-bak",
+      "path": "/services/los-bak/",
+      "draft": false,
+      "vendorId": "nariza-teknik-inspeksi",
+      "relatedServiceIds": [
+        1001,
+        1002,
+        1005,
+        2001
+      ],
+      "relatedServicesHeading": "Layanan terkait",
+      "equipmentCategories": [
+        "los-bak"
+      ],
+      "equipmentHeading": "Pilihan kelas armada los bak",
+      "equipmentDescription": "Kelas kapasitas di katalog bersifat nominal. Kesesuaian armada dikonfirmasi berdasarkan muatan, dokumen kendaraan, dan kondisi lokasi.",
+      "pricingRef": "transport",
+      "pricingCategory": "los-bak",
+      "pricingHeading": "Tarif mobilisasi los bak",
+      "footerFeatured": true,
+      "footerOrder": 4
+    },
+    {
+      "id": 1005,
+      "slug": "mobile-crane",
+      "path": "/services/mobile-crane/",
+      "draft": false,
+      "vendorId": "nariza-teknik-inspeksi",
+      "relatedServiceIds": [
+        1001,
+        1002,
+        1004,
+        2001,
+        2002
+      ],
+      "relatedServicesHeading": "Layanan terkait",
+      "equipmentCategories": [
+        "mobile-crane"
+      ],
+      "equipmentHeading": "Pilihan kelas mobile crane",
+      "equipmentDescription": "Kelas kapasitas katalog bersifat nominal dan bukan pengganti pemeriksaan konfigurasi serta kondisi pengangkatan di lokasi.",
+      "pricingRef": "transport",
+      "pricingCategory": "mobile-crane",
+      "pricingHeading": "Tarif mobilisasi mobile crane",
+      "footerFeatured": true,
+      "footerOrder": 5
+    },
+    {
+      "id": 2001,
+      "slug": "uji-beban",
+      "path": "/services/uji-beban/",
+      "draft": false,
+      "vendorId": "nariza-teknik-inspeksi",
+      "relatedServiceIds": [
+        1001,
+        1002,
+        1003,
+        2002,
+        2003
+      ],
+      "relatedServicesHeading": "Layanan terkait",
+      "equipmentCategories": [
+        "counterweight",
+        "water-bag",
+        "load-cell"
+      ],
+      "equipmentHeading": "Peralatan terkait pengujian beban",
+      "equipmentDescription": "Pilihan alat mengikuti objek, besaran beban, dan kondisi pekerjaan yang tercantum dalam rencana pengujian.",
+      "footerFeatured": false
+    },
+    {
+      "id": 2002,
+      "slug": "rigger",
+      "path": "/services/rigger/",
+      "draft": false,
+      "vendorId": "nariza-teknik-inspeksi",
+      "relatedServiceIds": [
+        1001,
+        1002,
+        1004,
+        1005,
+        2001
+      ],
+      "relatedServicesHeading": "Layanan terkait",
+      "equipmentCategories": [
+        "counterweight",
+        "water-bag",
+        "los-bak",
+        "mobile-crane"
+      ],
+      "equipmentHeading": "Peralatan dan armada terkait",
+      "equipmentDescription": "Kebutuhan alat dan mobilisasi ditinjau bersama berdasarkan rencana pekerjaan serta kondisi lapangan.",
+      "footerFeatured": false
+    },
+    {
+      "id": 2003,
+      "slug": "laporan-sertifikasi",
+      "path": "/services/laporan-sertifikasi/",
+      "draft": false,
+      "vendorId": "nariza-teknik-inspeksi",
+      "relatedServiceIds": [
+        1003,
+        2001,
+        2002
+      ],
+      "relatedServicesHeading": "Layanan terkait",
+      "equipmentCategories": [],
+      "footerFeatured": false
+    }
+  ]
+}

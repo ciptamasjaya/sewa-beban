@@ -8,6 +8,7 @@ contact:
 areaServed: "Indonesia"
 ui:
   skipToContent: "Lewati ke konten"
+  homeLabel: "Beranda"
   addressLabel: "Alamat"
   phoneLabel: "Telepon"
   emailLabel: "Email"

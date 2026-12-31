@@ -2,6 +2,7 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { theme } from '../lib/theme.mjs';
 import { prepareFooterData } from '../lib/footer-data.mjs';
+import { dataRepository } from '../lib/data-repository.mjs';
 import MobileHeader from '../components/navigation/MobileHeader.astro';
 import DesktopHeader from '../components/navigation/DesktopHeader.astro';
 import BottomNav from '../components/navigation/BottomNav.astro';
@@ -21,7 +22,8 @@ const navigationEntry = await getEntry('navigation', 'navigation');
 if (!navigationEntry) throw new Error('Data navigasi tidak tersedia.');
 const navigation = navigationEntry.data;
 const serviceEntries = await getCollection('services');
-const footerData = prepareFooterData({ site, serviceEntries, currentServiceId, relatedServiceIds });
+const services = dataRepository.getServices(serviceEntries);
+const footerData = prepareFooterData({ site, services, currentServiceId, relatedServiceIds });
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const themeStyle = {
   '--color-primary': theme.colors.primary,

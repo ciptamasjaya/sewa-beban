@@ -12,8 +12,8 @@ const sourceRoot = fileURLToPath(new URL('../', import.meta.url));
 async function fixture(fn) {
   const root = await mkdtemp(join(tmpdir(), 'sewa-beban-content-'));
   try {
-    for (const dir of ['src/content/pages', 'src/content/services', 'src/data', 'public/images/placeholders']) await mkdir(join(root, dir), { recursive: true });
-    for (const file of ['src/content/site.yml', 'src/content/navigation.yml', 'src/data/theme.yml']) {
+    for (const dir of ['src/content/pages', 'src/content/services', 'src/content/service-variants', 'src/data', 'public/images/placeholders']) await mkdir(join(root, dir), { recursive: true });
+    for (const file of ['src/content/site.yml', 'src/content/navigation.yml', 'src/data/theme.yml', 'src/data/services.json', 'src/data/variants.json', 'src/data/vendors.json', 'src/data/pricing.json', 'src/data/indexes.json', 'src/content/service-variants/variants.yml']) {
       await cp(join(sourceRoot, file), join(root, file));
     }
     for (const file of await readdir(join(sourceRoot, 'src/content/pages'))) {
@@ -21,12 +21,6 @@ async function fixture(fn) {
     }
     for (const file of await readdir(join(sourceRoot, 'src/content/services'))) {
       if (file.endsWith('.yml')) await cp(join(sourceRoot, 'src/content/services', file), join(root, 'src/content/services', file));
-    }
-    for (const dir of ['src/content/catalog', 'src/content/pricing']) {
-      await mkdir(join(root, dir), { recursive: true });
-      for (const file of await readdir(join(sourceRoot, dir))) {
-        if (file.endsWith('.yml')) await cp(join(sourceRoot, dir, file), join(root, dir, file));
-      }
     }
     await cp(join(sourceRoot, 'public/images/placeholders/ultrawide.webp'), join(root, 'public/images/placeholders/ultrawide.webp'));
     await cp(join(sourceRoot, 'public/images/placeholders/landscape.webp'), join(root, 'public/images/placeholders/landscape.webp'));
@@ -39,8 +33,10 @@ async function fixture(fn) {
 test('data awal valid dan referensi layanan rusak ditolak', async () => fixture(async (root) => {
   const home = join(root, 'src/content/pages/home.yml');
   const result = await validateContent(root);
-  assert.equal(result.pages, 8);
-  assert.equal(result.catalog, 23);
+  assert.equal(result.pages, 7);
+  assert.equal(result.services, 8);
+  assert.equal(result.variants, 24);
+  assert.equal(result.vendors, 1);
   assert.equal(result.pricing, 4);
   await writeFile(home, `${await readFile(home, 'utf8')}relatedServiceIds: [999]\n`);
   await assert.rejects(validateContent(root), /relatedServiceIds/);
@@ -60,12 +56,24 @@ test('tautan berbahaya dan aset hilang ditolak', async () => fixture(async (root
 }));
 
 test('ID ganda ditolak sebelum rendering', async () => fixture(async (root) => {
-  await writeFile(join(root, 'src/content/services/contoh.yml'), `schemaVersion: 1\nid: 1\nslug: contoh\npath: /services/contoh/\ndraft: false\ntitle: "Contoh"\nsummary: "Ringkasan"\nseo:\n  title: "Contoh"\n  description: "Deskripsi"\nblocks:\n  - type: text\n    id: deskripsi\n    heading: "Contoh"\n    paragraphs: ["Uraian"]\n`);
-  await assert.rejects(validateContent(root), /ID duplikat/);
+  const dataFile = join(root, 'src/data/services.json');
+  const data = JSON.parse(await readFile(dataFile, 'utf8'));
+  data.services.push({ ...data.services[0], slug: 'contoh', path: '/services/contoh/' });
+  await writeFile(dataFile, JSON.stringify(data));
+  await writeFile(join(root, 'src/content/services/contoh.yml'), `schemaVersion: 1\nid: ${data.services[0].id}\nslug: contoh\ntitle: "Contoh"\nsummary: "Ringkasan"\nseo:\n  title: "Contoh"\n  description: "Deskripsi"\nblocks:\n  - type: text\n    id: deskripsi\n    heading: "Contoh"\n    paragraphs: ["Uraian"]\n`);
+  await assert.rejects(validateContent(root), /ID .*duplikat/);
 }));
 
 test('slug ganda ditolak lintas koleksi', async () => fixture(async (root) => {
-  await writeFile(join(root, 'src/content/services/home.yml'), `schemaVersion: 1\nid: 999\nslug: home\npath: /services/home/\ndraft: false\ntitle: "Contoh"\nsummary: "Ringkasan"\nseo:\n  title: "Contoh"\n  description: "Deskripsi"\nblocks:\n  - type: text\n    id: deskripsi\n    heading: "Contoh"\n    paragraphs: ["Uraian"]\n`);
+  const dataFile = join(root, 'src/data/services.json');
+  const data = JSON.parse(await readFile(dataFile, 'utf8'));
+  data.services.push({ ...data.services[0], id: 999, slug: 'home', path: '/services/home/' });
+  await writeFile(dataFile, JSON.stringify(data));
+  const indexesFile = join(root, 'src/data/indexes.json');
+  const indexes = JSON.parse(await readFile(indexesFile, 'utf8'));
+  indexes.servicesBySlug.home = 999;
+  await writeFile(indexesFile, JSON.stringify(indexes));
+  await writeFile(join(root, 'src/content/services/home.yml'), `schemaVersion: 1\nid: 999\nslug: home\ntitle: "Contoh"\nsummary: "Ringkasan"\nseo:\n  title: "Contoh"\n  description: "Deskripsi"\nblocks:\n  - type: text\n    id: deskripsi\n    heading: "Contoh"\n    paragraphs: ["Uraian"]\n`);
   await assert.rejects(validateContent(root), /slug duplikat/);
 }));
 
@@ -79,7 +87,7 @@ test('hero beranda menuntut lima slide dan tidak menghasilkan H1 kedua', async (
     slides: Array.from({ length: 5 }, (_, index) => ({ title: `Judul ${index + 1}`, description: `Deskripsi ${index + 1}` })),
   }];
   await writeFile(home, YAML.stringify(page));
-  assert.equal((await validateContent(root)).pages, 8);
+  assert.equal((await validateContent(root)).pages, 7);
   page.blocks[0].slides.pop();
   await writeFile(home, YAML.stringify(page));
   await assert.rejects(validateContent(root), /tepat lima slide/);
@@ -114,26 +122,26 @@ test('navigasi bawah hanya menuju halaman yang terbit', async () => fixture(asyn
 }));
 
 test('referensi pricing salah ditolak', async () => fixture(async (root) => {
-  const itemsFile = join(root, 'src/content/catalog/items.yml');
-  const items = YAML.parse(await readFile(itemsFile, 'utf8'));
-  items.items[0].pricingRef = 'tidak-ada';
-  await writeFile(itemsFile, YAML.stringify(items));
-  await assert.rejects(validateContent(root), /pricingRef tidak ditemukan: tidak-ada/);
+  const file = join(root, 'src/data/variants.json');
+  const data = JSON.parse(await readFile(file, 'utf8'));
+  data.variants[0].pricingRef = 'tidak-ada';
+  await writeFile(file, JSON.stringify(data));
+  await assert.rejects(validateContent(root), /Tarif tidak ditemukan: tidak-ada/);
 }));
 
 test('kapasitas tidak tersedia di pricing ditolak', async () => fixture(async (root) => {
-  const itemsFile = join(root, 'src/content/catalog/items.yml');
-  const items = YAML.parse(await readFile(itemsFile, 'utf8'));
-  const loadCell = items.items.find((item) => item.category === 'load-cell');
+  const file = join(root, 'src/data/variants.json');
+  const data = JSON.parse(await readFile(file, 'utf8'));
+  const loadCell = data.variants.find((item) => item.serviceSlug === 'load-cell');
   loadCell.capacityKg = 12345;
-  await writeFile(itemsFile, YAML.stringify(items));
-  await assert.rejects(validateContent(root), /kapasitas 12345 kg tidak tersedia di pricing load-cell/);
+  await writeFile(file, JSON.stringify(data));
+  await assert.rejects(validateContent(root), /Kapasitas 12345 kg tidak tersedia di pricing load-cell/);
 }));
 
-test('detail sku tidak ada di katalog ditolak', async () => fixture(async (root) => {
-  const detailFile = join(root, 'src/content/catalog/detail-water-bag.yml');
-  const detail = YAML.parse(await readFile(detailFile, 'utf8'));
-  detail.sku = 'SB-XX-999999';
-  await writeFile(detailFile, YAML.stringify(detail));
-  await assert.rejects(validateContent(root), /detail sku tidak ada di katalog: SB-XX-999999/);
+test('varian layanan wajib menunjuk layanan terbit', async () => fixture(async (root) => {
+  const file = join(root, 'src/data/variants.json');
+  const data = JSON.parse(await readFile(file, 'utf8'));
+  data.variants[0].serviceSlug = 'tidak-ada';
+  await writeFile(file, JSON.stringify(data));
+  await assert.rejects(validateContent(root), /Index variantsByService tidak cocok|Layanan tidak ditemukan: tidak-ada/);
 }));
