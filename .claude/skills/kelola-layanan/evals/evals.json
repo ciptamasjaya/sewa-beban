@@ -1,0 +1,8 @@
+{
+  "skill_name": "kelola-layanan",
+  "evals": [
+    { "id": 1, "prompt": "tambahin load cell 25 ton dong, harganya belum ada", "expected_output": "Varian SB-LC-025000 di JSON dan YAML dengan pricingRef null, indeks diperbarui, jumlah varian di tes disesuaikan, tanpa harga atau spesifikasi karangan.", "files": [] },
+    { "id": 2, "prompt": "kita sekarang ada layanan inspeksi crane, tolong masukin ke web", "expected_output": "Layanan baru seri 2000 di YAML dan services.json, muncul di /layanan/, tanpa klaim sertifikat atau harga karangan, dan teks susunan sendiri ditandai untuk ditinjau.", "files": [] },
+    { "id": 3, "prompt": "harga water bag 10 ton naik jadi 5,5 juta per hari", "expected_output": "Hanya rates.10000 pada pricing water-bag berubah menjadi 5500000; laporan menyebut harga lama dan baru.", "files": [] }
+  ]
+}
