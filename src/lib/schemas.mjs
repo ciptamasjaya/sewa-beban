@@ -86,7 +86,16 @@ const bentoGridBlock = z.strictObject({
   source: z.literal('hero-slides'),
 });
 
-export const blockSchema = z.discriminatedUnion('type', [siteSummaryBlock, textBlock, heroSlidesBlock, panoramaBlock, bentoGridBlock]);
+const servicesBentoBlock = z.strictObject({
+  type: z.literal('services-bento'),
+  id: anchor,
+  heading: filled,
+  description: filled.optional(),
+  layout: z.enum(['zigzag', 'mosaic']).default('zigzag'),
+  serviceIds: z.array(z.number().int().positive()).min(2).refine((ids) => new Set(ids).size === ids.length, 'ID layanan pada bento harus unik.'),
+});
+
+export const blockSchema = z.discriminatedUnion('type', [siteSummaryBlock, textBlock, heroSlidesBlock, panoramaBlock, bentoGridBlock, servicesBentoBlock]);
 
 const blocksSchema = z.array(blockSchema).superRefine((blocks, ctx) => {
   const seen = new Set();

@@ -1,20 +1,26 @@
 ---
 import EquipmentArt from '../EquipmentArt.astro';
-import { zigzagSpans } from '../../lib/bento-layout.mjs';
+import { mosaicSpans, zigzagSpans } from '../../lib/bento-layout.mjs';
 
 interface Props {
   id: string;
   heading: string;
+  description?: string;
+  layout?: 'zigzag' | 'mosaic';
   items: { title: string; summary: string; path: string; slug: string; note?: string }[];
 }
-const { id, heading, items } = Astro.props;
-const spans = zigzagSpans(items.length);
+const { id, heading, description, items, layout = 'zigzag' } = Astro.props;
+const spans = layout === 'mosaic'
+  ? mosaicSpans(items.length)
+  : zigzagSpans(items.length).map((columns) => ({ columns, rows: 1 }));
+const isWide = (columns: number) => layout === 'mosaic' ? columns >= 2 : columns >= 4;
 ---
 <section class="section-shell" aria-labelledby={id}>
   <h2 id={id}>{heading}</h2>
-  <div class="tiles">{items.map((item, index) => <article
-    class:list={['tile', 'glass-surface', 'lift', { wide: spans[index] >= 4, 'tablet-wide': index === items.length - 1 && items.length % 2 === 1 }]}
-    style={`--span:${spans[index]}`}
+  {description && <p class="intro">{description}</p>}
+  <div class:list={['tiles', layout]}>{items.map((item, index) => <article
+    class:list={['tile', 'glass-surface', 'lift', { lead: spans[index].rows === 2, wide: spans[index].rows === 1 && isWide(spans[index].columns), 'tablet-wide': index === items.length - 1 && items.length % 2 === 1 }]}
+    style={`--columns:${spans[index].columns};--rows:${spans[index].rows}`}
   >
     <div class="art"><EquipmentArt kind={item.slug} /></div>
     <div class="copy">
@@ -35,6 +41,7 @@ const spans = zigzagSpans(items.length);
   h3 a:focus-visible { outline: none; }
   .tile:focus-within { outline: 3px solid var(--color-primary); outline-offset: 3px; }
   p { margin: .5rem 0 0; font-size: .9375rem; line-height: 1.55; }
+  .intro { max-width: 65ch; margin: -.25rem 0 1.25rem; font-size: 1rem; }
   .note { font-weight: 700; }
   @media (min-width: 40rem) {
     .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -43,7 +50,12 @@ const spans = zigzagSpans(items.length);
   }
   @media (min-width: 64rem) {
     .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    .tiles > .tile { grid-column: span var(--span); }
+    .tiles > .tile { grid-column: span var(--columns); grid-row: span var(--rows); }
+    .tiles.mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .tiles > .lead { grid-template-rows: minmax(18rem, 1fr) auto; }
+    .lead .art { padding: 2rem; }
+    .lead .copy { padding: 1.5rem; }
+    .lead h3 { font-size: 2.25rem; }
     .tiles > .wide { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: minmax(15rem, 1fr); }
     .wide .copy { align-self: end; padding: 1.5rem; }
     .wide h3 { font-size: 2rem; }

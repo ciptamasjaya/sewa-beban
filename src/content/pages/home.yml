@@ -32,6 +32,17 @@ blocks:
         emphasis: "Sertifikasi"
         description: "Laporan hasil pengujian dan sertifikasi uji beban menjadi bukti valid untuk kebutuhan inspeksi maupun serah terima proyek."
         art: laporan-sertifikasi
+  - type: services-bento
+    id: peralatan
+    heading: "Sewa peralatan dan mobilisasi"
+    description: "Kapasitas dan armada ditinjau berdasarkan rencana pengujian dan kondisi lokasi."
+    layout: zigzag
+    serviceIds: [1001, 1002, 1003, 1004, 1005]
+  - type: services-bento
+    id: pekerjaan
+    heading: "Pengujian, rigger, dan laporan"
+    layout: mosaic
+    serviceIds: [2001, 2002, 2003]
   - type: panorama
     id: panorama
     image:

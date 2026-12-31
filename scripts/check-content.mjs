@@ -144,6 +144,9 @@ export async function validateContent(root = projectRoot) {
   const publishedPaths = new Map([...paths].filter(([, record]) => !record.data.draft));
   for (const item of navigation.items) if (!publishedPaths.has(item.href)) throw new Error(`Navigasi menuju halaman yang tidak terbit: ${item.href}`);
   for (const record of pages) for (const id of record.data.relatedServiceIds) if (!services.some((service) => service.id === id)) throw new Error(`${record.file}: relatedServiceIds tidak merujuk layanan ${id}`);
+  for (const record of records) for (const block of record.data.blocks) if (block.type === 'services-bento') {
+    for (const id of block.serviceIds) if (!services.some((service) => service.id === id && !service.draft)) throw new Error(`${record.file}: block ${block.id} tidak merujuk layanan terbit ${id}`);
+  }
   for (const record of pages) if (!record.data.draft) await validateNested(record.data, record, publishedPaths, publicRoot, anchorIds);
   for (const variant of variants) await validateNested(variant, { file: join(root, 'src/data/variants.json') }, publishedPaths, publicRoot, anchorIds);
   for (const surface of ['background', 'tertiary']) if (contrastRatio(theme.colors.primary, theme.colors[surface]) < 4.5) throw new Error(`Kontras primary pada ${surface} kurang dari 4.5:1.`);

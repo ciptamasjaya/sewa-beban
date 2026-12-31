@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import type { z } from 'astro/zod';
+import ServiceTiles from '../services/ServiceTiles.astro';
+import { dataRepository } from '../../lib/data-repository.mjs';
+import { getStartingPrice } from '../../lib/price-text.mjs';
+import { blockSchema } from '../../lib/schemas.mjs';
+
+interface Props { block: Extract<z.infer<typeof blockSchema>, { type: 'services-bento' }> }
+const { block } = Astro.props;
+const services = dataRepository.getServices(await getCollection('services'));
+const items = block.serviceIds.map((id) => {
+  const service = services.find((record) => record.id === id && !record.draft);
+  if (!service) throw new Error(`Layanan terbit tidak ditemukan: ${id}`);
+  const price = getStartingPrice(service.pricingRef ? dataRepository.getPricingById(service.pricingRef) : undefined, service.pricingCategory);
+  return { ...service, note: price && `${price.label}: ${price.value}` };
+});
+---
+<div id={block.id}><ServiceTiles id={`${block.id}-title`} heading={block.heading} description={block.description} items={items} layout={block.layout} /></div>

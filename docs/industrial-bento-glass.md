@@ -38,3 +38,8 @@ Owner request: Bento and glass were barely noticeable; every page needs a hero. 
 - **Illustrations.** `EquipmentArt.astro` draws decorative schematics while `placeholder: true`. They are not product photos. Setting a real image with `placeholder: false` replaces them. Pages and home slides select one through the optional YAML `art` key.
 - **Sources applied.** UI/UX Pro Max (blur 10–20px+, light edge, 4.5:1 text), bento-grid-theme (2x2 lead, rows that sum to the column count), awesome-design-skills glassmorphism at f631a09 (contrast before effect, one visual metaphor).
 - **Rejected.** The upstream glassmorphism palette and fonts (brand palette is fixed), accent-coloured hero text (insufficient contrast over the scene), neumorphism (low-contrast edges), new dependencies.
+
+## Service bento blocks and panorama photo
+The home page places two `services-bento` blocks between the hero and `#panorama`. Each lists `serviceIds`; titles, summaries and starting rates come from the service and pricing data. `layout` is `zigzag` (6 columns) or `mosaic` (4 columns, large lead card).
+
+To use a real parallax photo, save it under `public/images/projects/`, then set `src`, `alt`, the exact `width` and `height`, and `placeholder: false` on the `panorama` block in `home.yml`. Use a landscape photo of about 2400x1350 with the subject away from the lower-left panel; edges are cropped to leave room for movement.

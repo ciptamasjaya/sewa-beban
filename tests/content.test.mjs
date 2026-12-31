@@ -145,3 +145,11 @@ test('varian layanan wajib menunjuk layanan terbit', async () => fixture(async (
   await writeFile(file, JSON.stringify(data));
   await assert.rejects(validateContent(root), /Index variantsByService tidak cocok|Layanan tidak ditemukan: tidak-ada/);
 }));
+
+test('bento layanan hanya merujuk layanan terbit', async () => fixture(async (root) => {
+  const home = join(root, 'src/content/pages/home.yml');
+  const page = YAML.parse(await readFile(home, 'utf8'));
+  page.blocks.find((block) => block.type === 'services-bento').serviceIds.push(999);
+  await writeFile(home, YAML.stringify(page));
+  await assert.rejects(validateContent(root), /tidak merujuk layanan terbit 999/);
+}));
